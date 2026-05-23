@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+
+<html data-gender="all" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Intimora — A premium wellness discovery platform. Explore trusted personal wellness brands discreetly." name="description"/>
+<title>Intimora — Premium Wellness Discovery</title>
+<!-- Cabinet Grotesk via Google Fonts (closest available) + Cormorant for display -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&amp;family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════
+   RESET
+══════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+
+/* ══════════════════════════════════════════
+   GENDER THEME VARIABLES
+   data-gender="all"    → pink/sky default
+   data-gender="women"  → rose/lavender
+   data-gender="men"    → navy/steel
+══════════════════════════════════════════ */
+:root{
+  --trans:0.55s cubic-bezier(0.4,0,0.2,1);
+}
+
+[data-gender="all"]{
+  --bg-a:#fce4ec;
+  --bg-b:#e3f2fd;
+  --nav-bg:rgba(255,255,255,0.75);
+  --nav-border:rgba(255,150,180,0.2);
+  --gold:#c9748a;
+  --gold2:#a85870;
+    --text:#111111;
+    --text-soft:#333333;
+    --text-faint:#666666;
+  --border:rgba(201,116,138,0.2);
+  --card-top:rgba(255,255,255,0.92);
+  --card-shadow:rgba(201,116,138,0.18);
+  --tab-bg:rgba(255,255,255,0.6);
+  --tab-active-bg:#c9748a;
+  --tab-active-text:#fff;
+  --slot-bg:rgba(255,255,255,0.45);
+  --slot-border:rgba(201,116,138,0.3);
+  --slot-text:rgba(45,31,38,0.4);
+  --sponsored-bg:rgba(201,116,138,0.08);
+  --sponsored-border:rgba(201,116,138,0.35);
+  --corridor-bg:linear-gradient(160deg,#fce4ec 0%,#f8bbd9 30%,#e3f2fd 70%,#bbdefb 100%);
+  --door-color:#c9748a;
+  --beam-color:rgba(255,200,210,0.25);
+  --section-line:rgba(201,116,138,0.2);
+  --privacy-bg:rgba(255,255,255,0.8);
+}
+
+[data-gender="women"]{
+  --bg-a:#fce4ec;
+  --bg-b:#ede7f6;
+  --nav-bg:rgba(255,240,245,0.85);
+  --nav-border:rgba(180,0,100,0.15);
+  --gold:#ad1457;
+  --gold2:#880e4f;
+    --text:#111111;
+    --text-soft:#333333;
+    --text-faint:#666666;
+  --border:rgba(173,20,87,0.18);
+  --card-top:rgba(255,245,248,0.95);
+  --card-shadow:rgba(173,20,87,0.15);
+  --tab-bg:rgba(255,240,245,0.7);
+  --tab-active-bg:#ad1457;
+  --tab-active-text:#fff;
+  --slot-bg:rgba(255,240,245,0.5);
+  --slot-border:rgba(173,20,87,0.25);
+  --slot-text:rgba(45,10,26,0.4);
+  --sponsored-bg:rgba(173,20,87,0.07);
+  --sponsored-border:rgba(173,20,87,0.35);
+  --corridor-bg:linear-gradient(160deg,#fce4ec 0%,#f48fb1 25%,#ce93d8 65%,#ede7f6 100%);
+  --door-color:#ad1457;
+  --beam-color:rgba(244,143,177,0.3);
+  --section-line:rgba(173,20,87,0.18);
+  --privacy-bg:rgba(255,245,248,0.9);
+}
+
+[data-gender="men"]{
+  --bg-a:#0d1b2a;
+  --bg-b:#1b2838;
+  --nav-bg:rgba(13,27,42,0.92);
+  --nav-border:rgba(100,160,220,0.15);
+  --gold:#4fc3f7;
+  --gold2:#0288d1;
+  --text:#ffffff;
+--text-soft:#dddddd;
+--text-faint:#999999;
+  --border:rgba(79,195,247,0.15);
+  --card-top:rgba(20,35,55,0.95);
+  --card-shadow:rgba(79,195,247,0.12);
+  --tab-bg:rgba(30,50,75,0.7);
+  --tab-active-bg:#0288d1;
+  --tab-active-text:#fff;
+  --slot-bg:rgba(30,50,75,0.5);
+  --slot-border:rgba(79,195,247,0.2);
+  --slot-text:rgba(232,244,253,0.35);
+  --sponsored-bg:rgba(79,195,247,0.06);
+  --sponsored-border:rgba(79,195,247,0.25);
+  --corridor-bg:linear-gradient(160deg,#0d1b2a 0%,#1b2838 40%,#0d2137 70%,#0a1628 100%);
+  --door-color:#0288d1;
+  --beam-color:rgba(79,195,247,0.2);
+  --section-line:rgba(79,195,247,0.15);
+  --privacy-bg:rgba(20,35,55,0.9);
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--corridor-bg);
+  color:var(--text);
+  min-height:100vh;
+  transition:background var(--trans), color var(--trans);
+  overflow-x:hidden;
+}
+
+/* ══════════════════════════════════════════
+   18+ GATE
+══════════════════════════════════════════ */
+.gate{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#1a0a12 0%,#0d1b2a 100%);
+  padding:20px;
+}
+.gate-card{
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:24px;
+  padding:48px 36px;
+  max-width:400px;width:100%;
+  text-align:center;
+  animation:gateIn 0.7s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes gateIn{
+  from{opacity:0;transform:scale(0.85) translateY(30px);}
+  to{opacity:1;transform:scale(1) translateY(0);}
+}
+.gate-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;font-weight:700;
+  background:linear-gradient(135deg,#f48fb1,#ce93d8,#90caf9);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:6px;letter-spacing:1px;
+}
+.gate-sub{font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;}
+.gate-icon{font-size:40px;margin-bottom:16px;display:block;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.gate-title{font-size:18px;color:rgba(255,255,255,0.9);font-weight:600;margin-bottom:8px;}
+.gate-text{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7;margin-bottom:32px;}
+.gate-enter{
+  width:100%;
+  background:linear-gradient(135deg,#f48fb1,#ce93d8);
+  color:#fff;border:none;border-radius:14px;
+  padding:14px;font-size:15px;font-weight:600;
+  font-family:'DM Sans',sans-serif;cursor:pointer;
+  transition:opacity 0.2s,transform 0.2s;
+  letter-spacing:0.3px;margin-bottom:12px;
+}
+.gate-enter:hover{opacity:0.9;transform:translateY(-1px);}
+.gate-exit{
+  display:block;font-size:12px;color:rgba(255,255,255,0.3);
+  text-decoration:none;cursor:pointer;
+  transition:color 0.2s;
+}
+.gate-exit:hover{color:rgba(255,255,255,0.6);}
+
+/* ══════════════════════════════════════════
+   3D HERO BANNER
+══════════════════════════════════════════ */
+.hero{
+  perspective:900px;
+  padding:32px 16px 20px;
+  text-align:center;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  transform-style:preserve-3d;
+  animation:heroFloat 6s ease-in-out infinite;
+}
+@keyframes heroFloat{
+  0%,100%{transform:rotateX(4deg) rotateY(-2deg);}
+  33%{transform:rotateX(2deg) rotateY(3deg);}
+  66%{transform:rotateX(5deg) rotateY(-1deg);}
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,8vw,72px);
+  font-weight:700;
+  background:linear-gradient(135deg,var(--gold),var(--gold2),var(--gold));
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:shimmerText 3s linear infinite;
+  line-height:1;letter-spacing:-1px;
+  transition:background var(--trans);
+}
+@keyframes shimmerText{
+  0%{background-position:0% center;}
+  100%{background-position:200% center;}
+}
+.hero-tagline{
+  font-size:clamp(13px,2.5vw,16px);
+  color:var(--text-soft);
+  margin-top:10px;font-weight:300;
+  letter-spacing:0.5px;
+  transition:color var(--trans);
+}
+.hero-pills{
+  display:flex;flex-wrap:wrap;gap:8px;
+  justify-content:center;margin-top:18px;
+}
+.hero-pill{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:20px;padding:5px 14px;
+  font-size:12px;color:var(--text-soft);
+  transition:all 0.2s;
+}
+.hero-pill:hover{background:rgba(255,255,255,0.25);}
+
+/* Floating 3D cards behind hero text */
+.hero-cards{
+  position:absolute;inset:0;
+  pointer-events:none;overflow:hidden;
+  opacity:0.18;
+}
+.hero-floater{
+  position:absolute;
+  width:80px;height:100px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.3);
+  backdrop-filter:blur(4px);
+  border:1px solid rgba(255,255,255,0.3);
+  animation:floatCard 8s ease-in-out infinite;
+}
+.hero-floater:nth-child(1){left:5%;top:10%;animation-delay:0s;transform:rotate(-12deg);}
+.hero-floater:nth-child(2){left:15%;top:50%;animation-delay:1.5s;transform:rotate(8deg);}
+.hero-floater:nth-child(3){right:5%;top:15%;animation-delay:0.8s;transform:rotate(10deg);}
+.hero-floater:nth-child(4){right:18%;top:55%;animation-delay:2.2s;transform:rotate(-7deg);}
+.hero-floater:nth-child(5){left:40%;top:5%;animation-delay:1s;transform:rotate(4deg);}
+@keyframes floatCard{
+  0%,100%{transform:translateY(0) rotate(-12deg);}
+  50%{transform:translateY(-14px) rotate(-10deg);}
+}
+
+/* ══════════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════════ */
+.topbar{
+  background:var(--nav-bg);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  padding:10px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  position:sticky;top:0;z-index:200;
+  border-bottom:1px solid var(--nav-border);
+  box-shadow:0 2px 20px rgba(0,0,0,0.08);
+  transition:background var(--trans),border-color var(--trans);
+}
+.nav__brand{display:flex;flex-direction:column;line-height:1.1;text-decoration:none;}
+.nav__name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;
+  color:var(--gold);letter-spacing:0.5px;
+  transition:color var(--trans);
+}
+.nav__sub{font-size:9px;color:var(--text-faint);letter-spacing:1.5px;text-transform:uppercase;transition:color var(--trans);}
+
+.search-wrap{flex:1;max-width:300px;position:relative;}
+.search-wrap input{
+  width:100%;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(8px);
+  border:1px solid var(--border);
+  border-radius:20px;padding:7px 14px 7px 34px;
+  color:var(--text);font-size:13px;outline:none;
+  font-family:'DM Sans',sans-serif;transition:border 0.2s,background 0.2s;
+}
+.search-wrap input::placeholder{color:var(--text-faint);}
+.search-wrap input:focus{border-color:var(--gold);background:rgba(255,255,255,0.22);}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--text-faint);}
+
+.nav-actions{display:flex;gap:8px;align-items:center;}
+.icon-btn{
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(8px);
+  border:1px solid var(--border);
+  border-radius:10px;padding:6px 10px;
+  cursor:pointer;font-size:14px;color:var(--text-soft);
+  transition:all 0.2s;line-height:1;font-family:'DM Sans',sans-serif;
+}
+.icon-btn:hover{background:rgba(255,255,255,0.22);color:var(--gold);transform:scale(1.06);}
+.list-btn{
+  background:var(--gold);color:#fff!important;
+  padding:6px 14px;border-radius:20px;
+  font-weight:600;font-size:12px;
+  border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  transition:background var(--trans),opacity 0.2s;
+  white-space:nowrap;
+}
+.list-btn:hover{opacity:0.88;}
+
+/* ══════════════════════════════════════════
+   GENDER FILTER BAR
+══════════════════════════════════════════ */
+.gender-bar{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:12px 16px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  transition:background var(--trans),border-color var(--trans);
+}
+.gender-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 20px;border-radius:24px;
+  font-size:13px;font-weight:500;
+  font-family:'DM Sans',sans-serif;cursor:pointer;
+  border:1.5px solid var(--border);
+  background:transparent;color:var(--text-soft);
+  transition:all 0.3s;
+}
+.gender-btn:hover{border-color:var(--gold);color:var(--gold);}
+.gender-btn.active{
+  background:var(--tab-active-bg);
+  color:var(--tab-active-text);
+  border-color:var(--tab-active-bg);
+  box-shadow:0 4px 14px var(--card-shadow);
+}
+.gender-divider{width:1px;height:20px;background:var(--border);}
+
+/* ══════════════════════════════════════════
+   CATEGORY TABS
+══════════════════════════════════════════ */
+.floor-tabs{
+  padding:10px 16px;
+  display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+  transition:background var(--trans);
+}
+.floor-tabs::-webkit-scrollbar{display:none;}
+.tab-btn{
+  padding:6px 16px;border-radius:20px;font-size:12px;
+  font-family:'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;
+  border:1px solid var(--border);color:var(--text-soft);
+  background:var(--tab-bg);backdrop-filter:blur(6px);
+  transition:all 0.25s;font-weight:500;
+}
+.tab-btn:hover{border-color:var(--gold);color:var(--gold);}
+.tab-btn.active{
+  background:var(--tab-active-bg);color:var(--tab-active-text);
+  border-color:var(--tab-active-bg);font-weight:600;
+}
+
+/* ══════════════════════════════════════════
+   RESULTS BAR
+══════════════════════════════════════════ */
+.results-bar{
+  padding:8px 18px;
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.05);
+  border-bottom:1px solid var(--border);
+  transition:background var(--trans);
+}
+.results-count{font-size:12px;color:var(--text-faint);}
+.results-bar .icon-btn{margin-left:auto;padding:5px 9px;font-size:13px;}
+
+/* ══════════════════════════════════════════
+   MAIN LAYOUT
+══════════════════════════════════════════ */
+.mall-layout{
+  display:flex;max-width:1240px;margin:0 auto;
+  padding:0;
+}
+
+/* SIDEBARS */
+.sidebar{width:160px;min-width:160px;padding:16px 8px;display:none;}
+.ad-sidebar{
+  width:160px;min-height:500px;
+  background:rgba(255,255,255,0.06);
+  border:1px dashed var(--border);
+  border-radius:14px;overflow:hidden;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:6px;
+  position:sticky;top:115px;
+  transition:background var(--trans),border-color var(--trans);
+  padding:12px;text-align:center;
+}
+.ad-sidebar-label{font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:1px;}
+.ad-sidebar-sub{font-size:9px;color:var(--text-faint);line-height:1.6;opacity:0.7;}
+
+/* CORRIDOR */
+.corridor{
+  flex:1;padding:16px;min-height:80vh;
+}
+.section-label{
+  font-size:10px;color:var(--text-faint);
+  text-transform:uppercase;letter-spacing:2.5px;
+  margin-bottom:14px;margin-top:6px;
+  display:flex;align-items:center;gap:8px;
+  animation:fadeUp 0.4s ease both;
+  transition:color var(--trans);
+}
+.section-label::after{content:'';flex:1;height:1px;background:var(--section-line);}
+
+/* ══════════════════════════════════════════
+   BENTO GRID
+══════════════════════════════════════════ */
+.bento-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;margin-bottom:14px;
+}
+
+/* ══════════════════════════════════════════
+   BRAND CARD
+══════════════════════════════════════════ */
+.brand-card{
+  border-radius:16px;overflow:hidden;cursor:pointer;
+  display:flex;flex-direction:column;
+  box-shadow:0 4px 24px var(--card-shadow);
+  transition:transform 0.28s ease,box-shadow 0.28s ease;
+  position:relative;
+  animation:cardPop 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  background:var(--card-top);
+  border:1px solid var(--border);
+}
+@keyframes cardPop{
+  from{opacity:0;transform:scale(0.88) translateY(18px);}
+  to{opacity:1;transform:scale(1) translateY(0);}
+}
+.brand-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px var(--card-shadow);}
+.brand-card:active{transform:scale(0.97);}
+.brand-card.featured{grid-column:span 2;min-height:260px;}
+
+/* Card top strip — brand name + logo, NO text on photo */
+.card-top{
+  padding:12px 14px 10px;
+  display:flex;align-items:center;gap:10px;
+  background:var(--card-top);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+  transition:background var(--trans),border-color var(--trans);
+  min-height:58px;
+}
+.card-logo{
+  width:36px;height:36px;border-radius:8px;
+  object-fit:contain;background:rgba(255,255,255,0.5);
+  flex-shrink:0;padding:3px;
+  border:1px solid var(--border);
+}
+.card-logo-fallback{
+  width:36px;height:36px;border-radius:8px;
+  background:var(--gold);opacity:0.2;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.card-info{flex:1;min-width:0;}
+.card-brand-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;font-weight:700;
+  color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:color var(--trans);
+}
+.card-tagline{
+  font-size:10px;color:var(--text-faint);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:color var(--trans);
+}
+.card-badge{
+  font-size:9px;padding:2px 8px;border-radius:10px;
+  font-weight:700;letter-spacing:0.4px;text-transform:uppercase;
+  background:var(--gold);color:#fff;white-space:nowrap;flex-shrink:0;
+  opacity:0.85;
+}
+.sponsored-tag{
+  position:absolute;top:8px;right:8px;z-index:5;
+  font-size:8px;font-weight:700;letter-spacing:1px;
+  background:var(--gold);color:#fff;
+  padding:2px 8px;border-radius:10px;text-transform:uppercase;
+}
+
+/* Card splash — full clickable photo area, NO text overlay */
+.card-splash{
+  flex:1;min-height:150px;
+  background-size:cover;background-position:center;
+  background-repeat:no-repeat;
+  transition:transform 0.5s ease;
+  position:relative;
+  overflow:hidden;
+}
+.brand-card:hover .card-splash{transform:scale(1.05);}
+.card-splash-fallback{
+  flex:1;min-height:150px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:52px;opacity:0.12;
+}
+.brand-card.featured .card-splash{min-height:200px;}
+
+/* Card door strip */
+.card-door{
+  height:38px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:12px;font-weight:600;letter-spacing:0.5px;
+  color:var(--text-soft);flex-shrink:0;
+  border-top:1px solid var(--border);
+  background:var(--card-top);
+  transition:background 0.2s,color 0.2s,gap 0.2s,border-color var(--trans);
+  text-transform:uppercase;
+}
+.brand-card:hover .card-door{
+  background:var(--gold);color:#fff;gap:10px;
+}
+.door-icon{font-size:14px;transition:transform 0.25s;}
+.brand-card:hover .door-icon{transform:translateX(4px);}
+
+/* ══════════════════════════════════════════
+   SPONSORED SLOT
+══════════════════════════════════════════ */
+.sponsored-slot{
+  border-radius:16px;min-height:180px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:10px;padding:24px;text-align:center;
+  background:var(--sponsored-bg);
+  border:1.5px dashed var(--sponsored-border);
+  cursor:pointer;
+  animation:cardPop 0.5s ease both;
+  transition:all 0.25s,background var(--trans),border-color var(--trans);
+}
+.sponsored-slot:hover{transform:translateY(-3px);box-shadow:0 8px 28px var(--card-shadow);}
+.sponsored-slot.wide{grid-column:span 2;}
+.sp-icon{font-size:28px;opacity:0.45;}
+.sp-title{font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;transition:color var(--trans);}
+.sp-sub{font-size:11px;color:var(--text-faint);line-height:1.7;transition:color var(--trans);}
+.sp-cta{
+  background:var(--gold);color:#fff;border:none;
+  border-radius:20px;padding:7px 20px;
+  font-size:12px;font-weight:700;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  text-decoration:none;display:inline-block;
+  transition:opacity 0.2s,background var(--trans);
+}
+.sp-cta:hover{opacity:0.85;}
+
+/* ══════════════════════════════════════════
+   REGULAR AD SLOT
+══════════════════════════════════════════ */
+.ad-slot-card{
+  border-radius:16px;min-height:180px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:8px;padding:16px;text-align:center;
+  background:var(--slot-bg);
+  border:1.5px dashed var(--slot-border);
+  animation:cardPop 0.5s ease both;
+  transition:background var(--trans),border-color var(--trans);
+}
+.ad-slot-title{font-size:11px;color:var(--slot-text);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;}
+.ad-slot-sub{font-size:10px;color:var(--slot-text);line-height:1.6;opacity:0.7;}
+.ad-slot-link{font-size:11px;color:var(--gold);text-decoration:none;font-weight:600;transition:color var(--trans);}
+.ad-slot-link:hover{text-decoration:underline;}
+
+/* ══════════════════════════════════════════
+   SKELETON
+══════════════════════════════════════════ */
+.skeleton{
+  border-radius:16px;min-height:220px;
+  background:linear-gradient(90deg,rgba(128,128,128,0.08) 25%,rgba(128,128,128,0.14) 50%,rgba(128,128,128,0.08) 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.4s infinite;
+}
+@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+/* ══════════════════════════════════════════
+   DOOR ANIMATION
+══════════════════════════════════════════ */
+.door-overlay{
+  position:fixed;inset:0;z-index:999;
+  pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity 0.2s;
+}
+.door-overlay.active{opacity:1;pointer-events:all;}
+.door-left,.door-right{
+  position:absolute;top:0;bottom:0;width:50%;
+  transition:transform 1.2s cubic-bezier(0.68,-0.05,0.27,1.05);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.door-left{left:0;transform-origin:left center;border-right:2px solid rgba(255,255,255,0.12);}
+.door-right{right:0;transform-origin:right center;border-left:2px solid rgba(255,255,255,0.12);}
+.door-left::after{content:'';position:absolute;right:14px;top:50%;width:5px;height:28px;background:rgba(255,255,255,0.35);border-radius:3px;transform:translateY(-50%);}
+.door-right::before{content:'';position:absolute;left:14px;top:50%;width:5px;height:28px;background:rgba(255,255,255,0.35);border-radius:3px;transform:translateY(-50%);}
+.door-overlay.open .door-left{transform:perspective(1400px) rotateY(-105deg);}
+.door-overlay.open .door-right{transform:perspective(1400px) rotateY(105deg);}
+.door-beam{
+  position:absolute;left:50%;top:0;bottom:0;
+  width:0;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,var(--beam-color),transparent);
+  transition:width 0.9s ease 0.35s;pointer-events:none;z-index:8;
+}
+.door-overlay.open .door-beam{width:220px;}
+.door-label{
+  position:absolute;z-index:10;
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;color:#fff;
+  text-shadow:0 2px 16px rgba(0,0,0,0.6);
+  text-align:center;pointer-events:none;padding:0 24px;
+  transition:opacity 0.35s,transform 0.35s;
+}
+.door-overlay.open .door-label{opacity:0;transform:translateY(-12px);}
+
+/* ══════════════════════════════════════════
+   LOAD MORE
+══════════════════════════════════════════ */
+.load-more-trigger{height:40px;width:100%;margin-top:10px;}
+.loading-spinner{
+  text-align:center;padding:20px;color:var(--text-faint);
+  font-size:13px;display:none;
+}
+
+/* ══════════════════════════════════════════
+   PRIVACY PILL
+══════════════════════════════════════════ */
+.privacy-pill{
+  position:fixed;bottom:20px;left:50%;
+  transform:translateX(-50%);
+  background:var(--privacy-bg);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--border);
+  border-radius:20px;padding:7px 16px;
+  font-size:11px;color:var(--text-soft);
+  z-index:100;white-space:nowrap;
+  box-shadow:0 4px 16px rgba(0,0,0,0.1);
+  display:flex;align-items:center;gap:6px;
+  animation:fadeUp 1s ease 2s both;
+  cursor:pointer;transition:opacity 0.3s;
+}
+.privacy-pill:hover{opacity:0.7;}
+@keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(10px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+
+/* ══════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:64px;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:var(--gold);color:#fff;
+  padding:10px 22px;border-radius:20px;
+  font-size:13px;font-weight:600;z-index:9999;
+  transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events:none;white-space:nowrap;
+  box-shadow:0 4px 16px rgba(0,0,0,0.2);
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer{
+  background:rgba(0,0,0,0.15);
+  backdrop-filter:blur(10px);
+  padding:28px 16px 18px;
+  border-top:1px solid var(--border);
+  transition:background var(--trans);
+}
+.footer-inner{max-width:900px;margin:0 auto;text-align:center;}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;color:var(--gold);margin-bottom:4px;
+  transition:color var(--trans);
+}
+.footer-sub{font-size:9px;color:var(--text-faint);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;}
+.footer-links{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:14px;}
+.footer-links a{color:var(--text-soft);font-size:12px;text-decoration:none;cursor:pointer;transition:color 0.2s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-disclaimer{font-size:10px;color:var(--text-faint);line-height:1.8;max-width:580px;margin:0 auto 10px;}
+.footer-copy{font-size:10px;color:var(--text-faint);}
+
+/* ══════════════════════════════════════════
+   MODALS
+══════════════════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.75);
+  z-index:500;display:none;align-items:center;
+  justify-content:center;padding:16px;
+  backdrop-filter:blur(4px);
+}
+.modal-overlay.open{display:flex;animation:fadeUp 0.25s ease;}
+.modal-box{
+  background:var(--privacy-bg);
+  backdrop-filter:blur(20px);
+  border-radius:16px;padding:24px;
+  width:100%;max-width:480px;max-height:90vh;
+  overflow-y:auto;position:relative;
+  border:1px solid var(--border);
+  transition:background var(--trans);
+}
+.modal-close{
+  position:absolute;top:12px;right:14px;
+  background:none;border:none;color:var(--text-soft);
+  font-size:22px;cursor:pointer;line-height:1;transition:color 0.2s;
+}
+.modal-close:hover{color:var(--gold);}
+.modal-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;color:var(--gold);margin-bottom:16px;
+  transition:color var(--trans);
+}
+.form-group{margin-bottom:14px;}
+.form-group label{display:block;font-size:12px;color:var(--text-faint);margin-bottom:5px;}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;background:rgba(255,255,255,0.1);
+  border:1px solid var(--border);border-radius:10px;
+  padding:9px 12px;color:var(--text);font-size:13px;
+  font-family:'DM Sans',sans-serif;outline:none;transition:border 0.2s;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);}
+.form-group select option{background:#2d1f26;color:#fff;}
+.form-group textarea{resize:vertical;min-height:80px;}
+.submit-btn{
+  width:100%;background:var(--gold);color:#fff;
+  border:none;border-radius:10px;padding:11px;
+  font-size:14px;font-weight:600;
+  font-family:'DM Sans',sans-serif;cursor:pointer;
+  transition:opacity 0.2s,background var(--trans);
+}
+.submit-btn:hover{opacity:0.88;}
+.form-success{text-align:center;padding:20px 0;color:var(--gold);font-size:14px;display:none;}
+.disclaimer-content{font-size:13px;color:var(--text-soft);line-height:1.8;}
+.disclaimer-content h3{color:var(--gold);font-size:14px;margin:16px 0 6px;text-transform:uppercase;letter-spacing:0.5px;}
+.disclaimer-content p{margin-bottom:10px;}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:52px 20px;color:var(--text-faint);grid-column:1/-1;}
+.empty-state .emoji{font-size:42px;margin-bottom:12px;}
+.empty-state p{font-size:13px;}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(min-width:768px){
+  .sidebar{display:block;}
+  .bento-grid{grid-template-columns:repeat(3,1fr);}
+  .brand-card.featured{grid-column:span 2;}
+  .sponsored-slot.wide{grid-column:span 2;}
+  .corridor{padding:20px;}
+  .hero{padding:40px 20px 24px;}
+}
+@media(max-width:480px){
+  .bento-grid{grid-template-columns:1fr;}
+  .brand-card.featured,.sponsored-slot.wide{grid-column:span 1;}
+  .hide-mobile{display:none!important;}
+  .card-brand-name{font-size:15px;}
+}
+</style>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9278539645955946"></script>
+<style id="mitra-ad-css">
+
+.mitra-ad-wrapper{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    margin:24px auto;
+    max-width:100%;
+}
+
+.ad-160x600{
+    width:160px;
+    height:600px;
+}
+
+.ad-300x250{
+    width:300px;
+    height:250px;
+}
+
+.ad-728x90{
+    width:728px;
+    height:90px;
+    max-width:100%;
+}
+
+@media(max-width:768px){
+
+    .ad-728x90{
+        width:100%;
+        height:auto;
+    }
+
+    .ad-160x600{
+        display:none;
+    }
+}
+
+</style>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style id="mitra-wordmark-css">
+
+.mitra-wordmark{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1.2rem;
+    text-decoration:none;
+    letter-spacing:0.5px;
+    transition:0.3s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:0;
+}
+
+.mitra-main{
+    font-weight:700;
+}
+
+.mitra-sub{
+    font-weight:400;
+}
+
+.mitra-dark{
+    color:#ffffff !important;
+}
+
+.mitra-dark:hover{
+    color:gold !important;
+}
+
+.mitra-light{
+    color:#000000 !important;
+}
+
+.mitra-light:hover{
+    color:navy !important;
+}
+
+</style>
+
+<style id="mitra-hamburger-css">
+
+.mitra-menu-toggle{
+    display:none;
+    background:none;
+    border:none;
+    font-size:28px;
+    cursor:pointer;
+    color:inherit;
+}
+
+@media(max-width:768px){
+
+    .mitra-menu-toggle{
+        display:block;
+    }
+
+    .mitra-mobile-menu{
+        display:none;
+        flex-direction:column;
+        width:100%;
+        gap:16px;
+        margin-top:16px;
+    }
+
+    .mitra-mobile-menu.active{
+        display:flex;
+    }
+
+    nav{
+        flex-wrap:wrap;
+    }
+}
+
+</style>
+</head>
+<body>
+<!-- ══════════════════════════════════════════
+     18+ AGE GATE
+══════════════════════════════════════════ -->
+<div class="gate" id="ageGate">
+<div class="gate-card">
+<div class="gate-logo">Intimora</div>
+<div class="gate-sub">By Mitraverse Innovations</div>
+<span class="gate-icon">🌿</span>
+<div class="gate-title">Adults Only — 18+</div>
+<div class="gate-text">
+      This platform features personal wellness brands including intimate care, health accessories, and lifestyle products. Content is tasteful, discreet, and non-explicit.
+    </div>
+<button class="gate-enter" onclick="enterMall()">I am 18 or older — Enter</button>
+<a class="gate-exit" href="https://mitraverse.live">I am under 18 — Exit</a>
+</div>
+</div>
+<!-- ══════════════════════════════════════════
+     HERO 3D BANNER
+══════════════════════════════════════════ -->
+<div class="hero" id="hero" style="display:none;">
+<div class="hero-cards">
+<div class="hero-floater"></div>
+<div class="hero-floater"></div>
+<div class="hero-floater"></div>
+<div class="hero-floater"></div>
+<div class="hero-floater"></div>
+</div>
+<div class="hero-inner">
+<div class="hero-title">Intimora</div>
+<div class="hero-tagline">Premium Wellness Discovery — Discreet. Trusted. Yours.</div>
+<div class="hero-pills">
+<span class="hero-pill">🌿 Personal Wellness</span>
+<span class="hero-pill">💜 Couples Wellness</span>
+<span class="hero-pill">🌸 Women's Health</span>
+<span class="hero-pill">💙 Men's Health</span>
+<span class="hero-pill">✨ Self Care</span>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════════════════════
+     TOPBAR
+══════════════════════════════════════════ -->
+<nav class="topbar" id="topbar" style="display:none;">
+<a class="nav__brand" href="index.html">
+
+</a>
+<div class="search-wrap">
+<span class="search-icon">🔍</span>
+<input id="searchInput" placeholder="Search wellness brands..." type="text"/>
+</div>
+<div class="nav-actions">
+<button class="icon-btn hide-mobile" onclick="shuffleBrands()" title="Shuffle">🔀</button>
+<button class="icon-btn hide-mobile" onclick="openModal('disclaimerModal')" title="Info">ℹ️</button>
+<button class="list-btn" onclick="openModal('listModal')">+ List Brand</button>
+</div>
+<button class="mitra-menu-toggle">☰</button><div class="mitra-mobile-menu"><a class="mitra-wordmark mitra-dark" href="/">
+<span class="mitra-main">Intimora</span><span class="mitra-sub"></span>
+</a></div></nav>
+<!-- ══════════════════════════════════════════
+     GENDER FILTER
+══════════════════════════════════════════ -->
+<div class="gender-bar" id="genderBar" style="display:none;">
+<button class="gender-btn active" data-gender="all" onclick="setGender('all',this)">🌈 All</button>
+<div class="gender-divider"></div>
+<button class="gender-btn" data-gender="women" onclick="setGender('women',this)">🌸 Women</button>
+<div class="gender-divider"></div>
+<button class="gender-btn" data-gender="men" onclick="setGender('men',this)">💙 Men</button>
+</div>
+<!-- CATEGORY TABS -->
+<div class="floor-tabs" id="floorTabs" style="display:none;">
+<button class="tab-btn active" onclick="filterCategory('All',this)">✨ All</button>
+<button class="tab-btn" onclick="filterCategory('Personal Wellness',this)">🌿 Personal</button>
+<button class="tab-btn" onclick="filterCategory('Couples Wellness',this)">💜 Couples</button>
+<button class="tab-btn" onclick="filterCategory('Women\'s Wellness',this)">🌸 Women</button>
+<button class="tab-btn" onclick="filterCategory('Men\'s Wellness',this)">💙 Men</button>
+<button class="tab-btn" onclick="filterCategory('Self Care',this)">🛁 Self Care</button>
+<button class="tab-btn" onclick="filterCategory('Premium Wellness',this)">⭐ Premium</button>
+<button class="tab-btn" onclick="filterCategory('Intimate Care',this)">🌺 Intimate</button>
+</div>
+<!-- RESULTS BAR -->
+<div class="results-bar" id="resultsBar" style="display:none;">
+<span class="results-count" id="resultsCount">Loading...</span>
+<button class="icon-btn" onclick="shuffleBrands()" title="Shuffle brands">🔀 Shuffle</button>
+</div>
+<!-- ══════════════════════════════════════════
+     MAIN LAYOUT
+══════════════════════════════════════════ -->
+<div class="mall-layout" id="mallLayout" style="display:none;">
+<!-- Left Sidebar -->
+<div class="sidebar">
+<div class="ad-sidebar">
+<!-- Replace with your 18+ friendly ad network code -->
+<div class="ad-sidebar-label">Wellness<br/>Brands</div>
+<div class="ad-sidebar-sub">160×600<br/>Advertise your<br/>wellness brand here</div>
+</div>
+</div>
+<!-- Corridor -->
+<main class="corridor">
+<div class="section-label" id="sectionLabel">✨ All Wellness Brands</div>
+<div class="bento-grid" id="brandGrid">
+<div class="skeleton"></div>
+<div class="skeleton"></div>
+<div class="skeleton"></div>
+<div class="skeleton"></div>
+</div>
+<div class="load-more-trigger" id="loadMoreTrigger"></div>
+<div class="loading-spinner" id="loadingSpinner">Loading more brands...</div>
+</main>
+<!-- Right Sidebar -->
+<div class="sidebar">
+<div class="ad-sidebar">
+<!-- Replace with your 18+ friendly ad network code -->
+<div class="ad-sidebar-label">Wellness<br/>Brands</div>
+<div class="ad-sidebar-sub">160×600<br/>Advertise your<br/>wellness brand here</div>
+</div>
+</div>
+</div>
+<!-- FOOTER -->
+<footer id="mainFooter" style="display:none;">
+<div class="footer-inner">
+<div class="footer-logo">Intimora</div>
+<div class="footer-sub">By Mitraverse Innovations</div>
+<div class="footer-links">
+<a onclick="openModal('disclaimerModal')">Disclaimer</a>
+<a onclick="openModal('disclaimerModal')">Privacy Policy</a>
+<a onclick="openModal('disclaimerModal')">Affiliate Disclosure</a>
+<a onclick="openModal('listModal')">List Your Brand</a>
+<a href="https://wa.me/918433689879" target="_blank">Advertise</a>
+</div>
+<div class="footer-disclaimer">
+      Intimora is a wellness brand discovery platform. We do not sell products, process payments, or store user data.
+      All purchases are made on the brand's official website. We may earn an affiliate commission on qualifying purchases at no extra cost to you.
+      All brands listed are for adults 18 years and above. We are not responsible for product quality, delivery, or any transaction disputes.
+    </div>
+<div class="footer-copy">© 2024 Intimora — A Mitraverse Innovations Product. All rights reserved.</div>
+</div>
+</footer>
+<!-- DOOR OVERLAY -->
+<div class="door-overlay" id="doorOverlay">
+<div class="door-left" id="doorLeft"></div>
+<div class="door-right" id="doorRight"></div>
+<div class="door-beam"></div>
+<div class="door-label" id="doorLabel"></div>
+</div>
+<!-- PRIVACY PILL -->
+<div class="privacy-pill" id="privacyPill" onclick="this.style.display='none'">
+  🔒 Your visit is private — we store no personal data
+</div>
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+<!-- LIST YOUR BRAND MODAL -->
+<div class="modal-overlay" id="listModal">
+<div class="modal-box">
+<button class="modal-close" onclick="closeModal('listModal')">×</button>
+<div class="modal-title">🌿 List Your Brand</div>
+<div id="listFormWrap">
+<div class="form-group"><label>Brand Name *</label><input id="f_name" placeholder="e.g. Sirona, Bold Care" type="text"/></div>
+<div class="form-group"><label>Website URL *</label><input id="f_website" placeholder="https://yourbrand.com" type="url"/></div>
+<div class="form-group">
+<label>Category *</label>
+<select id="f_category">
+<option value="">Select category</option>
+<option>Personal Wellness</option><option>Couples Wellness</option>
+<option>Women's Wellness</option><option>Men's Wellness</option>
+<option>Self Care</option><option>Premium Wellness</option>
+<option>Intimate Care</option><option>Other</option>
+</select>
+</div>
+<div class="form-group">
+<label>Target Gender *</label>
+<select id="f_gender">
+<option value="">Select</option>
+<option value="All">All</option>
+<option value="Women">Women</option>
+<option value="Men">Men</option>
+</select>
+</div>
+<div class="form-group"><label>Contact Email *</label><input id="f_email" placeholder="contact@yourbrand.com" type="email"/></div>
+<div class="form-group"><label>Message (optional)</label><textarea id="f_message" placeholder="Tell us about your brand..."></textarea></div>
+<button class="submit-btn" onclick="submitListing()">Submit Enquiry</button>
+</div>
+<div class="form-success" id="listSuccess">✅ Thank you! We'll be in touch within 48 hours.</div>
+</div>
+</div>
+<!-- DISCLAIMER MODAL -->
+<div class="modal-overlay" id="disclaimerModal">
+<div class="modal-box">
+<button class="modal-close" onclick="closeModal('disclaimerModal')">×</button>
+<div class="modal-title">📋 Legal &amp; Privacy</div>
+<div class="disclaimer-content">
+<h3>About Intimora</h3>
+<p>Intimora is a curated wellness brand discovery platform by Mitraverse Innovations. We feature personal wellness, intimate care, and lifestyle brands in a safe, discreet, and respectful environment.</p>
+<h3>Disclaimer</h3>
+<p>We do not sell products, process payments, or operate a store. All purchases are made directly on the brand's official website. We have no control over product quality, pricing, delivery, or after-sales service.</p>
+<h3>No Liability</h3>
+<p>Intimora is not responsible for any fraud, dispute, defective product, or any issue arising from transactions on third-party brand websites.</p>
+<h3>Affiliate Disclosure</h3>
+<p>Some links are affiliate links. We may earn a small commission when you purchase through our links, at no extra cost to you. This supports keeping Intimora free.</p>
+<h3>Privacy Policy</h3>
+<p>We do not collect, store, or share any personal data. We do not use cookies for tracking. Anonymous click counts are tracked per brand for internal analytics only. Your visit is completely private.</p>
+<h3>Age Policy</h3>
+<p>Intimora is strictly for users aged 18 and above. By entering, you confirm you are of legal adult age in your jurisdiction.</p>
+<h3>Content Policy</h3>
+<p>All content on Intimora is tasteful, non-explicit, and wellness-focused. We do not feature nudity, vulgarity, or explicit material.</p>
+<h3>Contact</h3>
+<p>For enquiries: <a href="https://wa.me/918433689879" style="color:var(--gold);" target="_blank">WhatsApp Us</a> or <a href="mailto:hello@mitraverse.live" style="color:var(--gold);">hello@mitraverse.live</a></p>
+</div>
+</div>
+</div>
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+// ── CONFIG ────────────────────────────────────────────────────
+var GAS_URL = 'https://script.google.com/macros/s/AKfycby_U7ax1aDWd5HSMbOzXPw7OyHuIfsAqMlOx_e-YyP_fJQ3e0mgz9koJWGN7cENUa-zzA/exec';
+// e.g. 'https://script.google.com/macros/s/XXXXXXXXXX/exec'
+
+// ── STATE ─────────────────────────────────────────────────────
+var allBrands       = [];
+var displayedCount  = 0;
+var PAGE_SIZE       = 12;
+var currentCategory = 'All';
+var currentGender   = 'all';
+var currentSearch   = '';
+var isLoading       = false;
+var sponsoredShown  = false;
+
+// ── AGE GATE ──────────────────────────────────────────────────
+function enterMall() {
+  sessionStorage.setItem('intimora_age_ok', '1');
+  document.getElementById('ageGate').style.display = 'none';
+  showApp();
+}
+
+function showApp() {
+  ['hero','topbar','genderBar','floorTabs','resultsBar','mallLayout','mainFooter']
+    .forEach(function(id){ document.getElementById(id).style.display = ''; });
+  loadBrands();
+  setupInfiniteScroll();
+  document.getElementById('searchInput').addEventListener('input', function(){
+    currentSearch = this.value;
+    resetAndRender();
+  });
+}
+
+// Check gate on load
+window.onload = function() {
+  if (sessionStorage.getItem('intimora_age_ok') === '1') {
+    document.getElementById('ageGate').style.display = 'none';
+    showApp();
+  }
+  // Hide privacy pill after 6s
+  setTimeout(function(){
+    var p = document.getElementById('privacyPill');
+    if (p) p.style.opacity = '0';
+    setTimeout(function(){ if(p) p.style.display='none'; }, 400);
+  }, 6000);
+};
+
+// ── GENDER THEME ───────────────────────────────────────────────
+function setGender(gender, btn) {
+  currentGender = gender;
+  document.documentElement.setAttribute('data-gender', gender);
+  document.querySelectorAll('.gender-btn').forEach(function(b){ b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+
+  var labels = {all:'✨ All Wellness Brands', women:'🌸 Women\'s Wellness', men:'💙 Men\'s Wellness'};
+  showToast(gender === 'all' ? '🌈 All brands' : gender === 'women' ? '🌸 Women\'s wellness' : '💙 Men\'s wellness');
+  resetAndRender();
+}
+
+// ── LOAD BRANDS ───────────────────────────────────────────────
+function loadBrands() {
+  showSkeletons();
+  fetch(GAS_URL + '?action=getBrands')
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (data.success) {
+        allBrands = data.brands;
+        resetAndRender();
+      } else {
+        showError(data.error || 'Could not load brands.');
+      }
+    })
+    .catch(function(){ showError('Connection error. Please refresh.'); });
+}
+
+// ── FILTER + RENDER ───────────────────────────────────────────
+function getFiltered() {
+  return allBrands.filter(function(b) {
+    var catOk    = currentCategory === 'All' || b.category === currentCategory;
+    var genderOk = currentGender   === 'all' ||
+                   !b.gender || b.gender === 'All' ||
+                   b.gender.toLowerCase() === currentGender;
+    var q        = currentSearch.toLowerCase();
+    var searchOk = !q ||
+      (b.brand_name||'').toLowerCase().includes(q) ||
+      (b.category||'').toLowerCase().includes(q)   ||
+      (b.tags||'').toLowerCase().includes(q);
+    return catOk && genderOk && searchOk;
+  });
+}
+
+function resetAndRender() {
+  displayedCount = 0;
+  sponsoredShown = false;
+  document.getElementById('brandGrid').innerHTML = '';
+
+  var filtered = getFiltered();
+  var label = currentCategory === 'All' ? 'All Wellness Brands' : currentCategory;
+  if (currentGender !== 'all') label += ' — ' + (currentGender === 'women' ? 'Women' : 'Men');
+  document.getElementById('sectionLabel').textContent =
+    (currentGender === 'women' ? '🌸 ' : currentGender === 'men' ? '💙 ' : '✨ ') + label;
+  document.getElementById('resultsCount').textContent = filtered.length + ' brands';
+
+  if (filtered.length === 0) {
+    document.getElementById('brandGrid').innerHTML =
+      '<div class="empty-state"><div class="emoji">🌿</div><p>No brands found. Try a different filter.</p></div>';
+    return;
+  }
+  renderNextPage(filtered);
+}
+
+function renderNextPage(filtered) {
+  if (isLoading) return;
+  var grid  = document.getElementById('brandGrid');
+  var slice = filtered || getFiltered();
+  var end   = Math.min(displayedCount + PAGE_SIZE, slice.length);
+
+  for (var i = displayedCount; i < end; i++) {
+    // Sponsored slot after 5th item, once
+    if (i === 5 && !sponsoredShown) {
+      grid.appendChild(makeSponsoredSlot());
+      sponsoredShown = true;
+    }
+    // Ad slot every 3
+    if (i > 0 && i % 3 === 0) grid.appendChild(makeAdSlot(i));
+    grid.appendChild(makeCard(slice[i], i));
+  }
+  displayedCount = end;
+}
+
+// ── INFINITE SCROLL ───────────────────────────────────────────
+function setupInfiniteScroll() {
+  var trigger  = document.getElementById('loadMoreTrigger');
+  var spinner  = document.getElementById('loadingSpinner');
+  var observer = new IntersectionObserver(function(entries) {
+    if (entries[0].isIntersecting && !isLoading) {
+      var filtered = getFiltered();
+      if (displayedCount >= filtered.length) return;
+      isLoading = true;
+      spinner.style.display = 'block';
+      setTimeout(function() {
+        renderNextPage(filtered);
+        spinner.style.display = 'none';
+        isLoading = false;
+      }, 600);
+    }
+  }, { rootMargin:'200px' });
+  observer.observe(trigger);
+}
+
+// ── BUILD CARD ────────────────────────────────────────────────
+function makeCard(brand, idx) {
+  var isFeatured  = brand.featured  === 'TRUE';
+  var isSponsored = brand.sponsored === 'TRUE';
+
+  var card = document.createElement('div');
+  card.className = 'brand-card' + (isFeatured ? ' featured' : '');
+  card.style.animationDelay = ((idx % PAGE_SIZE) * 0.04) + 's';
+
+  var brandColor = brand.brand_color || '#c9a0dc';
+  var splashUrl  = brand.splash_url  || '';
+  var logoUrl    = brand.logo_url    || '';
+
+  // Sponsored badge
+  if (isSponsored) {
+    var sTag = document.createElement('div');
+    sTag.className = 'sponsored-tag';
+    sTag.textContent = '★ Sponsored';
+    card.appendChild(sTag);
+  }
+
+  // TOP STRIP — brand name + logo (no text on photo)
+  var top = document.createElement('div');
+  top.className = 'card-top';
+  top.style.background = brandColor + '18';
+
+  // Logo
+  if (logoUrl) {
+    var logoImg = document.createElement('img');
+    logoImg.className = 'card-logo';
+    logoImg.src = logoUrl;
+    logoImg.alt = brand.brand_name || '';
+    logoImg.onerror = function(){ this.style.display='none'; };
+    top.appendChild(logoImg);
+  } else {
+    var logoFb = document.createElement('div');
+    logoFb.className = 'card-logo-fallback';
+    logoFb.style.background = brandColor;
+    logoFb.textContent = getCategoryEmoji(brand.category);
+    top.appendChild(logoFb);
+  }
+
+  // Info
+  var info = document.createElement('div');
+  info.className = 'card-info';
+  info.innerHTML =
+    '<div class="card-brand-name">' + esc(brand.brand_name||'') + '</div>' +
+    '<div class="card-tagline">' + esc(brand.tagline||'') + '</div>';
+  top.appendChild(info);
+
+  // Badge
+  var badge = document.createElement('div');
+  badge.className = 'card-badge';
+  badge.style.background = brandColor;
+  badge.textContent = brand.category ? brand.category.split(' ')[0] : '';
+  top.appendChild(badge);
+
+  // SPLASH — full area, no text on it
+  var splashEl;
+  if (splashUrl) {
+    splashEl = document.createElement('div');
+    splashEl.className = 'card-splash';
+    splashEl.style.backgroundImage = 'url(' + splashUrl + ')';
+    splashEl.style.backgroundColor = brandColor + '44';
+  } else {
+    splashEl = document.createElement('div');
+    splashEl.className = 'card-splash-fallback';
+    splashEl.style.background = 'linear-gradient(135deg,' + brandColor + '22,' + brandColor + '44)';
+    splashEl.textContent = getCategoryEmoji(brand.category);
+  }
+
+  // DOOR
+  var door = document.createElement('div');
+  door.className = 'card-door';
+  door.innerHTML = '<span class="door-icon">🚪</span> Visit Brand';
+
+  card.appendChild(top);
+  card.appendChild(splashEl);
+  card.appendChild(door);
+
+  card.addEventListener('click', function(){ openStore(brand); });
+  return card;
+}
+
+// ── SPONSORED SLOT ────────────────────────────────────────────
+function makeSponsoredSlot() {
+  var s = document.createElement('div');
+  s.className = 'sponsored-slot wide';
+  s.innerHTML =
+    '<div class="sp-icon">⭐</div>' +
+    '<div class="sp-title">Featured Placement Available</div>' +
+    '<div class="sp-sub">Showcase your wellness brand to thousands of health-conscious shoppers.<br/>Prime placement. Discreet. Effective.</div>' +
+    '<a class="sp-cta" href="https://wa.me/918433689879" target="_blank">Get Featured →</a>';
+  return s;
+}
+
+// ── AD SLOT ───────────────────────────────────────────────────
+function makeAdSlot(idx) {
+  var s = document.createElement('div');
+  s.className = 'ad-slot-card';
+  s.innerHTML =
+    '<div style="font-size:24px;opacity:0.3;">🌿</div>' +
+    '<div class="ad-slot-title">Your Brand Here</div>' +
+    '<div class="ad-slot-sub">Reach wellness-focused shoppers</div>' +
+    '<a class="ad-slot-link" href="https://wa.me/918433689879" target="_blank">Advertise with us</a>';
+  return s;
+}
+
+// ── DOOR ANIMATION ────────────────────────────────────────────
+function openStore(brand) {
+  fetch(GAS_URL + '?action=logClick&brand_id=' + encodeURIComponent(brand.brand_id||'')).catch(function(){});
+
+  var overlay   = document.getElementById('doorOverlay');
+  var doorLeft  = document.getElementById('doorLeft');
+  var doorRight = document.getElementById('doorRight');
+  var label     = document.getElementById('doorLabel');
+  var splash    = brand.splash_url || '';
+  var color     = brand.brand_color || '#c9a0dc';
+
+  var bg = splash
+    ? 'linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),url(' + splash + ') center/cover no-repeat'
+    : 'linear-gradient(135deg,' + color + ',' + color + '88)';
+
+  doorLeft.style.background  = bg;
+  doorRight.style.background = bg;
+  label.textContent = 'Welcome to ' + (brand.brand_name||'');
+  label.style.opacity = '1';
+  label.style.transform = 'translateY(0)';
+
+  overlay.classList.add('active');
+  setTimeout(function(){ overlay.classList.add('open'); }, 80);
+
+  setTimeout(function(){
+    var url = (brand.affiliate_url && brand.affiliate_url.trim())
+      ? brand.affiliate_url : brand.website_url;
+    if (url) window.open(url, '_blank');
+    setTimeout(function(){
+      overlay.classList.remove('open');
+      setTimeout(function(){ overlay.classList.remove('active'); }, 700);
+    }, 300);
+  }, 1700);
+}
+
+// ── FILTERS ───────────────────────────────────────────────────
+function filterCategory(cat, btn) {
+  currentCategory = cat;
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  resetAndRender();
+}
+
+// ── SHUFFLE ───────────────────────────────────────────────────
+function shuffleBrands() {
+  if (!allBrands.length) return;
+  allBrands = allBrands.slice().sort(function(){ return Math.random() - 0.5; });
+  resetAndRender();
+  showToast('🔀 Brands shuffled!');
+}
+
+// ── MODALS ────────────────────────────────────────────────────
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.addEventListener('click', function(e){
+  if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('open');
+});
+
+// ── SUBMIT LISTING ────────────────────────────────────────────
+function submitListing() {
+  var name    = document.getElementById('f_name').value.trim();
+  var website = document.getElementById('f_website').value.trim();
+  var cat     = document.getElementById('f_category').value;
+  var gender  = document.getElementById('f_gender').value;
+  var email   = document.getElementById('f_email').value.trim();
+  var msg     = document.getElementById('f_message').value.trim();
+
+  if (!name || !website || !cat || !gender || !email) {
+    alert('Please fill in all required fields.'); return;
+  }
+  var btn = document.querySelector('#listModal .submit-btn');
+  btn.textContent = 'Submitting...'; btn.disabled = true;
+
+  var p = new URLSearchParams({action:'submitListing',brand_name:name,website:website,category:cat,gender:gender,email:email,message:msg});
+  fetch(GAS_URL + '?' + p.toString())
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (data.success) {
+        document.getElementById('listFormWrap').style.display = 'none';
+        document.getElementById('listSuccess').style.display  = 'block';
+      } else {
+        alert('Error: ' + (data.error||'Unknown'));
+        btn.textContent = 'Submit Enquiry'; btn.disabled = false;
+      }
+    })
+    .catch(function(){ alert('Something went wrong.'); btn.textContent = 'Submit Enquiry'; btn.disabled = false; });
+}
+
+// ── HELPERS ───────────────────────────────────────────────────
+function showSkeletons() {
+  document.getElementById('brandGrid').innerHTML =
+    '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+}
+function showError(msg) {
+  document.getElementById('brandGrid').innerHTML =
+    '<div class="empty-state"><div class="emoji">⚠️</div><p>' + msg + '</p></div>';
+}
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function getCategoryEmoji(cat) {
+  var m = {
+    'Personal Wellness':'🌿','Couples Wellness':'💜',
+    'Women\'s Wellness':'🌸','Men\'s Wellness':'💙',
+    'Self Care':'🛁','Premium Wellness':'⭐','Intimate Care':'🌺'
+  };
+  return m[cat] || '✨';
+}
+</script>
+<!-- MITRA_ADS_INJECTED -->
+<div class="mitra-ad-wrapper ad-160x600">
+<script>
+  atOptions = {
+    'key' : 'bda1b73882d1279465aa414997c543ad',
+    'format' : 'iframe',
+    'height' : 600,
+    'width' : 160,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/bda1b73882d1279465aa414997c543ad/invoke.js"></script>
+</div>
+<div class="mitra-ad-wrapper ad-300x250">
+<script>
+  atOptions = {
+    'key' : '874c3e24c8e4e0ac1e54e69c3867102e',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/874c3e24c8e4e0ac1e54e69c3867102e/invoke.js"></script>
+</div>
+<div class="mitra-ad-wrapper ad-728x90">
+<script>
+  atOptions = {
+    'key' : '75beff15f4995307dc48eb9743360ea7',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/75beff15f4995307dc48eb9743360ea7/invoke.js"></script>
+</div>
+<!-- MITRA_ADS_V3 --><!-- MITRA_WORDMARK_V1 -->
+<script id="mitra-hamburger-js">
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    const toggle = document.querySelector(".mitra-menu-toggle");
+    const menu = document.querySelector(".mitra-mobile-menu");
+
+    if(toggle && menu){
+
+        toggle.addEventListener("click", function(){
+
+            menu.classList.toggle("active");
+
+        });
+    }
+});
+
+</script>
+<!-- MITRA_SEO_HAMBURGER_V1 --></body>
+</html>

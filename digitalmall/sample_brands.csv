@@ -1,0 +1,21 @@
+brand_id,name,tagline,country,flag_emoji,category,brand_color,awning_color,text_color,logo_url,affiliate_url,website_url,description,founded_year,is_featured,is_active
+brand_001,Apple,Think Different.,USA,🇺🇸,Tech,#1d1d1f,#2d2d2f,#f5f5f7,https://logo.clearbit.com/apple.com,https://apple.com,https://apple.com,World's most valuable consumer technology brand,1976,TRUE,TRUE
+brand_002,Nike,Just Do It.,USA,🇺🇸,Sports,#ffffff,#111111,#111111,https://logo.clearbit.com/nike.com,https://nike.com,https://nike.com,Global leader in athletic footwear and apparel,1964,TRUE,TRUE
+brand_003,Zara,New Collection In.,Spain,🇪🇸,Fashion,#ffffff,#000000,#000000,https://logo.clearbit.com/zara.com,https://zara.com,https://zara.com,Fast fashion retailer from Inditex group,1975,FALSE,TRUE
+brand_004,Samsung,Do What You Can't.,South Korea,🇰🇷,Tech,#1428a0,#0f1f7a,#ffffff,https://logo.clearbit.com/samsung.com,https://samsung.com,https://samsung.com,Global electronics and technology giant,1969,TRUE,TRUE
+brand_005,Hermès,Artisan of fine goods.,France,🇫🇷,Luxury,#f5f0e8,#d4611a,#2c2c2c,https://logo.clearbit.com/hermes.com,https://hermes.com,https://hermes.com,French luxury goods house since 1837,1837,TRUE,TRUE
+brand_006,Gucci,Italian luxury fashion.,Italy,🇮🇹,Luxury,#2d2417,#1a1410,#c9a84c,https://logo.clearbit.com/gucci.com,https://gucci.com,https://gucci.com,Iconic Italian luxury fashion house,1921,FALSE,TRUE
+brand_007,Adidas,Impossible Is Nothing.,Germany,🇩🇪,Sports,#ffffff,#000000,#000000,https://logo.clearbit.com/adidas.com,https://adidas.com,https://adidas.com,German multinational sports brand,1949,FALSE,TRUE
+brand_008,IKEA,The Wonderful Everyday.,Sweden,🇸🇪,Home,#0051a2,#003d7a,#f5c842,https://logo.clearbit.com/ikea.com,https://ikea.com,https://ikea.com,World's largest furniture retailer,1943,FALSE,TRUE
+brand_009,Sony,Be Moved.,Japan,🇯🇵,Tech,#000000,#111111,#ffffff,https://logo.clearbit.com/sony.com,https://sony.com,https://sony.com,Japanese multinational technology conglomerate,1946,FALSE,TRUE
+brand_010,Louis Vuitton,The Art of Travel.,France,🇫🇷,Luxury,#f0ebe0,#8b6914,#3d2b0a,https://logo.clearbit.com/louisvuitton.com,https://louisvuitton.com,https://louisvuitton.com,French fashion house and luxury goods company,1854,TRUE,TRUE
+brand_011,H&M,Fashion and Quality.,Sweden,🇸🇪,Fashion,#e50010,#cc0000,#ffffff,https://logo.clearbit.com/hm.com,https://hm.com,https://hm.com,Swedish multinational clothing retail company,1947,FALSE,TRUE
+brand_012,Toyota,Let's Go Places.,Japan,🇯🇵,Automotive,#eb0a1e,#c00a18,#ffffff,https://logo.clearbit.com/toyota.com,https://toyota.com,https://toyota.com,World's largest automobile manufacturer,1937,FALSE,TRUE
+brand_013,Coca-Cola,Open Happiness.,USA,🇺🇸,Food,#f40000,#cc0000,#ffffff,https://logo.clearbit.com/coca-cola.com,https://coca-cola.com,https://coca-cola.com,World's most recognised beverage brand,1892,FALSE,TRUE
+brand_014,Chanel,Elegance is refusal.,France,🇫🇷,Luxury,#000000,#111111,#ffffff,https://logo.clearbit.com/chanel.com,https://chanel.com,https://chanel.com,Iconic French luxury fashion brand,1910,FALSE,TRUE
+brand_015,Microsoft,Empower every person.,USA,🇺🇸,Tech,#00a4ef,#005a9e,#ffffff,https://logo.clearbit.com/microsoft.com,https://microsoft.com,https://microsoft.com,Global software and cloud technology leader,1975,FALSE,TRUE
+brand_016,Prada,Quality is never an accident.,Italy,🇮🇹,Luxury,#ffffff,#000000,#000000,https://logo.clearbit.com/prada.com,https://prada.com,https://prada.com,Iconic Italian luxury fashion house,1913,FALSE,TRUE
+brand_017,Uniqlo,Made for All.,Japan,🇯🇵,Fashion,#ff0000,#cc0000,#ffffff,https://logo.clearbit.com/uniqlo.com,https://uniqlo.com,https://uniqlo.com,Japanese casual fashion retail company,1984,FALSE,TRUE
+brand_018,Amazon,Work hard. Have fun.,USA,🇺🇸,Tech,#131921,#0a1120,#ff9900,https://logo.clearbit.com/amazon.com,https://amazon.com,https://amazon.com,World's largest e-commerce platform,1994,TRUE,TRUE
+brand_019,Levi's,Quality never goes out of style.,USA,🇺🇸,Fashion,#c41230,#8b0e22,#ffffff,https://logo.clearbit.com/levis.com,https://levi.com,https://levi.com,The original American denim brand,1853,FALSE,TRUE
+brand_020,Rolex,A crown for every achievement.,Switzerland,🇨🇭,Luxury,#006039,#004a2c,#c9a84c,https://logo.clearbit.com/rolex.com,https://rolex.com,https://rolex.com,World's most prestigious watch brand,1905,FALSE,TRUE

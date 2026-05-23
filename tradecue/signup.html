@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeCue — Set Up Security</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F1FAEE;
+            color: #1D3557;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        /* ── Card ── */
+        .setup-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+            text-align: center;
+        }
+
+        .setup-logo {
+            height: 40px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ── Steps ── */
+        .step { display: none; }
+        .step.active { display: block; }
+
+        /* ── Step indicator ── */
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .step-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            transition: background 0.3s;
+        }
+        .step-dot.active { background: #1D3557; }
+        .step-dot.done   { background: #16a34a; }
+
+        /* ── Headings ── */
+        .setup-card h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1D3557;
+        }
+        .setup-card p {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 1.8rem;
+            line-height: 1.6;
+        }
+
+        /* ── PIN dots display ── */
+        .pin-display {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .pin-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            background: transparent;
+            transition: all 0.2s;
+        }
+        .pin-dot.filled {
+            background: #1D3557;
+            border-color: #1D3557;
+        }
+        .pin-dot.error {
+            background: #E63946;
+            border-color: #E63946;
+        }
+
+        /* ── Number pad ── */
+        .numpad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            max-width: 280px;
+            margin: 0 auto 1.5rem;
+        }
+        .num-btn {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1D3557;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: 'Inter', sans-serif;
+        }
+        .num-btn:hover  { background: #1D3557; color: #fff; border-color: #1D3557; }
+        .num-btn:active { transform: scale(0.94); }
+        .num-btn.del-btn { font-size: 1rem; color: #E63946; }
+        .num-btn.empty  { visibility: hidden; }
+
+        /* ── Error message ── */
+        .pin-error {
+            font-size: 0.82rem;
+            color: #E63946;
+            min-height: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ── Primary button ── */
+        .primary-btn {
+            width: 100%;
+            background: #1D3557;
+            color: #fff;
+            border: none;
+            padding: 0.85rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: 'Inter', sans-serif;
+            margin-top: 0.5rem;
+        }
+        .primary-btn:hover    { background: #457B9D; }
+        .primary-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        /* ── Secondary button ── */
+        .secondary-btn {
+            width: 100%;
+            background: transparent;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            padding: 0.85rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            margin-top: 0.75rem;
+        }
+        .secondary-btn:hover { background: #f8fafc; color: #1D3557; }
+
+        /* ── Fingerprint icon ── */
+        .fingerprint-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* ── Success icon ── */
+        .success-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* ── Feature list ── */
+        .feature-list {
+            text-align: left;
+            margin-bottom: 1.8rem;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.6rem 0;
+            font-size: 0.9rem;
+            color: #334155;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .feature-item:last-child { border-bottom: none; }
+        .feature-item span { font-size: 1.2rem; }
+
+        /* ── Privacy note ── */
+        .privacy-note {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            margin-top: 1rem;
+            line-height: 1.5;
+        }
+
+        /* ── Webauthn status ── */
+        .webauthn-status {
+            font-size: 0.85rem;
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .webauthn-status.supported    { background: #dcfce7; color: #16a34a; }
+        .webauthn-status.unsupported  { background: #fee2e2; color: #E63946; }
+    </style>
+</head>
+
+<body>
+
+<div class="setup-card">
+
+    <img src="assets/logo.png" alt="TradeCue" class="setup-logo">
+
+    <!-- Step indicator -->
+    <div class="step-indicator">
+        <div class="step-dot active" id="dot-1"></div>
+        <div class="step-dot" id="dot-2"></div>
+        <div class="step-dot" id="dot-3"></div>
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- STEP 1: Welcome           -->
+    <!-- ========================= -->
+    <div class="step active" id="step-1">
+
+        <h2>Welcome to TradeCue 👋</h2>
+        <p>
+            Your investment data stays on your device.
+            Let's set up security so only you can access it.
+        </p>
+
+        <div class="feature-list">
+            <div class="feature-item">
+                <span>🔒</span> Your data never leaves this device
+            </div>
+            <div class="feature-item">
+                <span>📌</span> Protected by a PIN you choose
+            </div>
+            <div class="feature-item">
+                <span>👆</span> Optional fingerprint or Face ID unlock
+            </div>
+            <div class="feature-item">
+                <span>🚫</span> No account, no password, no server
+            </div>
+        </div>
+
+        <button class="primary-btn" onclick="goToStep(2)">
+            Set Up Security
+        </button>
+
+        <p class="privacy-note">
+            By continuing, you agree that TradeCue stores
+            data only in your browser's local storage.
+        </p>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- STEP 2: Set PIN           -->
+    <!-- ========================= -->
+    <div class="step" id="step-2">
+
+        <h2>Set Your PIN 🔐</h2>
+        <p id="pin-instruction">Choose a 4-digit PIN to protect your portfolio.</p>
+
+        <!-- PIN dots -->
+        <div class="pin-display" id="pin-display">
+            <div class="pin-dot" id="dot0"></div>
+            <div class="pin-dot" id="dot1"></div>
+            <div class="pin-dot" id="dot2"></div>
+            <div class="pin-dot" id="dot3"></div>
+        </div>
+
+        <!-- Error -->
+        <div class="pin-error" id="pin-error"></div>
+
+        <!-- Number pad -->
+        <div class="numpad">
+            <button class="num-btn" onclick="enterDigit('1')">1</button>
+            <button class="num-btn" onclick="enterDigit('2')">2</button>
+            <button class="num-btn" onclick="enterDigit('3')">3</button>
+            <button class="num-btn" onclick="enterDigit('4')">4</button>
+            <button class="num-btn" onclick="enterDigit('5')">5</button>
+            <button class="num-btn" onclick="enterDigit('6')">6</button>
+            <button class="num-btn" onclick="enterDigit('7')">7</button>
+            <button class="num-btn" onclick="enterDigit('8')">8</button>
+            <button class="num-btn" onclick="enterDigit('9')">9</button>
+            <button class="num-btn empty"></button>
+            <button class="num-btn" onclick="enterDigit('0')">0</button>
+            <button class="num-btn del-btn" onclick="deleteDigit()">⌫</button>
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- STEP 3: Fingerprint       -->
+    <!-- ========================= -->
+    <div class="step" id="step-3">
+
+        <span class="fingerprint-icon">👆</span>
+        <h2>Enable Biometrics</h2>
+        <p>
+            Use your fingerprint or Face ID to unlock TradeCue
+            instantly — no PIN needed every time.
+        </p>
+
+        <div class="webauthn-status" id="webauthn-status"></div>
+
+        <button class="primary-btn" id="enable-biometric-btn" onclick="registerBiometric()">
+            Enable Fingerprint / Face ID
+        </button>
+
+        <button class="secondary-btn" onclick="skipBiometric()">
+            Skip, use PIN only
+        </button>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- STEP 4: Done              -->
+    <!-- ========================= -->
+    <div class="step" id="step-4">
+
+        <span class="success-icon">✅</span>
+        <h2>You're All Set!</h2>
+        <p>
+            Your TradeCue is now secured.
+            Start adding your holdings and setting up alerts.
+        </p>
+
+        <button class="primary-btn" onclick="finishSetup()">
+            Go to My Portfolio
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ================================================ */
+/* STATE                                            */
+/* ================================================ */
+
+let pinStep    = "set";   /* "set" or "confirm" */
+let firstPIN   = "";
+let currentPIN = "";
+
+
+/* ================================================ */
+/* STEP NAVIGATION                                  */
+/* ================================================ */
+
+function goToStep(n) {
+
+    /* Hide all steps */
+    document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+
+    /* Show target step */
+    const target = document.getElementById(`step-${n}`);
+    if (target) target.classList.add("active");
+
+    /* Update dots */
+    for (let i = 1; i <= 3; i++) {
+        const dot = document.getElementById(`dot-${i}`);
+        if (!dot) continue;
+        dot.classList.remove("active", "done");
+        if (i < n)      dot.classList.add("done");
+        else if (i === n) dot.classList.add("active");
+    }
+
+    /* Check biometric support when reaching step 3 */
+    if (n === 3) checkBiometricSupport();
+}
+
+
+/* ================================================ */
+/* PIN ENTRY                                        */
+/* ================================================ */
+
+function enterDigit(digit) {
+
+    if (currentPIN.length >= 4) return;
+
+    currentPIN += digit;
+    updatePinDots();
+
+    if (currentPIN.length === 4) {
+        setTimeout(() => handlePinComplete(), 200);
+    }
+}
+
+function deleteDigit() {
+    currentPIN = currentPIN.slice(0, -1);
+    updatePinDots();
+    clearPinError();
+}
+
+function updatePinDots() {
+    for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById(`dot${i}`);
+        if (!dot) continue;
+        dot.classList.toggle("filled", i < currentPIN.length);
+        dot.classList.remove("error");
+    }
+}
+
+function clearPinError() {
+    document.getElementById("pin-error").textContent = "";
+}
+
+function showPinError(msg) {
+    document.getElementById("pin-error").textContent = msg;
+    /* Flash dots red */
+    for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById(`dot${i}`);
+        if (dot) {
+            dot.classList.add("error");
+            dot.classList.remove("filled");
+        }
+    }
+    setTimeout(() => {
+        for (let i = 0; i < 4; i++) {
+            const dot = document.getElementById(`dot${i}`);
+            if (dot) dot.classList.remove("error");
+        }
+    }, 600);
+}
+
+
+/* ================================================ */
+/* PIN COMPLETE HANDLER                             */
+/* ================================================ */
+
+function handlePinComplete() {
+
+    if (pinStep === "set") {
+
+        /* First entry — ask to confirm */
+        firstPIN   = currentPIN;
+        currentPIN = "";
+        pinStep    = "confirm";
+
+        document.getElementById("pin-instruction").textContent =
+            "Enter your PIN again to confirm.";
+
+        updatePinDots();
+        clearPinError();
+
+    } else {
+
+        /* Confirmation entry */
+        if (currentPIN === firstPIN) {
+
+            /* PINs match — hash and save */
+            const hashed = simpleHash(currentPIN);
+            localStorage.setItem("tradecue_pin", hashed);
+            localStorage.setItem("tradecue_setup_done", "true");
+
+            /* Move to biometric step */
+            goToStep(3);
+
+        } else {
+
+            /* Mismatch — reset */
+            showPinError("PINs don't match. Try again.");
+            currentPIN = "";
+            firstPIN   = "";
+            pinStep    = "set";
+
+            setTimeout(() => {
+                document.getElementById("pin-instruction").textContent =
+                    "Choose a 4-digit PIN to protect your portfolio.";
+                updatePinDots();
+                clearPinError();
+            }, 800);
+        }
+    }
+}
+
+
+/* ================================================ */
+/* SIMPLE HASH                                      */
+/* Not cryptographic — just obfuscates the PIN      */
+/* so it's not stored as plain text                 */
+/* ================================================ */
+
+function simpleHash(pin) {
+    let hash = 0;
+    const salt = "tradecue_salt_2025";
+    const str  = pin + salt;
+    for (let i = 0; i < str.length; i++) {
+        const char = str.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+    }
+    return hash.toString(16);
+}
+
+
+/* ================================================ */
+/* BIOMETRIC — WebAuthn                             */
+/* ================================================ */
+
+function checkBiometricSupport() {
+
+    const statusEl = document.getElementById("webauthn-status");
+    const btn      = document.getElementById("enable-biometric-btn");
+
+    if (window.PublicKeyCredential) {
+
+        PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()
+            .then(available => {
+
+                if (available) {
+                    statusEl.textContent  = "✓ Fingerprint / Face ID is available on this device.";
+                    statusEl.className    = "webauthn-status supported";
+                    btn.disabled          = false;
+                } else {
+                    statusEl.textContent  = "Biometrics not available on this device. You can use PIN only.";
+                    statusEl.className    = "webauthn-status unsupported";
+                    btn.disabled          = true;
+                }
+            });
+
+    } else {
+        statusEl.textContent = "Your browser doesn't support biometrics. PIN only.";
+        statusEl.className   = "webauthn-status unsupported";
+        btn.disabled         = true;
+    }
+}
+
+
+async function registerBiometric() {
+
+    const btn = document.getElementById("enable-biometric-btn");
+    btn.textContent = "Registering...";
+    btn.disabled    = true;
+
+    try {
+
+        /* Generate a random user ID */
+        const userId = new Uint8Array(16);
+        crypto.getRandomValues(userId);
+
+        const publicKeyOptions = {
+            challenge:  crypto.getRandomValues(new Uint8Array(32)),
+            rp: {
+                name: "TradeCue",
+                id:   window.location.hostname || "localhost"
+            },
+            user: {
+                id:          userId,
+                name:        "tradecue_user",
+                displayName: "TradeCue User"
+            },
+            pubKeyCredParams: [
+                { type: "public-key", alg: -7  },   /* ES256 */
+                { type: "public-key", alg: -257 }    /* RS256 */
+            ],
+            authenticatorSelection: {
+                authenticatorAttachment: "platform",  /* device biometric only */
+                userVerification:        "required"
+            },
+            timeout: 60000
+        };
+
+        const credential = await navigator.credentials.create({
+            publicKey: publicKeyOptions
+        });
+
+        /* Store credential ID for future authentication */
+        const credId = Array.from(new Uint8Array(credential.rawId));
+        localStorage.setItem("tradecue_cred_id", JSON.stringify(credId));
+        localStorage.setItem("tradecue_biometric", "true");
+
+        goToStep(4);
+
+    } catch (error) {
+        console.error("Biometric registration failed:", error);
+        btn.textContent = "Enable Fingerprint / Face ID";
+        btn.disabled    = false;
+        document.getElementById("webauthn-status").textContent =
+            "Registration failed. You can skip and use PIN instead.";
+        document.getElementById("webauthn-status").className =
+            "webauthn-status unsupported";
+    }
+}
+
+
+function skipBiometric() {
+    localStorage.setItem("tradecue_biometric", "false");
+    goToStep(4);
+}
+
+
+/* ================================================ */
+/* FINISH                                           */
+/* ================================================ */
+
+function finishSetup() {
+    /* Mark as just set up — skip lock on first entry */
+    sessionStorage.setItem("tradecue_unlocked", "true");
+    window.location.href = "portfolio.html";
+}
+
+
+/* ================================================ */
+/* GUARD — if already set up, go straight to lock  */
+/* ================================================ */
+
+if (localStorage.getItem("tradecue_setup_done") === "true") {
+    window.location.href = "portfolio.html";
+}
+
+</script>
+
+</body>
+</html>

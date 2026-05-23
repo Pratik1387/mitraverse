@@ -1,0 +1,472 @@
+/* ========================= */
+/* DASHBOARD LAYOUT */
+/* ========================= */
+
+.dashboard-layout {
+
+    display: flex;
+
+    min-height: 100vh;
+
+    background: var(--bg);
+}
+
+
+
+/* ========================= */
+/* SIDEBAR */
+/* ========================= */
+
+.sidebar {
+
+    width: 280px;
+
+    background: var(--primary);
+
+    color: white;
+
+    padding: 30px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    position: sticky;
+
+    top: 0;
+
+    height: 100vh;
+}
+
+
+
+/* LOGO */
+
+.sidebar-logo img {
+
+    width: 180px;
+
+    filter: brightness(0) invert(1);
+
+    margin-bottom: 60px;
+}
+
+
+
+/* NAV LINKS */
+
+.sidebar-links {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+
+.sidebar-links li {
+
+    padding: 16px 20px;
+
+    border-radius: 16px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+    color: rgba(255,255,255,0.75);
+
+    font-weight: 500;
+}
+
+
+.sidebar-links li:hover {
+
+    background: rgba(255,255,255,0.08);
+
+    color: white;
+}
+
+
+
+/* ACTIVE LINK */
+
+.active-link {
+
+    background: rgba(255,255,255,0.12);
+
+    color: white !important;
+}
+
+
+
+/* LOGOUT BUTTON */
+
+.logout-btn {
+
+    width: 100%;
+
+    padding: 16px;
+
+    border-radius: 16px;
+
+    background: rgba(255,255,255,0.1);
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+}
+
+
+.logout-btn:hover {
+
+    background: rgba(255,255,255,0.18);
+}
+
+
+
+/* ========================= */
+/* MAIN CONTENT */
+/* ========================= */
+
+.dashboard-main {
+
+    flex: 1;
+
+    padding: 40px;
+}
+
+
+
+/* ========================= */
+/* TOPBAR */
+/* ========================= */
+
+.topbar {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 40px;
+}
+
+
+.topbar h1 {
+
+    font-size: 38px;
+
+    margin-bottom: 8px;
+}
+
+
+.topbar p {
+
+    color: var(--gray);
+}
+
+
+
+/* TOP BUTTON */
+
+.top-btn {
+
+    background: var(--primary);
+
+    color: white;
+
+    padding: 16px 24px;
+
+    border-radius: 16px;
+
+    font-weight: 600;
+
+    box-shadow: 0 10px 25px rgba(29,53,87,0.15);
+}
+
+
+.top-btn:hover {
+
+    background: var(--secondary);
+
+    transform: translateY(-2px);
+}
+
+
+
+/* ========================= */
+/* STATS GRID */
+/* ========================= */
+
+.stats-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 24px;
+
+    margin-bottom: 40px;
+}
+
+
+
+/* STATS CARD */
+
+.stats-card {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 24px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+
+    border: 1px solid rgba(0,0,0,0.04);
+}
+
+
+.stats-card span {
+
+    color: var(--gray);
+
+    font-size: 14px;
+}
+
+
+.stats-card h2 {
+
+    margin-top: 12px;
+
+    font-size: 34px;
+}
+
+
+
+/* ========================= */
+/* DASHBOARD GRID */
+/* ========================= */
+
+.dashboard-grid {
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr;
+
+    gap: 30px;
+}
+
+
+.dashboard-left,
+.dashboard-right {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 30px;
+}
+
+
+
+/* ========================= */
+/* WIDGET */
+/* ========================= */
+
+.dashboard-widget {
+
+    background: white;
+
+    border-radius: 28px;
+
+    padding: 32px;
+
+    box-shadow: 0 12px 35px rgba(0,0,0,0.04);
+
+    border: 1px solid rgba(0,0,0,0.04);
+}
+
+
+
+/* WIDGET HEADER */
+
+.widget-header {
+
+    margin-bottom: 28px;
+}
+
+
+.widget-header h3 {
+
+    font-size: 24px;
+}
+
+
+
+/* ========================= */
+/* CHART */
+/* ========================= */
+
+.fake-chart {
+
+    height: 320px;
+
+    border-radius: 24px;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 24px;
+
+    font-weight: 700;
+}
+
+
+
+/* ========================= */
+/* TABLE */
+/* ========================= */
+
+.holdings-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+
+.holdings-table th {
+
+    text-align: left;
+
+    padding-bottom: 20px;
+
+    color: var(--gray);
+
+    font-weight: 600;
+}
+
+
+.holdings-table td {
+
+    padding: 18px 0;
+
+    border-top: 1px solid rgba(0,0,0,0.05);
+
+    font-weight: 500;
+}
+
+
+
+/* ========================= */
+/* ALERTS */
+/* ========================= */
+
+.alert-card {
+
+    padding: 18px;
+
+    background: var(--bg);
+
+    border-radius: 18px;
+
+    margin-bottom: 16px;
+
+    line-height: 1.7;
+}
+
+
+
+/* ========================= */
+/* MARKET CIRCLE */
+/* ========================= */
+
+.market-circle {
+
+    width: 180px;
+
+    height: 180px;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #22c55e,
+        #16a34a
+    );
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 42px;
+
+    font-weight: 800;
+
+    margin-bottom: 25px;
+}
+
+
+.market-description {
+
+    text-align: center;
+
+    color: var(--gray);
+}
+
+
+
+/* ========================= */
+/* INSIGHTS */
+/* ========================= */
+
+.insight-item {
+
+    padding: 16px 0;
+
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+
+    color: var(--gray);
+}
+
+
+
+/* ========================= */
+/* COLORS */
+/* ========================= */
+
+.green-text {
+
+    color: #16a34a;
+}
+
+
+.red-text {
+
+    color: var(--action);
+}

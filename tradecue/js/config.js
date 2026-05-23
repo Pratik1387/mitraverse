@@ -1,0 +1,1 @@
+const API_KEY = "18ID0E7LNF4VP22C";

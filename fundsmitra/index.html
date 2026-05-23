@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="description" content="FundsMitra — Collaborative investing and ROSCA savings platform. Your wealth, secured." />
+  <title>FundsMitra — Investing Shortly</title>
+
+  <!-- Professional Finance Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       BRAND TOKENS — FundsMitra (Finance)
+       Category: Savings / Collaborative Investing
+    ============================================= */
+    :root {
+      /* Palette inspired by top right of image_476216.jpg */
+      --primary:         #38BDF8;   /* Sky Teal — growth and transparency */
+      --primary-dim:     #0369A1;
+      --primary-glow:    rgba(56, 189, 248, 0.15);
+      --secondary:       #94A3B8;   /* Steel Slate — structural trust */
+      --secondary-dim:   #475569;
+
+      /* DEEP FINANCE THEME */
+      --bg-base:         #0F172A; 
+      --bg-surface:      #1E293B;
+      --bg-card:         #111E2F;
+      --bg-card-alt:     #0D1525;
+      --bg-hover:        #1E2E45;
+
+      --text-primary:    #F8FAFC;
+      --text-secondary:  #94A3B8;
+      --text-muted:      #475569;
+
+      --border-subtle:   rgba(255,255,255,0.05);
+      --border-mid:      rgba(255,255,255,0.10);
+      --border-accent:   rgba(56, 189, 248, 0.3);
+
+      --radius-sm:  4px;
+      --radius-md:  10px;
+      --radius-lg:  16px;
+
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body:    'Inter', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Financial Grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 70% 20%, rgba(56,189,248,0.08) 0%, transparent 50%),
+        linear-gradient(rgba(56,189,248,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 60px 60px, 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      height: 85px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-mid);
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--primary); }
+
+    .nav-links { display: flex; gap: 25px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-secondary); font-size: 14px; font-weight: 500; transition: 0.3s; }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* HERO */
+    header { padding: 90px 0 70px; text-align: left; }
+    .secure-tag { 
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: var(--primary-glow); 
+      border: 1px solid var(--border-accent); border-radius: 4px; font-family: var(--font-display); 
+      font-size: 12px; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 25px;
+    }
+    h1 { font-family: var(--font-display); font-size: clamp(45px, 8vw, 90px); line-height: 0.95; margin-bottom: 25px; font-weight: 700; }
+    h1 em { font-style: normal; color: var(--primary); }
+
+    /* BENTO GRID */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 240px;
+      gap: 15px;
+      margin-bottom: 80px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 35px;
+      transition: 0.4s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .card:hover { border-color: var(--primary); background: var(--bg-hover); transform: translateY(-4px); }
+
+    .card-main { grid-column: span 8; grid-row: span 2; justify-content: flex-start; background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%); }
+    .card-stat { grid-column: span 4; background: var(--bg-card-alt); text-align: center; align-items: center; }
+
+    .card h3 { font-family: var(--font-display); font-size: 32px; margin-bottom: 12px; font-weight: 700; }
+    .card p { color: var(--text-secondary); font-size: 15px; line-height: 1.6; }
+
+    /* FORM */
+    .invest-form { margin-top: 40px; display: flex; gap: 10px; max-width: 500px; }
+    input { 
+      flex: 1; background: #000000; border: 1px solid var(--border-mid); 
+      padding: 16px; color: white; outline: none; border-radius: 4px;
+    }
+    button { 
+      background: var(--primary); color: #0F172A; border: none; 
+      padding: 0 30px; font-family: var(--font-display); font-weight: 700; cursor: pointer; transition: 0.3s; border-radius: 4px;
+    }
+    button:hover { background: #FFFFFF; }
+
+    /* FOOTER */
+    footer { padding: 60px 0; border-top: 1px solid var(--border-subtle); text-align: center; }
+    .back-btn { text-decoration: none; color: var(--primary); font-family: var(--font-display); font-weight: 700; font-size: 18px; transition: 0.3s; }
+    .back-btn:hover { color: #FFFFFF; }
+
+    @media (max-width: 900px) {
+      .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+      .card-main, .card-stat { grid-column: span 1; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrap">
+    <nav class="navbar">
+      <a href="#" class="logo">Funds<span>Mitra</span></a>
+      <ul class="nav-links">
+        <li><a href="#">Savings</a></li>
+        <li><a href="#">Security</a></li>
+        <li><a href="https://mitraverse.live" target="_blank">Ecosystem</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <div class="secure-tag">Encrypted &amp; Secured</div>
+      <h1>Wealth <em>multiplied</em><br>through community.</h1>
+      <p style="color: var(--text-secondary); max-width: 550px; margin-top: 25px;">FundsMitra is the financial heart of the Mitraverse ecosystem. We are modernizing ROSCA savings and collaborative investing to build secure future wealth for every partner.</p>
+    </header>
+
+    <div class="bento">
+      <div class="card card-main">
+        <h3>Capital HQ.</h3>
+        <p>Our secure ledger technology and collaborative pool algorithms are in final auditing. We are not just building a savings app; we are building a new standard for community-driven finance.</p>
+        <div class="invest-form">
+          <input type="email" placeholder="Email for private beta access">
+          <button>REQUEST</button>
+        </div>
+      </div>
+
+      <div class="card card-stat">
+        <h3 style="color: var(--primary); font-size: 50px;">A+</h3>
+        <p>Projected security rating for our collaborative lending protocols.</p>
+      </div>
+
+      <div class="card card-stat" style="background: var(--primary); border: none;">
+        <h3 style="color: #0F172A;">Mitraverse Finance</h3>
+        <p style="color: rgba(15, 23, 42, 0.8);">One platform, multiple possibilities. Integrated wealth management.</p>
+      </div>
+    </div>
+
+    <footer>
+      <p style="font-family: var(--font-display); font-size: 18px; color: var(--text-muted); margin-bottom: 20px;">© 2026 FundsMitra · A Mitraverse Innovations Brand</p>
+      <a href="https://mitraverse.live" target="_blank" class="back-btn">Return to Ecosystem ↗</a>
+    </footer>
+  </div>
+
+</body>
+</html>

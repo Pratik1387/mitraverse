@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F5F2ED" />
+  <meta name="description" content="BookMitra — Your digital sanctuary for stories, knowledge, and community reading." />
+  <title>BookMitra — Turning the Page Soon</title>
+
+  <!-- Literary and clean fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       BRAND TOKENS — BookMitra (Lifestyle & Community)
+       Category: Books / Literature / Knowledge
+    ============================================= */
+    :root {
+      /* Palette: Paper Beige and Ink Blue */
+      --primary:         #1E293B;   /* Ink Blue — depth and wisdom */
+      --primary-dim:     #0F172A;
+      --primary-glow:    rgba(30, 41, 59, 0.1);
+      --secondary:       #D4C9B5;   /* Aged Vellum — classic and warm */
+      --secondary-dim:   #B8AC94;
+      --secondary-glow:  rgba(212, 201, 181, 0.2);
+
+      /* LIBRARY THEME */
+      --bg-base:         #F5F2ED; 
+      --bg-surface:      #FFFFFF;
+      --bg-card:         #FFFFFF;
+      --bg-card-alt:     #EFECE6;
+      --bg-hover:        #F8F7F4;
+
+      --text-primary:    #1A1A1A;   /* Typewriter Black */
+      --text-secondary:  #4A4A4A;
+      --text-muted:      #7A7A7A;
+
+      --border-subtle:   rgba(30, 41, 59, 0.08);
+      --border-mid:      rgba(30, 41, 59, 0.15);
+      --border-accent:   rgba(30, 41, 59, 0.3);
+
+      --radius-sm:  4px; /* Sharper corners for a paper/book feel */
+      --radius-md:  8px;
+      --radius-lg:  12px;
+
+      --font-display: 'Baskervville', serif;
+      --font-body:    'Inter', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Soft Vellum Texture background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(212,201,181,0.2) 0%, transparent 50%),
+        radial-gradient(circle at 20% 90%, rgba(30,41,59,0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAVBAR - Understated & Elegant */
+    .navbar {
+      height: 90px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--text-primary);
+    }
+
+    .logo span { color: var(--text-muted); font-style: italic; }
+
+    .nav-links { display: flex; gap: 30px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-secondary); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* HERO */
+    header { padding: 100px 0 60px; text-align: center; }
+    .status { 
+      font-family: var(--font-display); font-style: italic; font-size: 18px; 
+      color: var(--text-muted); margin-bottom: 20px;
+    }
+    h1 { font-family: var(--font-display); font-size: clamp(40px, 6vw, 70px); line-height: 1.2; margin-bottom: 25px; }
+
+    /* BENTO GRID - Book Stack Style */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 100px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      padding: 40px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+      transition: 0.4s;
+    }
+
+    .card:hover { transform: translateY(-5px); border-color: var(--primary); }
+
+    .card-full { grid-column: span 2; }
+
+    .card h3 { font-family: var(--font-display); font-size: 30px; margin-bottom: 15px; }
+    .card p { color: var(--text-secondary); font-size: 16px; }
+
+    /* NOTIFY FORM */
+    .notify { margin-top: 40px; display: flex; gap: 0; }
+    input { 
+      flex: 1; background: var(--bg-card-alt); border: 1px solid var(--border-mid); 
+      padding: 15px 20px; border-radius: var(--radius-sm) 0 0 var(--radius-sm); outline: none;
+    }
+    button { 
+      background: var(--primary); color: #FFFFFF; border: none; 
+      padding: 0 30px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-weight: 600; cursor: pointer; transition: 0.3s;
+    }
+    button:hover { background: var(--primary-dim); }
+
+    /* FOOTER */
+    footer { padding: 80px 0; text-align: center; border-top: 1px solid var(--border-subtle); }
+    .back-btn { text-decoration: none; color: var(--text-primary); font-family: var(--font-display); font-size: 16px; border-bottom: 2px solid var(--primary); padding-bottom: 4px; transition: 0.3s; }
+    .back-btn:hover { opacity: 0.6; }
+
+    @media (max-width: 700px) {
+      .bento { grid-template-columns: 1fr; }
+      .card-full { grid-column: span 1; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrap">
+    <nav class="navbar">
+      <a href="#" class="logo">Book<span>Mitra</span></a>
+      <ul class="nav-links">
+        <li><a href="#">The Library</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="https://mitraverse.live" target="_blank">Ecosystem</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <div class="status">Currently Indexing...</div>
+      <h1>A sanctuary for those<br>who live in stories.</h1>
+      <p style="color: var(--text-secondary); max-width: 600px; margin: 30px auto;">BookMitra is the literary heart of the Mitraverse ecosystem. We are building a space where readers, writers, and thinkers connect through the power of the written word.</p>
+    </header>
+
+    <div class="bento">
+      <div class="card card-full">
+        <h3>A New Chapter.</h3>
+        <p>We are currently curating our digital collection and setting up community reading rooms. From rare classics to modern masterpieces, your personal library is being prepared.</p>
+        <div class="notify">
+          <input type="email" placeholder="Your email for early access">
+          <button>Subscribe</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Community First.</h3>
+        <p>Join private reading circles and engage in deep discussions with fellow bibliophiles.</p>
+      </div>
+
+      <div class="card" style="background: var(--primary); color: #FFFFFF;">
+        <h3 style="color: #FFFFFF;">Mitraverse Original.</h3>
+        <p style="color: rgba(255,255,255,0.7);">Seamlessly integrated into your lifestyle. One ecosystem, endless knowledge.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p style="font-family: var(--font-display); margin-bottom: 20px;">BookMitra — a Mitraverse Innovations Brand</p>
+    <a href="https://mitraverse.live" target="_blank" class="back-btn">Return to Ecosystem</a>
+  </footer>
+
+</body>
+</html>

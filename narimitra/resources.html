@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NariMitra | Growth & Rights Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/resources.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ============================================================
+     NAVBAR  (uses style.css — consistent with all pages)
+     ============================================================ -->
+
+<nav class="navbar">
+    <div class="nav-left">
+        <button class="hamburger" onclick="toggleMenu()">☰</button>
+        <a href="index.html">
+            <img src="assets/images/logo.png" class="logo" alt="NariMitra Logo">
+        </a>
+    </div>
+    <div class="nav-center">
+        <a href="index.html">Home</a>
+        <a href="find-jobs.html">Find Jobs</a>
+        <a href="find-candidates.html">Find Candidates</a>
+        <a href="resources.html" class="active-link" style="color:#DE638A !important; border-bottom:2px solid #DE638A;">Growth Hub</a>
+        <a href="about.html">About Us</a>
+    </div>
+    <div class="nav-right">
+        <span style="cursor:pointer" onclick="changeLang('en')">ENGLISH</span> |
+        <span style="cursor:pointer" onclick="changeLang('hi')">हिंदी</span> |
+        <span style="cursor:pointer" onclick="changeLang('mr')">मराठी</span>
+    </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+
+<section class="hero">
+    <div class="hero-badge">Growth & Rights Hub</div>
+    <h1>Learn. Know Your Rights.<br><em>Grow Together.</em></h1>
+    <p>Career growth, legal awareness, mentorship, community, and opportunities — built to empower women across every stage of life.</p>
+</section>
+
+<div class="container">
+
+    <!-- ==========================================================
+         MITRA TV
+         ========================================================== -->
+
+    <div class="section-block">
+        <h2 class="section-title">Mitra TV</h2>
+        <p class="section-sub">Curated learning experiences for women navigating careers, entrepreneurship, leadership, and personal growth.</p>
+
+        <div class="tv-section">
+            <div class="player">
+                <iframe id="player"
+                    src="https://www.youtube.com/embed/G5VY2a6JgJk"
+                    frameborder="0"
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div class="playlist" id="playlist">
+                <h4>Watch Paths</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================
+         KNOWLEDGE SHIELD
+         ========================================================== -->
+
+    <div class="section-block">
+        <h2 class="section-title">Knowledge Shield</h2>
+        <p class="section-sub">Know your rights. Protect your future. Simplified legal awareness designed for modern women.</p>
+
+        <div class="law-grid">
+
+            <div class="law-card" onclick="openModal('BNS 78 — Stalking Protection', 'Under the Bharatiya Nyaya Sanhita, Section 78 protects women from stalking — repeated unwanted contact, monitoring movements, watching someone, or contacting through any means including online. A first offence carries up to 3 years imprisonment. Repeated offences carry up to 5 years. You have the right to file an FIR directly at any police station.')">
+                <div class="law-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="law-number">BNS 78</div>
+                <h3>Stalking Protection</h3>
+                <p>Protection against repeated harassment, monitoring, and unwanted contact online or offline.</p>
+                <div class="tap-hint">Tap to know more →</div>
+            </div>
+
+            <div class="law-card" onclick="openModal('BNS 79 — Modesty & Dignity', 'Section 79 of the Bharatiya Nyaya Sanhita protects every woman\'s dignity and modesty from offensive gestures, remarks, sounds, or actions intended to insult her. This includes verbal abuse, public humiliation, and inappropriate behaviour in any setting. You can file a complaint at any police station or through the Women Helpline 181.')">
+                <div class="law-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                <div class="law-number">BNS 79</div>
+                <h3>Modesty & Dignity</h3>
+                <p>Protection against insulting gestures, words, and actions in any public or private space.</p>
+                <div class="tap-hint">Tap to know more →</div>
+            </div>
+
+            <div class="law-card" onclick="openModal('POSH Act — Workplace Safety', 'The Prevention of Sexual Harassment (POSH) Act 2013 mandates that every employer with 10 or more employees must have an Internal Complaints Committee (ICC). Any woman can file a complaint within 3 months of an incident. The ICC must complete inquiry within 90 days. Your employer cannot retaliate against you for filing a complaint. If there is no ICC, you can approach the Local Complaints Committee in your district.')">
+                <div class="law-icon"><i class="fa-solid fa-building-shield"></i></div>
+                <div class="law-number">POSH ACT</div>
+                <h3>Workplace Safety</h3>
+                <p>Every woman deserves a safe workplace. Know how to report and what action must be taken.</p>
+                <div class="tap-hint">Tap to know more →</div>
+            </div>
+
+            <div class="law-card" onclick="openModal('Maternity Benefit Act — Your Rights', 'The Maternity Benefit Act 2017 entitles women working in organisations with 10+ employees to 26 weeks of paid maternity leave for the first two children. For third child onwards: 12 weeks. Adoptive mothers get 12 weeks. Your employer cannot dismiss you or change your conditions of service during maternity leave. Creche facilities are mandatory in organisations with 50+ employees.')">
+                <div class="law-icon"><i class="fa-solid fa-baby"></i></div>
+                <div class="law-number">MATERNITY ACT</div>
+                <h3>Maternity Benefits</h3>
+                <p>26 weeks paid leave, job protection, and creche rights. Know exactly what you are owed.</p>
+                <div class="tap-hint">Tap to know more →</div>
+            </div>
+
+            <div class="law-card" onclick="openModal('Equal Remuneration Act — Equal Pay', 'The Equal Remuneration Act guarantees that no employer can pay a woman less than a man for the same work or work of similar nature. Discrimination in recruitment, promotion, or training on the basis of gender is prohibited. If you are being paid less than a male colleague doing the same job, you can file a complaint with the Labour Commissioner in your district.')">
+                <div class="law-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                <div class="law-number">EQUAL PAY ACT</div>
+                <h3>Equal Remuneration</h3>
+                <p>Equal pay for equal work is your legal right. No employer can pay you less based on gender.</p>
+                <div class="tap-hint">Tap to know more →</div>
+            </div>
+
+            <div class="law-card" onclick="openModal('Gratuity Act — Your Retirement Right', 'Under the Payment of Gratuity Act, any employee who has completed 5 or more years of continuous service is entitled to gratuity on resignation, retirement, or death. The formula is: Last drawn salary × 15 days × Number of years of service ÷ 26. This applies to organisations with 10 or more employees. Many women are unaware they can claim this — do not leave without it.')">
+                <div class="law-icon"><i class="fa-solid fa-piggy-bank"></i></div>
+                <div class="law-number">GRATUITY ACT</div>
+                <h3>Gratuity Rights</h3>
+                <p>After 5 years of service, you are entitled to gratuity. Do not leave any job without claiming it.</p>
+                <div class="tap-hint">Tap to know more →</div>
+            </div>
+
+            <div class="law-card" onclick="openModal('EPF — Provident Fund Benefits', 'The Employees\' Provident Fund (EPF) applies to all organisations with 20+ employees. Both you and your employer contribute 12% of your basic salary each month. This is your money — you can withdraw it after leaving a job (after 2 months of unemployment) or use it for emergencies like medical treatment, marriage, or home purchase. Always check your UAN (Universal Account Number) to track your balance at epfindia.gov.in.')">
+                <div class="law-icon"><i class="fa-solid fa-vault"></i></div>
+                <div class="law-number">EPF ACT</div>
+                <h3>Provident Fund</h3>
+                <p>Your employer must contribute to your PF. Learn how to track, claim, and protect your savings.</p>
+                <div class="tap-hint">Tap to know more →</div>
+            </div>
+
+            <div class="law-card" onclick="openModal('Cyber Crime — Digital Safety', 'Cyber crimes against women include online stalking, morphed images, non-consensual sharing of photos, online abuse, and financial fraud. You can report at cybercrime.gov.in or call 1930. You do not need to visit a police station first. Your complaint will be registered online and forwarded to the relevant authority. Screenshots, URLs, and dates are important evidence — save them before reporting.')">
+                <div class="law-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                <div class="law-number">IT ACT</div>
+                <h3>Cyber Safety</h3>
+                <p>Online harassment is a crime. Know how to report, what evidence to save, and where to go.</p>
+                <div class="tap-hint">Tap to know more →</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==========================================================
+         GOVERNMENT SCHEMES
+         ========================================================== -->
+
+    <div class="section-block">
+        <h2 class="section-title">Government Schemes for Women</h2>
+        <p class="section-sub">Billions of rupees in government support go unclaimed every year because women don't know they exist. These are yours to use.</p>
+
+        <div class="schemes-grid">
+
+            <div class="scheme-card">
+                <div class="scheme-icon">💼</div>
+                <div class="scheme-amount">Loan up to ₹10 Lakh</div>
+                <h3>PM Mudra Yojana</h3>
+                <p>Collateral-free loans for women starting or expanding small businesses. Available at any bank or NBFC. Three tiers: Shishu (up to ₹50K), Kishore (up to ₹5L), and Tarun (up to ₹10L).</p>
+            </div>
+
+            <div class="scheme-card">
+                <div class="scheme-icon">🏦</div>
+                <div class="scheme-amount">Loan up to ₹1 Crore</div>
+                <h3>Stand Up India</h3>
+                <p>Bank loans between ₹10 lakh and ₹1 crore for SC/ST or women entrepreneurs setting up a greenfield enterprise in manufacturing, services, or trading sectors.</p>
+            </div>
+
+            <div class="scheme-card">
+                <div class="scheme-icon">👧</div>
+                <div class="scheme-amount">Up to ₹1.5L tax saving</div>
+                <h3>Sukanya Samriddhi Yojana</h3>
+                <p>High-interest savings scheme for girl children below 10 years. Minimum deposit ₹250/year. Matures at 21 years. Tax-free returns. Open at any post office or bank.</p>
+            </div>
+
+            <div class="scheme-card">
+                <div class="scheme-icon">🌾</div>
+                <div class="scheme-amount">Free training + stipend</div>
+                <h3>Mahila Shakti Kendra</h3>
+                <p>Government centres providing skill development, employment, digital literacy, health, and nutrition support to women in rural areas across India.</p>
+            </div>
+
+            <div class="scheme-card">
+                <div class="scheme-icon">🏠</div>
+                <div class="scheme-amount">Priority housing loans</div>
+                <h3>PM Awas Yojana</h3>
+                <p>Women homebuyers and female-headed households get priority and interest subsidies under the affordable housing scheme. Co-ownership by women is encouraged.</p>
+            </div>
+
+            <div class="scheme-card">
+                <div class="scheme-icon">📚</div>
+                <div class="scheme-amount">Free education support</div>
+                <h3>Beti Bachao Beti Padhao</h3>
+                <p>Government scheme to ensure girls are educated, protected, and empowered. Includes scholarships, awareness campaigns, and safety initiatives in 640+ districts.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==========================================================
+         EMERGENCY HELPLINES
+         ========================================================== -->
+
+    <div class="section-block">
+        <div class="helplines-strip">
+            <h2>Emergency Helplines</h2>
+            <p class="section-sub">Save these numbers. Share them. You never know whose life they may change.</p>
+
+            <div class="helplines-grid">
+
+                <div class="helpline-card">
+                    <div class="helpline-number">181</div>
+                    <h4>Women Helpline</h4>
+                    <p>24×7 support for women in distress — abuse, harassment, violence</p>
+                </div>
+
+                <div class="helpline-card">
+                    <div class="helpline-number">1930</div>
+                    <h4>Cyber Crime</h4>
+                    <p>Report online fraud, morphed images, stalking, or digital harassment</p>
+                </div>
+
+                <div class="helpline-card">
+                    <div class="helpline-number">7827170170</div>
+                    <h4>NCW Helpline</h4>
+                    <p>National Commission for Women — legal aid and rights support</p>
+                </div>
+
+                <div class="helpline-card">
+                    <div class="helpline-number">9152987821</div>
+                    <h4>iCall Mental Health</h4>
+                    <p>Free counselling and mental health support by trained professionals</p>
+                </div>
+
+                <div class="helpline-card">
+                    <div class="helpline-number">112</div>
+                    <h4>Emergency Services</h4>
+                    <p>Police, ambulance, fire — unified national emergency number</p>
+                </div>
+
+                <div class="helpline-card">
+                    <div class="helpline-number">1091</div>
+                    <h4>Police Women Cell</h4>
+                    <p>Direct line to women's police cell for immediate safety concerns</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================
+         ROADMAPS
+         ========================================================== -->
+
+    <div class="section-block">
+        <h2 class="section-title">Roadmaps</h2>
+        <p class="section-sub">Explore career journeys, entrepreneurship guides, education pathways, and modern skill-building resources.</p>
+
+        <div class="blog-grid">
+
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200" alt="Entrepreneurship">
+                <div class="blog-content">
+                    <div class="blog-tag">Entrepreneurship</div>
+                    <h3>Starting a Private Limited Company</h3>
+                    <p>Learn registration, compliance, and funding basics for women-led businesses in India.</p>
+                    <a href="#" class="blog-read-more">Read Guide <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200" alt="Education">
+                <div class="blog-content">
+                    <div class="blog-tag">Education</div>
+                    <h3>Career Paths After 10th & 12th</h3>
+                    <p>Explore streams, diplomas, government exams, and high-growth opportunities for young women.</p>
+                    <a href="#" class="blog-read-more">Read Guide <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=1200" alt="Skills">
+                <div class="blog-content">
+                    <div class="blog-tag">Skills</div>
+                    <h3>Mastering WhatsApp Business</h3>
+                    <p>Build customer trust and grow your independent business using simple digital tools.</p>
+                    <a href="#" class="blog-read-more">Read Guide <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?q=80&w=1200" alt="Salary Negotiation">
+                <div class="blog-content">
+                    <div class="blog-tag">Career</div>
+                    <h3>How to Negotiate Your Salary</h3>
+                    <p>Research, scripts, and confidence techniques for asking for what you truly deserve at work.</p>
+                    <a href="#" class="blog-read-more">Read Guide <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=1200" alt="Government Exams">
+                <div class="blog-content">
+                    <div class="blog-tag">Government Jobs</div>
+                    <h3>MPSC & UPSC — Where to Begin</h3>
+                    <p>A clear starting guide for women preparing for Maharashtra and central government exams.</p>
+                    <a href="#" class="blog-read-more">Read Guide <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?q=80&w=1200" alt="Freelancing">
+                <div class="blog-content">
+                    <div class="blog-tag">Freelancing</div>
+                    <h3>Earning from Home — Getting Started</h3>
+                    <p>Platforms, pricing, and practical steps for building a freelance income around your life.</p>
+                    <a href="#" class="blog-read-more">Read Guide <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==========================================================
+         MITRA CIRCLES
+         ========================================================== -->
+
+    <div class="section-block">
+        <div class="circle-banner">
+            <h2>Mitra Circles</h2>
+            <p>Join curated communities for mentorship, networking, collaboration, entrepreneurship, and career growth.</p>
+
+            <div class="circle-grid">
+
+                <div class="circle-card">
+                    <i class="fa-solid fa-briefcase fa-2x"></i>
+                    <h3>Career Restart</h3>
+                    <p>For women re-entering the workforce after a career break. Safe, supportive, and practical.</p>
+                    <div class="circle-btns">
+                        <a href="https://wa.me/your-whatsapp-group-link" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">WhatsApp</a>
+                        <a href="https://t.me/your-telegram-group-link" target="_blank" rel="noopener noreferrer" class="telegram-btn">Telegram</a>
+                    </div>
+                </div>
+
+                <div class="circle-card">
+                    <i class="fa-solid fa-laptop-code fa-2x"></i>
+                    <h3>Women in Tech</h3>
+                    <p>Upskilling, mentorship, and tech networking for women building careers in technology.</p>
+                    <div class="circle-btns">
+                        <a href="https://wa.me/your-whatsapp-group-link" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">WhatsApp</a>
+                        <a href="https://t.me/your-telegram-group-link" target="_blank" rel="noopener noreferrer" class="telegram-btn">Telegram</a>
+                    </div>
+                </div>
+
+                <div class="circle-card">
+                    <i class="fa-solid fa-store fa-2x"></i>
+                    <h3>Mumbai Entrepreneurs</h3>
+                    <p>Connect with ambitious founders and local businesswomen building ventures in Mumbai.</p>
+                    <div class="circle-btns">
+                        <a href="https://wa.me/your-whatsapp-group-link" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">WhatsApp</a>
+                        <a href="https://t.me/your-telegram-group-link" target="_blank" rel="noopener noreferrer" class="telegram-btn">Telegram</a>
+                    </div>
+                </div>
+
+                <div class="circle-card">
+                    <i class="fa-solid fa-graduation-cap fa-2x"></i>
+                    <h3>Exam Warriors</h3>
+                    <p>MPSC, UPSC, banking, and SSC preparation community for women aiming for government roles.</p>
+                    <div class="circle-btns">
+                        <a href="https://wa.me/your-whatsapp-group-link" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">WhatsApp</a>
+                        <a href="https://t.me/your-telegram-group-link" target="_blank" rel="noopener noreferrer" class="telegram-btn">Telegram</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================
+         GIVING BACK — NGOs
+         ========================================================== -->
+
+    <div class="section-block">
+        <h2 class="section-title">Giving Back</h2>
+        <p class="section-sub">Support organisations creating measurable impact in women's empowerment, education, and livelihoods.</p>
+
+        <div class="ngo-grid">
+
+            <div class="ngo-card">
+                <h3>SEWA</h3>
+                <p>Supporting self-employed women workers through economic empowerment and collective action across India.</p>
+            </div>
+
+            <div class="ngo-card">
+                <h3>Smile Foundation</h3>
+                <p>Focused on healthcare, education, and women's empowerment initiatives reaching millions across India.</p>
+            </div>
+
+            <div class="ngo-card">
+                <h3>WOTR</h3>
+                <p>Empowering rural women and communities through sustainability-driven programs in water and agriculture.</p>
+            </div>
+
+            <div class="ngo-card">
+                <h3>Azad Foundation</h3>
+                <p>Building livelihoods and dignity through women-focused training and employment in non-traditional sectors.</p>
+            </div>
+
+            <div class="ngo-card">
+                <h3>Lakshyam</h3>
+                <p>Education, nutrition, and empowerment programs for underserved women and communities across Maharashtra.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==========================================================
+         FOUNDING MITRA CTA
+         ========================================================== -->
+
+    <section class="founding">
+        <h2>Become a Founding Mitra</h2>
+        <p>Help build India's most trusted women-first growth platform — supporting opportunities, mentorship, legal awareness, and economic independence for thousands of women.</p>
+        <button onclick="window.open('mailto:narimitra@mitraverse.in?subject=Founding Mitra Interest', '_blank')">
+            Join as Patron
+        </button>
+    </section>
+
+</div>
+
+<!-- ============================================================
+     MODAL — Knowledge Shield Detail
+     ============================================================ -->
+
+<div class="modal" id="lawModal" onclick="handleModalClick(event)">
+    <div class="modal-box">
+        <div class="close-modal" onclick="closeModal()">&times;</div>
+        <h2 id="modalTitle">Know Your Rights</h2>
+        <p id="modalText"></p>
+    </div>
+</div>
+
+<script>
+
+/* ── Mitra TV Playlist ─────────────────────────────────── */
+
+const videos = [
+    { id: "G5VY2a6JgJk", title: "Women Empowerment & Leadership" },
+    { id: "9No-FiEInLA", title: "Small Business Ideas for Women" },
+    { id: "hL5aoPqj0K8", title: "Negotiation Skills for Professionals" },
+    { id: "x2VQ8W8xJKo", title: "Tech Basics & Digital Skills" },
+    { id: "vNEwZVMKiK8", title: "Financial Literacy for Women" },
+    { id: "ZXsQAXx_ao0", title: "Spoken English for Interviews" },
+    { id: "Unzc731iCUY", title: "Resume & LinkedIn Building" },
+    { id: "RcGyVTAoXEU", title: "UPSC & Government Exam Strategy" }
+];
+
+const playlist = document.getElementById('playlist');
+const player   = document.getElementById('player');
+
+videos.forEach((v, i) => {
+    const div = document.createElement('div');
+    div.className = 'playlist-item' + (i === 0 ? ' active' : '');
+    div.innerHTML = `
+        <img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="${v.title}">
+        <p>${v.title}</p>
+    `;
+    div.onclick = () => {
+        player.src = `https://www.youtube.com/embed/${v.id}?autoplay=1`;
+        document.querySelectorAll('.playlist-item').forEach(x => x.classList.remove('active'));
+        div.classList.add('active');
+    };
+    playlist.appendChild(div);
+});
+
+/* ── Knowledge Shield Modal ────────────────────────────── */
+
+function openModal(title, text) {
+    document.getElementById('lawModal').style.display = 'flex';
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalText').innerText  = text;
+}
+
+function closeModal() {
+    document.getElementById('lawModal').style.display = 'none';
+}
+
+/* Close modal on backdrop click */
+function handleModalClick(e) {
+    if (e.target === document.getElementById('lawModal')) closeModal();
+}
+
+/* Close on Escape key */
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+});
+
+</script>
+
+</body>
+</html>

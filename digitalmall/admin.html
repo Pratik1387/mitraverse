@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Digital Mall — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:#0f0f1a;color:#fff;min-height:100vh;padding:20px 16px;}
+:root{--gold:#f5c842;--navy:#1a1a2e;--navy2:#16213e;--radius:10px;}
+.admin-wrap{max-width:860px;margin:0 auto;}
+.admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:12px;flex-wrap:wrap;}
+.admin-title{font-size:22px;font-weight:600;color:var(--gold);}
+.admin-title span{color:rgba(255,255,255,0.5);font-size:14px;font-weight:400;margin-left:8px;}
+.back-link{color:rgba(255,255,255,0.45);font-size:13px;text-decoration:none;}
+.back-link:hover{color:var(--gold);}
+
+/* Login */
+.login-box{background:var(--navy2);border-radius:var(--radius);padding:32px;max-width:340px;margin:60px auto;border:1px solid rgba(255,255,255,0.08);}
+.login-title{font-size:18px;color:var(--gold);margin-bottom:20px;text-align:center;}
+.login-box input{width:100%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:10px 14px;color:#fff;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:14px;}
+.login-box input:focus{border-color:var(--gold);}
+.btn-gold{background:var(--gold);color:#1a1a2e;border:none;border-radius:8px;padding:10px 20px;font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;width:100%;transition:opacity 0.2s;}
+.btn-gold:hover{opacity:0.88;}
+.login-error{color:#ff6b6b;font-size:12px;text-align:center;margin-top:8px;display:none;}
+
+/* Tabs */
+.admin-tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;}
+.admin-tab{padding:7px 18px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.55);background:transparent;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.admin-tab.active{background:var(--gold);color:#1a1a2e;border-color:var(--gold);font-weight:600;}
+
+/* Panels */
+.panel{display:none;}
+.panel.active{display:block;}
+.card{background:var(--navy2);border-radius:var(--radius);padding:20px;margin-bottom:16px;border:1px solid rgba(255,255,255,0.07);}
+.card-title{font-size:15px;font-weight:600;color:var(--gold);margin-bottom:14px;}
+.form-group{margin-bottom:14px;}
+.form-group label{display:block;font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:5px;}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:9px 12px;color:#fff;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--gold);}
+.form-group textarea{min-height:160px;resize:vertical;font-size:12px;}
+.btn-sm{background:var(--gold);color:#1a1a2e;border:none;border-radius:6px;padding:8px 18px;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:opacity 0.2s;}
+.btn-sm:hover{opacity:0.85;}
+.result-msg{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:13px;display:none;}
+.result-msg.success{background:rgba(80,200,100,0.12);border:1px solid rgba(80,200,100,0.25);color:#5cc87a;}
+.result-msg.error{background:rgba(255,80,80,0.1);border:1px solid rgba(255,80,80,0.2);color:#ff6b6b;}
+.csv-hint{font-size:11px;color:rgba(255,255,255,0.3);margin-top:6px;line-height:1.6;}
+
+/* Stats table */
+.stats-table{width:100%;border-collapse:collapse;font-size:13px;}
+.stats-table th{text-align:left;padding:8px 10px;font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid rgba(255,255,255,0.07);}
+.stats-table td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,0.8);}
+.stats-table tr:hover td{background:rgba(255,255,255,0.03);}
+.click-bar{height:6px;background:rgba(255,255,255,0.08);border-radius:3px;margin-top:4px;}
+.click-fill{height:100%;background:var(--gold);border-radius:3px;transition:width 0.5s;}
+.badge{font-size:9px;padding:2px 7px;border-radius:10px;font-weight:600;}
+.badge-active{background:rgba(80,200,100,0.15);color:#5cc87a;}
+.badge-inactive{background:rgba(255,80,80,0.1);color:#ff6b6b;}
+.loading-row td{text-align:center;color:rgba(255,255,255,0.3);padding:24px;}
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen">
+    <div class="login-box">
+      <div class="login-title">🔐 Admin Login</div>
+      <input type="password" id="pwInput" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')doLogin()"/>
+      <button class="btn-gold" onclick="doLogin()">Login</button>
+      <div class="login-error" id="loginError">Incorrect password.</div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL (shown after login) -->
+  <div id="adminPanel" style="display:none;">
+    <div class="admin-header">
+      <div class="admin-title">Digital Mall <span>Admin Panel</span></div>
+      <a class="back-link" href="?">← Back to Mall</a>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="showTab('tabStats')">📊 Traffic Stats</button>
+      <button class="admin-tab" onclick="showTab('tabUpload')">⬆️ Bulk Upload</button>
+      <button class="admin-tab" onclick="showTab('tabEnquiries')">📬 Enquiries</button>
+    </div>
+
+    <!-- STATS PANEL -->
+    <div class="panel active" id="tabStats">
+      <div class="card">
+        <div class="card-title">📊 Brand Click Statistics</div>
+        <table class="stats-table" id="statsTable">
+          <thead>
+            <tr>
+              <th>Brand</th>
+              <th>Country</th>
+              <th>Category</th>
+              <th>Clicks</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="statsBody">
+            <tr class="loading-row"><td colspan="5">Loading stats...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BULK UPLOAD PANEL -->
+    <div class="panel" id="tabUpload">
+      <div class="card">
+        <div class="card-title">⬆️ Bulk Upload Brands via CSV</div>
+        <div class="form-group">
+          <label>Paste CSV data below (one brand per line)</label>
+          <textarea id="csvInput" placeholder="brand_id,name,tagline,country,flag_emoji,category,brand_color,awning_color,text_color,logo_url,affiliate_url,website_url,description,founded_year,is_featured,is_active
+brand_001,Apple,Think Different.,USA,🇺🇸,Tech,#1d1d1f,#2d2d2f,#f5f5f7,,https://apple.com,https://apple.com,Consumer electronics,1976,TRUE,TRUE"></textarea>
+        </div>
+        <div class="csv-hint">
+          Column order: brand_id, name, tagline, country, flag_emoji, category, brand_color, awning_color, text_color, logo_url, affiliate_url, website_url, description, founded_year, is_featured, is_active<br/>
+          • Colors must be hex codes like #1a1a2e<br/>
+          • is_featured and is_active must be TRUE or FALSE<br/>
+          • First row can be headers (will be skipped automatically)<br/>
+          • affiliate_url = your tracked affiliate link for this brand
+        </div>
+        <br/>
+        <button class="btn-sm" onclick="doBulkUpload()">Upload Brands</button>
+        <div class="result-msg" id="uploadResult"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📋 CSV Template</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5);line-height:2;">
+          Download the sample_brands.csv file included in your project files.<br/>
+          Fill in your brand data following the same column structure.<br/>
+          Paste the content here and click Upload Brands.
+        </div>
+      </div>
+    </div>
+
+    <!-- ENQUIRIES PANEL -->
+    <div class="panel" id="tabEnquiries">
+      <div class="card">
+        <div class="card-title">📬 Brand Listing Enquiries</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.45);padding:16px 0;">
+          Listing enquiries submitted through the "List Your Brand" form are saved directly to your Google Sheet under the <strong style="color:rgba(255,255,255,0.7);">"Listing Enquiries"</strong> tab.<br/><br/>
+          Open your Google Sheet to view and manage all enquiries there.
+        </div>
+        <a class="btn-sm" style="display:inline-block;text-decoration:none;" href="https://docs.google.com/spreadsheets" target="_blank">Open Google Sheets →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+var adminPass = '';
+
+function doLogin() {
+  var pw = document.getElementById('pwInput').value;
+  if (!pw) return;
+  adminPass = pw;
+
+  // Try fetching stats to verify password
+  google.script.run
+    .withSuccessHandler(function(result) {
+      if (result.success) {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('adminPanel').style.display = 'block';
+        renderStats(result.stats);
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+        adminPass = '';
+      }
+    })
+    .withFailureHandler(function() {
+      document.getElementById('loginError').style.display = 'block';
+    })
+    .getAdminStats(pw);
+}
+
+function showTab(tabId) {
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.admin-tab').forEach(function(t){ t.classList.remove('active'); });
+  document.getElementById(tabId).classList.add('active');
+  event.target.classList.add('active');
+
+  if (tabId === 'tabStats') loadStats();
+}
+
+function loadStats() {
+  document.getElementById('statsBody').innerHTML = '<tr class="loading-row"><td colspan="5">Loading...</td></tr>';
+  google.script.run
+    .withSuccessHandler(function(result) {
+      if (result.success) renderStats(result.stats);
+    })
+    .getAdminStats(adminPass);
+}
+
+function renderStats(stats) {
+  var tbody = document.getElementById('statsBody');
+  if (!stats || stats.length === 0) {
+    tbody.innerHTML = '<tr class="loading-row"><td colspan="5">No data yet.</td></tr>';
+    return;
+  }
+  var maxClicks = Math.max.apply(null, stats.map(function(s){ return s.clicks || 0; })) || 1;
+  tbody.innerHTML = stats.map(function(s) {
+    var pct = Math.round(((s.clicks || 0) / maxClicks) * 100);
+    var statusBadge = s.is_active === 'TRUE' || s.is_active === true
+      ? '<span class="badge badge-active">Active</span>'
+      : '<span class="badge badge-inactive">Inactive</span>';
+    return '<tr>' +
+      '<td>' + escHtml(s.name) + '</td>' +
+      '<td>' + escHtml(s.country) + '</td>' +
+      '<td>' + escHtml(s.category) + '</td>' +
+      '<td><strong>' + (s.clicks || 0) + '</strong><div class="click-bar"><div class="click-fill" style="width:' + pct + '%"></div></div></td>' +
+      '<td>' + statusBadge + '</td>' +
+      '</tr>';
+  }).join('');
+}
+
+function doBulkUpload() {
+  var csv = document.getElementById('csvInput').value.trim();
+  if (!csv) { alert('Please paste CSV data first.'); return; }
+
+  var btn = document.querySelector('#tabUpload .btn-sm');
+  btn.textContent = 'Uploading...';
+  btn.disabled = true;
+
+  google.script.run
+    .withSuccessHandler(function(result) {
+      var msg = document.getElementById('uploadResult');
+      msg.style.display = 'block';
+      if (result.success) {
+        msg.className = 'result-msg success';
+        msg.textContent = '✅ ' + result.message + (result.errors && result.errors.length ? ' (' + result.errors.length + ' errors)' : '');
+      } else {
+        msg.className = 'result-msg error';
+        msg.textContent = '❌ ' + result.error;
+      }
+      btn.textContent = 'Upload Brands';
+      btn.disabled = false;
+    })
+    .withFailureHandler(function(err) {
+      var msg = document.getElementById('uploadResult');
+      msg.style.display = 'block';
+      msg.className = 'result-msg error';
+      msg.textContent = '❌ Upload failed. Check your connection.';
+      btn.textContent = 'Upload Brands';
+      btn.disabled = false;
+    })
+    .bulkUpload(csv, adminPass);
+}
+
+function escHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+</script>
+</body>
+</html>

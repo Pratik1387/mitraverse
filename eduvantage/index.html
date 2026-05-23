@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A0E1A" />
+  <meta name="description" content="EduVantage — Your learning companion is almost here. Knowledge, redefined." />
+  <title>EduVantage — Coming Soon</title>
+  <link rel="manifest" href="#" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       BRAND TOKENS — EduVantage (Work & Career)
+       Category: Education / Knowledge
+    ============================================= */
+    :root {
+      --primary:         #4AE3B5;   /* Phosphor Mint — knowledge, growth */
+      --primary-dim:     #1FA87A;
+      --primary-glow:    rgba(74, 227, 181, 0.12);
+      --secondary:       #F5C842;   /* Amber Gold — ambition, achievement */
+      --secondary-dim:   #B8920A;
+      --secondary-glow:  rgba(245, 200, 66, 0.10);
+
+      --bg-base:         #070B14;
+      --bg-surface:      #0D1221;
+      --bg-card:         #111827;
+      --bg-card-alt:     #0E1620;
+      --bg-hover:        #161F30;
+
+      --text-primary:    #EEF2FF;
+      --text-secondary:  #8A94AB;
+      --text-muted:      #4A5368;
+
+      --border-subtle:   rgba(255,255,255,0.06);
+      --border-mid:      rgba(255,255,255,0.10);
+      --border-accent:   rgba(74, 227, 181, 0.25);
+
+      --radius-sm:  8px;
+      --radius-md:  14px;
+      --radius-lg:  20px;
+      --radius-xl:  28px;
+
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Background Texture ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 70% -10%, rgba(74,227,181,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at -10% 80%, rgba(245,200,66,0.05) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Noise Overlay ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── Layout Wrapper ── */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7,11,20,0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dim));
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: #07110E;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo-text span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 400;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+
+    .nav-cta {
+      background: var(--primary-glow) !important;
+      color: var(--primary) !important;
+      border: 1px solid var(--border-accent) !important;
+    }
+
+    .nav-cta:hover {
+      background: rgba(74,227,181,0.18) !important;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--text-secondary);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile Nav Drawer */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      background: rgba(10,14,26,0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 99;
+      padding: 16px 24px 24px;
+      transform: translateY(-8px);
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+
+    .mobile-nav.open {
+      display: block;
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .mobile-nav a {
+      display: block;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 15px;
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: color 0.2s;
+    }
+
+    .mobile-nav a:hover { color: var(--primary); }
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    /* =============================================
+       HERO — BENTO GRID
+    ============================================= */
+    .hero {
+      padding: 64px 0 80px;
+    }
+
+    /* Eyebrow */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-glow);
+      border: 1px solid var(--border-accent);
+      border-radius: 100px;
+      padding: 6px 16px 6px 8px;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    .eyebrow-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Hero Headline */
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 7vw, 88px);
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      max-width: 14ch;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--text-secondary);
+      max-width: 52ch;
+      margin-bottom: 52px;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* ── BENTO GRID ── */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 14px;
+    }
+
+    /* Card base */
+    .bento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-mid);
+      transform: translateY(-2px);
+    }
+
+    /* Grid placements */
+    .bento-status   { grid-column: span 8; grid-row: span 1; }
+    .bento-stat-a   { grid-column: span 4; grid-row: span 1; }
+    .bento-feature  { grid-column: span 4; grid-row: span 2; }
+    .bento-notify   { grid-column: span 8; grid-row: span 2; }
+    .bento-quote    { grid-column: span 6; grid-row: span 1; }
+    .bento-cat      { grid-column: span 6; grid-row: span 1; }
+
+    /* Status Card */
+    .bento-status {
+      background: linear-gradient(135deg, #0D1B26 0%, #0A1520 100%);
+      border-color: var(--border-accent);
+    }
+
+    .status-phrase {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.5vw, 38px);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .status-phrase em {
+      color: var(--primary);
+      font-style: italic;
+    }
+
+    .status-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 44ch;
+      line-height: 1.7;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-top: 24px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .progress-label span:last-child { color: var(--primary); font-weight: 500; }
+
+    .progress-track {
+      height: 3px;
+      background: var(--border-subtle);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 68%;
+      background: linear-gradient(90deg, var(--primary-dim), var(--primary));
+      border-radius: 2px;
+      animation: progress-anim 1.8s ease-out forwards;
+    }
+
+    @keyframes progress-anim {
+      from { width: 0; }
+      to   { width: 68%; }
+    }
+
+    /* Stat Card */
+    .bento-stat-a {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-card-alt);
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--secondary-glow);
+      border: 1px solid rgba(245,200,66,0.2);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .stat-icon svg { width: 22px; height: 22px; }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 42px;
+      letter-spacing: -0.04em;
+      color: var(--secondary);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Feature Card */
+    .bento-feature {
+      background: var(--bg-card-alt);
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .feature-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    .feature-text {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .feature-text strong {
+      color: var(--text-primary);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    /* Notify Card */
+    .bento-notify {
+      background: linear-gradient(140deg, #0E1A28 0%, #0B1520 100%);
+      border-color: var(--border-accent);
+    }
+
+    .notify-headline {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.5vw, 30px);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .notify-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      max-width: 46ch;
+    }
+
+    .notify-form {
+      display: flex;
+      gap: 10px;
+      max-width: 480px;
+    }
+
+    .notify-input {
+      flex: 1;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-mid);
+      border-radius: var(--radius-md);
+      padding: 13px 18px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .notify-input::placeholder { color: var(--text-muted); }
+
+    .notify-input:focus {
+      border-color: var(--primary);
+      background: rgba(74,227,181,0.04);
+    }
+
+    .notify-btn {
+      background: var(--primary);
+      color: #07110E;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 13px 24px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .notify-btn:hover {
+      background: #62EDCA;
+      transform: translateY(-1px);
+    }
+
+    .notify-btn:active { transform: scale(0.97); }
+
+    .notify-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: 100px;
+      padding: 4px 12px;
+    }
+
+    /* Success state */
+    .notify-success {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: rgba(74,227,181,0.08);
+      border: 1px solid rgba(74,227,181,0.3);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      max-width: 480px;
+    }
+
+    .notify-success.show { display: flex; }
+
+    .success-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .success-icon svg { width: 14px; height: 14px; }
+
+    .success-text {
+      font-size: 14px;
+      color: var(--primary);
+    }
+
+    /* Quote Card */
+    .bento-quote {
+      background: var(--bg-card-alt);
+    }
+
+    .quote-text {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 2vw, 20px);
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .quote-text strong { color: var(--primary); font-style: normal; }
+
+    .quote-author {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Category Card */
+    .bento-cat {
+      background: var(--bg-card-alt);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .cat-left { flex: 1; }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--secondary-glow);
+      border: 1px solid rgba(245,200,66,0.2);
+      border-radius: 100px;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+
+    .cat-badge-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--secondary);
+    }
+
+    .cat-badge-text {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .cat-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .cat-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .cat-visual {
+      flex-shrink: 0;
+    }
+
+    .glyph-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-end;
+    }
+
+    .glyph-row {
+      display: flex;
+      gap: 4px;
+    }
+
+    .glyph-cell {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--border-subtle);
+    }
+
+    .glyph-cell.lit { background: var(--primary); opacity: 0.7; }
+    .glyph-cell.mid { background: var(--secondary); opacity: 0.5; }
+
+    /* ── Decorative Corner SVG ── */
+    .bento-deco {
+      position: absolute;
+      top: 0; right: 0;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    /* =============================================
+       FOOTER STRIP
+    ============================================= */
+    .footer {
+      margin-top: 80px;
+      padding: 40px 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    .footer-brand strong {
+      color: var(--primary);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 6px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 18px;
+      transition: all 0.2s;
+      background: transparent;
+    }
+
+    .back-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-mid);
+      background: var(--bg-hover);
+    }
+
+    .back-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-muted);
+      width: 100%;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* =============================================
+       ANIMATIONS
+    ============================================= */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bento-card {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .bento-card:nth-child(1) { animation-delay: 0.1s; }
+    .bento-card:nth-child(2) { animation-delay: 0.18s; }
+    .bento-card:nth-child(3) { animation-delay: 0.26s; }
+    .bento-card:nth-child(4) { animation-delay: 0.34s; }
+    .bento-card:nth-child(5) { animation-delay: 0.42s; }
+    .bento-card:nth-child(6) { animation-delay: 0.50s; }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 900px) {
+      .bento-status  { grid-column: span 12; }
+      .bento-stat-a  { grid-column: span 12; }
+      .bento-feature { grid-column: span 12; grid-row: span 1; }
+      .bento-notify  { grid-column: span 12; grid-row: span 1; }
+      .bento-quote   { grid-column: span 12; }
+      .bento-cat     { grid-column: span 12; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .notify-form { flex-direction: column; }
+      .notify-btn { width: 100%; }
+      .hero { padding: 40px 0 60px; }
+      .bento { gap: 10px; }
+      .bento-card { padding: 20px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════ NAVBAR ══════ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+
+      <a href="#" class="nav-logo" aria-label="EduVantage Home">
+        <div class="nav-logo-mark" aria-hidden="true">E</div>
+        <span class="nav-logo-text">Edu<span>Vantage</span></span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="https://www.patreon.com" target="_blank" rel="noopener">Become A Patreon</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="https://www.mitraverse.live" target="_blank" rel="noopener" class="nav-cta">Mitraverse ↗</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobile-nav" role="dialog" aria-label="Mobile navigation">
+    <a href="#home">Home</a>
+    <a href="#services">Our Services</a>
+    <a href="https://www.patreon.com" target="_blank" rel="noopener">Become A Patreon</a>
+    <a href="#about">About Us</a>
+    <a href="https://www.mitraverse.live" target="_blank" rel="noopener">Return to Mitraverse Ecosystem ↗</a>
+  </div>
+
+  <!-- ══════ HERO ══════ -->
+  <section class="hero page-wrap" id="home" aria-labelledby="hero-heading">
+
+    <div class="eyebrow fade-up" style="animation-delay:0.05s">
+      <div class="eyebrow-dot" aria-hidden="true"></div>
+      <span class="eyebrow-text">Work &amp; Career · Education</span>
+    </div>
+
+    <h1 class="hero-headline fade-up" id="hero-heading" style="animation-delay:0.12s">
+      Where <em>learning</em><br>meets its match.
+    </h1>
+
+    <p class="hero-sub fade-up" style="animation-delay:0.2s">
+      EduVantage is being carefully crafted to redefine how India learns, grows, and advances. Every module, every feature — built with purpose.
+    </p>
+
+    <!-- BENTO GRID -->
+    <div class="bento" role="region" aria-label="Platform preview">
+
+      <!-- STATUS CARD -->
+      <article class="bento-card bento-status" id="services">
+        <svg class="bento-deco" width="200" height="120" viewBox="0 0 200 120" fill="none" aria-hidden="true">
+          <circle cx="160" cy="20" r="80" stroke="rgba(74,227,181,0.08)" stroke-width="1"/>
+          <circle cx="160" cy="20" r="55" stroke="rgba(74,227,181,0.06)" stroke-width="1"/>
+          <circle cx="160" cy="20" r="30" stroke="rgba(74,227,181,0.05)" stroke-width="1"/>
+        </svg>
+        <p class="card-label">Current Status</p>
+        <h2 class="status-phrase">Brewing something<br><em>extraordinary.</em></h2>
+        <p class="status-desc">Our team is deep in the curriculum. We're building adaptive learning paths, live mentorship tools, and a career-readiness engine unlike anything you've used before.</p>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Build Progress</span>
+            <span>68%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAT CARD -->
+      <article class="bento-card bento-stat-a">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="stat-num" aria-label="200+ learning modules planned">200+</div>
+        <p class="stat-label">Learning Modules Planned</p>
+      </article>
+
+      <!-- FEATURE CARD -->
+      <article class="bento-card bento-feature" id="about">
+        <p class="card-label">What's Coming</p>
+        <h3 class="card-title">Your toolkit.</h3>
+        <ul class="feature-list" role="list">
+          <li class="feature-item">
+            <div class="feature-dot" aria-hidden="true"></div>
+            <div class="feature-text">
+              <strong>Adaptive Learning Paths</strong>
+              AI-driven courses that evolve with your pace and goals.
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot" aria-hidden="true"></div>
+            <div class="feature-text">
+              <strong>Live Mentorship</strong>
+              1-on-1 sessions with verified industry professionals.
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot" aria-hidden="true"></div>
+            <div class="feature-text">
+              <strong>Career Launchpad</strong>
+              Resume tools, mock interviews &amp; job-ready assessments.
+            </div>
+          </li>
+          <li class="feature-item">
+            <div class="feature-dot" aria-hidden="true"></div>
+            <div class="feature-text">
+              <strong>Certifications</strong>
+              Industry-recognized credentials, earned on your schedule.
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <!-- NOTIFY CARD -->
+      <article class="bento-card bento-notify">
+        <svg class="bento-deco" width="160" height="100" viewBox="0 0 160 100" fill="none" aria-hidden="true">
+          <rect x="80" y="-30" width="120" height="120" rx="60" stroke="rgba(245,200,66,0.06)" stroke-width="1"/>
+          <rect x="100" y="-10" width="80" height="80" rx="40" stroke="rgba(245,200,66,0.05)" stroke-width="1"/>
+        </svg>
+        <p class="card-label">Get Early Access</p>
+        <h2 class="notify-headline">Be first. Shape the future of learning.</h2>
+        <p class="notify-sub">Drop your email and get founding-member benefits — early access, lifetime discounts, and an invite to our private beta.</p>
+
+        <form class="notify-form" id="notify-form" novalidate>
+          <label for="notify-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Email address</label>
+          <input
+            type="email"
+            id="notify-email"
+            class="notify-input"
+            placeholder="your@email.com"
+            autocomplete="email"
+            required
+          />
+          <button type="submit" class="notify-btn">Notify Me</button>
+        </form>
+
+        <div class="notify-success" id="notify-success" role="alert">
+          <div class="success-icon" aria-hidden="true">
+            <svg viewBox="0 0 14 14" fill="none" stroke="#07110E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 7l3.5 3.5L12 3"/>
+            </svg>
+          </div>
+          <p class="success-text">You're in! We'll reach out the moment EduVantage goes live.</p>
+        </div>
+
+        <div class="notify-tags">
+          <span class="tag">No spam, ever</span>
+          <span class="tag">Unsubscribe anytime</span>
+          <span class="tag">Founding member perks</span>
+        </div>
+      </article>
+
+      <!-- QUOTE CARD -->
+      <article class="bento-card bento-quote">
+        <p class="quote-text">"The beautiful thing about <strong>learning</strong> is that nobody can take it away from you."</p>
+        <p class="quote-author">— B.B. King · EduVantage Manifesto</p>
+      </article>
+
+      <!-- CATEGORY CARD -->
+      <article class="bento-cat bento-card">
+        <div class="cat-left">
+          <div class="cat-badge" aria-label="Category: Work and Career">
+            <div class="cat-badge-dot" aria-hidden="true"></div>
+            <span class="cat-badge-text">Work &amp; Career</span>
+          </div>
+          <h3 class="cat-title">Part of Mitraverse</h3>
+          <p class="cat-desc">One of 19 specialized services in the Mitraverse ecosystem — built to empower every corner of your life.</p>
+        </div>
+        <div class="cat-visual" aria-hidden="true">
+          <div class="glyph-stack">
+            <div class="glyph-row"><div class="glyph-cell lit"></div><div class="glyph-cell lit"></div><div class="glyph-cell"></div><div class="glyph-cell mid"></div></div>
+            <div class="glyph-row"><div class="glyph-cell"></div><div class="glyph-cell lit"></div><div class="glyph-cell lit"></div><div class="glyph-cell"></div></div>
+            <div class="glyph-row"><div class="glyph-cell mid"></div><div class="glyph-cell"></div><div class="glyph-cell lit"></div><div class="glyph-cell lit"></div></div>
+            <div class="glyph-row"><div class="glyph-cell lit"></div><div class="glyph-cell mid"></div><div class="glyph-cell"></div><div class="glyph-cell lit"></div></div>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /bento -->
+  </section>
+
+  <!-- ══════ FOOTER ══════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-brand">
+        <strong>EduVantage</strong> — a Mitraverse Innovations brand
+      </p>
+      <div class="footer-links">
+        <a href="https://www.mitraverse.live" target="_blank" rel="noopener" class="back-btn" aria-label="Return to Mitraverse Ecosystem website">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M7 1H13V7M13 1L1 13"/>
+          </svg>
+          Return to Mitraverse Ecosystem
+        </a>
+      </div>
+      <div class="footer-copy">
+        <span>© 2025 Mitraverse Innovations · All rights reserved</span>
+        <span>EduVantage · Work &amp; Career · Private Beta</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════ SERVICE WORKER (PWA) ══════ -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+
+  <!-- ══════ HAMBURGER ══════ -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav  = document.getElementById('mobile-nav');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) {
+        mobileNav.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+
+  <!-- ══════ NOTIFY FORM ══════ -->
+  <script>
+    const form    = document.getElementById('notify-form');
+    const success = document.getElementById('notify-success');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('notify-email').value.trim();
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!re.test(email)) {
+        const input = document.getElementById('notify-email');
+        input.style.borderColor = 'rgba(255,100,100,0.6)';
+        input.focus();
+        setTimeout(() => { input.style.borderColor = ''; }, 2000);
+        return;
+      }
+
+      form.style.display = 'none';
+      success.classList.add('show');
+      /* In production: send `email` to your backend / Mailchimp / ConvertKit */
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mitraverse Innovations Pvt. Ltd.</title>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9278539645955946" crossorigin="anonymous"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+
+    --sky:#B6D7E8;
+    --ocean:#46718B;
+    --forest:#1A3C38;
+    --olive:#738F4B;
+    --rose:#E68598;
+    --pink:#F9BEE3;
+    --navy:#24243E;
+
+    --glass:rgba(255,255,255,0.08);
+    --border:rgba(255,255,255,0.12);
+
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Inter',sans-serif;
+    background:
+    radial-gradient(circle at top left,#33566d 0%, #24243E 45%, #101522 100%);
+
+    color:#fff;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+
+    width:min(1400px,94%);
+    margin:auto;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+
+    position:sticky;
+    top:0;
+    z-index:100;
+
+    backdrop-filter:blur(18px);
+
+    background:rgba(18,18,35,0.72);
+
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.nav-inner{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:22px 0;
+}
+
+.logo{
+
+    line-height:1;
+}
+
+.logo-main{
+
+    font-size:34px;
+    letter-spacing:-1px;
+}
+
+.logo-main span:first-child{
+
+    font-weight:900;
+}
+
+.logo-main span:last-child{
+
+    font-weight:300;
+}
+
+.logo-sub{
+
+    font-size:11px;
+    letter-spacing:4px;
+    margin-top:6px;
+    opacity:0.8;
+}
+
+.nav-links{
+
+    display:flex;
+    gap:32px;
+    align-items:center;
+}
+
+.nav-links a{
+
+    color:#f1f1f1;
+    font-size:15px;
+    font-weight:500;
+}
+
+.featured-btn{
+
+    padding:12px 18px;
+
+    background:linear-gradient(135deg,var(--rose),#d56784);
+
+    border-radius:14px;
+
+    font-size:14px;
+
+    box-shadow:0 10px 25px rgba(230,133,152,0.25);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+
+    padding:70px 0 35px;
+}
+
+.hero-box{
+
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.hero-box h1{
+
+    font-size:clamp(34px,5vw,64px);
+    line-height:1.1;
+    margin-bottom:18px;
+}
+
+.hero-box p{
+
+    max-width:880px;
+    margin:auto;
+    font-size:18px;
+    opacity:0.82;
+    line-height:1.7;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.bento-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(12,1fr);
+
+    gap:22px;
+
+    row-gap:22px;
+}
+
+.card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:32px;
+
+    padding:26px;
+
+    margin-bottom:22px;
+
+    border:1px solid var(--border);
+
+    background:var(--glass);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+    0 20px 45px rgba(0,0,0,0.24);
+
+    transition:0.35s ease;
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+}
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,0.12),
+    transparent 55%
+    );
+
+    pointer-events:none;
+}
+
+.card-title{
+
+    font-size:32px;
+    font-weight:700;
+
+    margin-bottom:22px;
+}
+
+.card-sub{
+
+    opacity:0.75;
+    line-height:1.6;
+    margin-bottom:22px;
+}
+
+.finance{
+    background:linear-gradient(145deg,#304f64,#173247);
+}
+
+.career{
+    background:linear-gradient(145deg,#24463f,#122b27);
+}
+
+.home{
+    background:linear-gradient(145deg,#6d8746,#4d6132);
+}
+
+.wellness{
+    background:linear-gradient(145deg,#d27e95,#ba627b);
+}
+
+.essentials{
+    background:linear-gradient(145deg,#7ea7bf,#537b95);
+}
+
+.community{
+    background:linear-gradient(145deg,#d6b4d1,#bb96b6);
+    color:#1e1e1e;
+}
+
+/* =========================
+   SPANS
+========================= */
+
+.span-8{
+    grid-column:span 8;
+}
+
+.span-4{
+    grid-column:span 4;
+}
+
+.span-6{
+    grid-column:span 6;
+}
+
+.span-12{
+    grid-column:span 12;
+}
+
+/* =========================
+   BRAND CAPSULES
+========================= */
+
+.capsules{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:16px;
+}
+
+.capsule{
+
+    position:relative;
+
+    padding:18px;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,0.12);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    min-height:130px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    transition:0.3s ease;
+
+    cursor:pointer;
+}
+
+.capsule:hover{
+
+    background:rgba(255,255,255,0.18);
+    transform:translateY(-4px);
+}
+
+.capsule.active{
+
+    border:1px solid rgba(255,255,255,0.35);
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,0.22),
+    rgba(255,255,255,0.1)
+    );
+
+    box-shadow:
+    0 12px 28px rgba(0,0,0,0.24);
+}
+
+.brand-name{
+
+    font-size:22px;
+    font-weight:700;
+}
+
+.brand-desc{
+
+    font-size:13px;
+    line-height:1.5;
+    opacity:0.86;
+    margin-top:10px;
+}
+
+.status{
+
+    width:max-content;
+
+    padding:8px 12px;
+
+    border-radius:999px;
+
+    font-size:12px;
+    font-weight:600;
+
+    background:rgba(255,255,255,0.14);
+}
+
+.live{
+
+    background:#ffffff;
+    color:#111;
+}
+
+/* =========================
+   CATEGORY SPECIFIC
+========================= */
+
+.community .capsule{
+
+    background:rgba(0,0,0,0.08);
+    border:1px solid rgba(0,0,0,0.08);
+}
+
+.community .capsule:hover{
+
+    background:rgba(255,255,255,0.42);
+}
+
+/* =========================
+   CTA
+========================= */
+
+.cta{
+
+    margin-top:50px;
+
+    padding:35px;
+
+    border-radius:30px;
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,0.1),
+    rgba(255,255,255,0.04)
+    );
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.cta h2{
+
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.cta p{
+
+    opacity:0.8;
+    line-height:1.7;
+}
+
+.cta-btn{
+
+    padding:18px 24px;
+
+    border-radius:18px;
+
+    background:#fff;
+    color:#111;
+
+    font-weight:700;
+
+    white-space:nowrap;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,0.55);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    opacity:0;
+    pointer-events:none;
+
+    transition:0.3s ease;
+
+    z-index:999;
+}
+
+.modal.show{
+
+    opacity:1;
+    pointer-events:auto;
+}
+
+.modal-box{
+
+    width:min(92%,460px);
+
+    background:#fa0303;
+
+    color:#111;
+
+    border-radius:28px;
+
+    padding:34px;
+
+    text-align:center;
+}
+
+.modal-box h3{
+
+    font-size:30px;
+    margin-bottom:12px;
+}
+
+.modal-box p{
+
+    line-height:1.7;
+    opacity:0.75;
+}
+
+.close-btn{
+
+    margin-top:24px;
+
+    border:none;
+
+    background:var(--navy);
+
+    color:#fff;
+
+    padding:14px 20px;
+
+    border-radius:14px;
+
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+
+    padding:60px 0 30px;
+    text-align:center;
+    opacity:0.7;
+    font-size:14px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:980px){
+
+    .span-8,
+    .span-6,
+    .span-4{
+
+        grid-column:span 12;
+    }
+
+    .nav-links{
+
+        display:none;
+    }
+
+    .card-title{
+
+        font-size:26px;
+    }
+
+    .cta{
+
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+
+.ad-zone{
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  overflow:hidden;
+
+  background:rgba(255,255,255,0.03);
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  border-radius:18px;
+
+  backdrop-filter:blur(10px);
+
+  margin:24px auto;
+}
+
+
+/* TOP LEADERBOARD — 728x90 */
+
+.ad-nav-bottom{
+
+  width:728px;
+  height:90px;
+
+  max-width:100%;
+
+  margin-top:84px;
+}
+
+
+/* INLINE BENTO AD — 300x250 */
+
+.ad-center-break{
+
+  width:300px;
+  height:250px;
+
+  max-width:100%;
+}
+
+
+/* FOOTER / LARGE HORIZONTAL */
+
+.ad-footer-top{
+
+  width:728px;
+  height:90px;
+
+  max-width:100%;
+}
+
+
+/* RIGHT SIDEBAR */
+
+.ad-sidebar-vertical{
+
+  width:160px;
+  height:600px;
+
+  max-width:100%;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:768px){
+
+  .ad-nav-bottom,
+  .ad-footer-top{
+
+  width:728px;
+  height:90px;
+
+  max-width:100%;
+
+  margin:40px auto;
+
+  background:transparent;
+
+  border:none;
+
+  padding:0;
+}
+  .ad-center-break{
+
+    width:300px;
+    max-width:100%;
+  }
+
+  .ad-sidebar-vertical{
+
+    display:none;
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="container nav-inner">
+
+        <div class="logo">
+
+            <div class="logo-main">
+                <span>MITRA</span><span>VERSE</span>
+            </div>
+
+            <div class="logo-sub">
+                INNOVATIONS PVT. LTD.
+            </div>
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#">Verticals</a>
+            <a href="#">Careers</a>
+            <a href="#">About Us</a>
+            <a href="#">Become A Patron</a>
+
+            <a href="https://narimitra.mitraverse.live"
+               class="featured-btn"
+               target="_blank">
+               Explore NariMitra
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="ad-zone ad-nav-bottom">
+<script>
+  atOptions = {
+    'key' : '75beff15f4995307dc48eb9743360ea7',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/75beff15f4995307dc48eb9743360ea7/invoke.js"></script>
+</div>
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+</section>
+
+<div class="ad-zone ad-center-break">
+  <script>
+  atOptions = {
+    'key' : '874c3e24c8e4e0ac1e54e69c3867102e',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/874c3e24c8e4e0ac1e54e69c3867102e/invoke.js"></script>
+
+</div>
+
+<section class="apps-grid">
+
+    <div class="container">
+
+        <div class="hero-box">
+
+            <h1>
+                Building India's Most Connected
+                <br>
+                Service Ecosystem
+            </h1>
+
+            <p>
+                Mitraverse is a network of innovative platforms,
+                communities, and digital services designed to simplify
+                everyday life, create opportunities, and empower people
+                through one integrated ecosystem.
+            </p>
+
+        </div>
+
+        <!-- =========================
+<!-- =========================
+     GRID
+========================= -->
+
+<div class="bento-grid">
+
+    <!-- EDUCATION & LEARNING -->
+
+    <div class="card career span-8">
+
+        <div class="card-title">
+            Education & Learning
+        </div>
+
+        <div class="capsules">
+
+            <a href="/skillmitra/" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        SkillMitra
+                    </div>
+
+                    <div class="brand-desc">
+                        Learn technical and non-technical skills
+                        for career and personal growth.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+            <a href="/polypane/" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        PolyPane
+                    </div>
+
+                    <div class="brand-desc">
+                        Multilingual learning platform supporting
+                        up to 12 languages.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+            <a href="/eduvantage/" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        EduVantage
+                    </div>
+
+                    <div class="brand-desc">
+                        Study support for Indian and
+                        international education pathways.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+            <a href="/yojnamitra" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        YojnaMitra
+                    </div>
+
+                    <div class="brand-desc">
+                        Government schemes, benefits,
+                        and assistance guidance.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- FINANCE -->
+
+    <div class="card finance span-4">
+
+        <div class="card-title">
+            Finance & Investment
+        </div>
+
+        <div class="capsules">
+
+            <a href="/fundsmitra" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        FundsMitra
+                    </div>
+
+                    <div class="brand-desc">
+                        Community savings and collaborative
+                        financial growth platform.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+            <a href="/loanmitra/" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        LoanMitra
+                    </div>
+
+                    <div class="brand-desc">
+                        Loans, financial products,
+                        and smart money guidance.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+            <a href="/tradecue/" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        TradeCue
+                    </div>
+
+                    <div class="brand-desc">
+                        Market intelligence, investment tools,
+                        and trading insights.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- HOME & ESSENTIAL SERVICES -->
+
+    <div class="card home span-8">
+
+        <div class="card-title">
+            Home & Essential Services
+        </div>
+
+        <div class="capsules">
+
+            <a href="/fixmitra" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        FixMitra
+                    </div>
+
+                    <div class="brand-desc">
+                        Plumbing, appliance,
+                        and electrical repair services.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+            <a href="/cleanmitra" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        CleanMitra
+                    </div>
+
+                    <div class="brand-desc">
+                        Cleaning, hygiene,
+                        and laundry solutions.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+            <a href="/maidmitra" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        MaidMitra
+                    </div>
+
+                    <div class="brand-desc">
+                        Verified household help,
+                        cooks, and maids.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+            <a href="/foodmitra" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        FoodMitra
+                    </div>
+
+                    <div class="brand-desc">
+                        Food delivery and meal
+                        service ecosystem.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+            <a href="/grocerymitra" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        GroceryMitra
+                    </div>
+
+                    <div class="brand-desc">
+                        Daily groceries and
+                        essentials delivery.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+            <a href="/couriermitra" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        CourierMitra
+                    </div>
+
+                    <div class="brand-desc">
+                        Parcel delivery and
+                        logistics support.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+        </div>
+
+
+
+
+        
+    </div>
+
+    <!-- TECHNOLOGY -->
+
+    <div class="card essentials span-4">
+
+        <div class="card-title">
+            Technology & Digital
+        </div>
+
+        <div class="capsules">
+
+            <a href="/techmitra" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        TechMitra
+                    </div>
+
+                    <div class="brand-desc">
+                        Digital business setup,
+                        websites, and technical services.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+            <a href="/adsmart" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        AdSmart
+                    </div>
+
+                    <div class="brand-desc">
+                        Advertising, branding,
+                        and digital marketing solutions.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+            <a href="/surfai/" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        SurfAI
+                    </div>
+
+                    <div class="brand-desc">
+                        AI-powered search,
+                        discovery, and information tools.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+            <a href="/digitalmall/" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        DigitalMall
+                    </div>
+
+                    <div class="brand-desc">
+                        Ecommerce marketplace
+                        and online shopping platform.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- COMMUNITY -->
+
+    <div class="card community span-8">
+
+        <div class="card-title">
+            Lifestyle & Community
+        </div>
+
+        <div class="capsules">
+
+            <a href="https://narimitra.mitraverse.live"
+               target="_blank"
+               class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        NariMitra
+                    </div>
+
+                    <div class="brand-desc">
+                        Women-focused employment,
+                        support, and empowerment platform.
+                    </div>
+
+                </div>
+
+                <div class="status live">
+                    EXPLORE
+                </div>
+
+            </a>
+
+            <a href="/travelmitra" class="capsule active">
+                <div class="brand-name">TravelMitra</div>
+                <div class="status">EXPLORE</div>
+            </a>
+
+            <a href="/photomitra" class="capsule active">
+                <div class="brand-name">PhotoMitra</div>
+                <div class="status">EXPLORE</div>
+            </a>
+
+            <a href="/petmitra" class="capsule active">
+                <div class="brand-name">PetMitra</div>
+                <div class="status">EXPLORE</div>
+            </a>
+
+            <a href="/rentmitra" class="capsule active">
+                <div class="brand-name">RentMitra</div>
+                <div class="status">EXPLORE</div>
+            </a>
+
+            <a href="/shaadimitra" class="capsule active">
+                <div class="brand-name">ShaadiMitra</div>
+                <div class="status">EXPLORE</div>
+            </a>
+
+            <a href="/bookmitra" class="capsule active">
+                <div class="brand-name">BookMitra</div>
+                <div class="status">EXPLORE</div>
+            </a>
+
+            <a href="/infofunmitra" class="capsule active">
+                <div class="brand-name">InfoFunMitra</div>
+                <div class="status">EXPLORE</div>
+            </a>
+
+            <a href="/ngomitra/" class="capsule active">
+                <div class="brand-name">NGOMitra</div>
+                <div class="status">EXPLORE</div>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- WELLNESS -->
+
+    <div class="card wellness span-4">
+
+        <div class="card-title">
+            Health & Wellness
+        </div>
+
+        <div class="capsules">
+
+            <a href="/wellnessmitra" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        WellnessMitra
+                    </div>
+
+                    <div class="brand-desc">
+                        Yoga, therapy,
+                        meditation, and wellbeing.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+            <a href="/intimora" class="capsule active">
+
+                <div>
+
+                    <div class="brand-name">
+                        Intimora
+                    </div>
+
+                    <div class="brand-desc">
+                        Sexual wellness,
+                        education, and support.
+                    </div>
+
+                </div>
+
+                <div class="status">
+                    EXPLORE
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+<!-- SUSTAINABILITY & ENERGY -->
+
+<div class="card home span-4">
+
+    <div class="card-title">
+        Sustainability & Energy
+    </div>
+
+    <div class="capsules">
+
+        <a href="/plantdoctor" class="capsule active">
+
+            <div>
+
+                <div class="brand-name">
+                    PlantDoctor
+                </div>
+
+                <div class="brand-desc">
+                    Gardening solutions,
+                    plant care, and green living.
+                </div>
+
+            </div>
+
+            <div class="status">
+                EXPLORE
+            </div>
+
+        </a>
+
+        <a href="/recyclemitra" class="capsule active">
+
+            <div>
+
+                <div class="brand-name">
+                    RecycleMitra
+                </div>
+
+                <div class="brand-desc">
+                    Recycling, waste management,
+                    and sustainable practices.
+                </div>
+
+            </div>
+
+            <div class="status">
+                EXPLORE
+            </div>
+
+        </a>
+
+        <a href="/urjamitra" class="capsule active">
+
+            <div>
+
+                <div class="brand-name">
+                    UrjaMitra
+                </div>
+
+                <div class="brand-desc">
+                    Renewable energy, lithium batteries,
+                    solar systems, and power solutions.
+                </div>
+
+            </div>
+
+            <div class="status">
+                COMING SOON
+            </div>
+
+        </a>
+
+    </div>
+
+</div>
+</div>
+
+</section>
+
+<div class="ad-zone ad-footer-top">
+
+<script>
+  atOptions = {
+    'key' : '75beff15f4995307dc48eb9743360ea7',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+
+<script src="https://www.highperformanceformat.com/75beff15f4995307dc48eb9743360ea7/invoke.js"></script>
+
+</div>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    © 2026 Mitraverse Innovations Pvt. Ltd.
+    <br><br>
+    Building the next generation ecosystem of services.
+
+</footer>
+
+<!-- =========================
+     MODAL
+========================= -->
+
+<div class="modal" id="comingSoonModal">
+
+    <div class="modal-box">
+
+        <h3>
+            Coming Soon
+        </h3>
+
+        <p>
+            This platform is currently under development and
+            will soon become part of the Mitraverse ecosystem.
+        </p>
+
+        <button class="close-btn" onclick="closeModal()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const soonCards = document.querySelectorAll('.soon');
+const modal = document.getElementById('comingSoonModal');
+
+soonCards.forEach(card=>{
+
+    card.addEventListener('click',()=>{
+
+        modal.classList.add('show');
+
+    });
+
+});
+
+function closeModal(){
+
+    modal.classList.remove('show');
+
+}
+
+window.addEventListener('click',(e)=>{
+
+    if(e.target===modal){
+
+        closeModal();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

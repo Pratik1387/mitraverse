@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F0F9FF" />
+  <meta name="description" content="PetMitra — Your partner in pet parenting. Healthcare, grooming, and unconditional love." />
+  <title>PetMitra — Tail-Wagging Soon</title>
+
+  <!-- Playful and Clear Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       BRAND TOKENS — PetMitra (Home Services)
+       Category: Pet Care / Veterinary / Grooming
+    ============================================= */
+    :root {
+      /* Palette inspired by the friendly colors in image_2d26d7.png */
+      --primary:         #0EA5E9;   /* Sky Blue — trust and healthcare */
+      --primary-dim:     #0284C7;
+      --primary-glow:    rgba(14, 165, 233, 0.15);
+      --secondary:       #FDE047;   /* Sunshine Yellow — joy and energy */
+      --secondary-dim:   #FACC15;
+      --secondary-glow:  rgba(253, 224, 71, 0.2);
+
+      /* FRIENDLY PET THEME */
+      --bg-base:         #F0F9FF; 
+      --bg-surface:      #FFFFFF;
+      --bg-card:         #FFFFFF;
+      --bg-card-alt:     #F8FAFC;
+      --bg-hover:        #E0F2FE;
+
+      --text-primary:    #0F172A;   /* Deep Navy — professional and stable */
+      --text-secondary:  #334155;
+      --text-muted:      #64748B;
+
+      --border-subtle:   rgba(14, 165, 233, 0.1);
+      --border-mid:      rgba(14, 165, 233, 0.2);
+      --border-accent:   rgba(14, 165, 233, 0.4);
+
+      --radius-sm:  12px;
+      --radius-md:  20px;
+      --radius-lg:  32px;
+
+      --font-display: 'Fredoka', sans-serif;
+      --font-body:    'Inter', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Soft playful background glow */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(14,165,233,0.1) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(253,224,71,0.12) 0%, transparent 40%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAVBAR - Rounded & Clean */
+    .navbar {
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .logo span { color: var(--primary); }
+
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-secondary); font-size: 14px; font-weight: 600; transition: 0.3s; }
+    .nav-links a:hover { color: var(--primary); }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #FFFFFF !important;
+      padding: 10px 24px;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    /* HERO */
+    header { padding: 90px 0 70px; text-align: center; }
+    .happy-tag { 
+      display: inline-block; padding: 6px 18px; background: var(--secondary); 
+      border-radius: 50px; font-size: 12px; font-weight: 700; color: var(--text-primary); 
+      text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 25px;
+    }
+    h1 { font-family: var(--font-display); font-size: clamp(40px, 8vw, 78px); line-height: 1.1; margin-bottom: 25px; }
+    h1 em { font-style: normal; color: var(--primary); }
+
+    /* BENTO GRID */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: minmax(200px, auto);
+      gap: 16px;
+      margin-bottom: 80px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 35px;
+      border: 1px solid var(--border-subtle);
+      transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card:hover { transform: scale(1.02); border-color: var(--primary); box-shadow: 0 15px 30px var(--primary-glow); }
+
+    .card-wide { grid-column: span 8; background: var(--bg-card-alt); }
+    .card-tall { grid-row: span 2; grid-column: span 4; background: var(--primary); color: #FFFFFF; border: none; }
+
+    .card h3 { font-family: var(--font-display); font-size: 28px; margin-bottom: 12px; }
+    .card p { color: var(--text-secondary); font-size: 15px; }
+    .card-tall p { color: rgba(255, 255, 255, 0.8); }
+
+    /* NOTIFY FORM */
+    .notify-form { margin-top: 35px; display: flex; gap: 10px; max-width: 500px; }
+    input { 
+      flex: 1; background: #FFFFFF; border: 1px solid var(--border-mid); 
+      padding: 16px 20px; border-radius: 50px; outline: none; font-family: var(--font-body);
+    }
+    button { 
+      background: var(--primary); color: #FFFFFF; border: none; 
+      padding: 0 30px; border-radius: 50px; font-weight: 700; cursor: pointer; transition: 0.3s;
+    }
+    button:hover { background: var(--primary-dim); box-shadow: 0 8px 20px var(--primary-glow); }
+
+    /* FOOTER */
+    footer { padding: 60px 0; border-top: 1px solid var(--border-subtle); text-align: center; }
+    .back-btn { text-decoration: none; color: var(--primary); font-weight: 700; font-size: 14px; border: 2px solid var(--primary); padding: 10px 24px; border-radius: 50px; transition: 0.3s; display: inline-block; }
+    .back-btn:hover { background: var(--primary); color: #FFFFFF; }
+
+    @media (max-width: 850px) {
+      .bento { grid-template-columns: 1fr; }
+      .card-wide, .card-tall { grid-column: span 1; grid-row: span 1; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrap">
+    <nav class="navbar">
+      <a href="#" class="logo">Pet<span>Mitra</span></a>
+      <ul class="nav-links">
+        <li><a href="#">Health</a></li>
+        <li><a href="#">Grooming</a></li>
+        <li><a href="https://mitraverse.live" target="_blank" class="nav-cta">Mitraverse ↗</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <div class="happy-tag">Wags, Whisps &amp; Wellness</div>
+      <h1>Because they're <em>family</em><br>too.</h1>
+      <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">PetMitra is the dedicated companion vertical of the Mitraverse ecosystem. We are building a sanctuary for pet parents, offering professional veterinary support and loving grooming services.</p>
+    </header>
+
+    <div class="bento">
+      <div class="card card-wide">
+        <h3>A Healthier Tail-Wag.</h3>
+        <p>We are currently onboarding certified veterinarians and expert groomers to ensure your furry friends receive the Mitra-standard of care. Your pet's wellness is our priority.</p>
+        <form class="notify-form">
+          <input type="email" placeholder="Enter email for early bird perks">
+          <button>Notify Me</button>
+        </form>
+      </div>
+
+      <div class="card card-tall">
+        <h3 style="font-size: 36px; margin-bottom: 20px;">Joyful Paws.</h3>
+        <p>Our grooming hubs are being designed for maximum comfort and relaxation for pets of all sizes.</p>
+      </div>
+
+      <div class="card card-wide" style="background: var(--secondary-glow); border-color: var(--secondary);">
+        <h3 style="color: var(--text-primary);">A Mitraverse Community</h3>
+        <p style="color: var(--text-secondary);">Empowering your pet parenting journey alongside 18 other specialized Mitraverse services. One app, endless love.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p style="font-weight: 700; margin-bottom: 20px;">PetMitra — a Mitraverse Innovations Brand</p>
+    <a href="https://mitraverse.live" target="_blank" class="back-btn">Return to Ecosystem</a>
+  </footer>
+
+</body>
+</html>

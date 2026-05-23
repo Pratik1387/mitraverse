@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="description" content="CleanMitra — Professional laundry and deep cleaning services. Your space, sparkling." />
+  <title>CleanMitra — Freshness Loading</title>
+  <link rel="manifest" href="#" />
+
+  <!-- Unique Fonts for CleanMitra -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       BRAND TOKENS — CleanMitra (Home Services)
+       Category: Laundry / Deep Cleaning
+    ============================================= */
+    :root {
+      /* Palette from top row of image_476216.jpg */
+      --primary:         #7DD3FC;   /* Sky Blue — cleanliness and water */
+      --primary-dim:     #0EA5E9;
+      --primary-glow:    rgba(125, 211, 252, 0.15);
+      --secondary:       #F0F9FF;   /* Oxygen White — crisp and fresh */
+      --secondary-dim:   #E0F2FE;
+      --secondary-glow:  rgba(240, 249, 255, 0.10);
+
+      /* New Background: Deep Navy Blue for a "Sparkling" Contrast */
+      --bg-base:         #0F172A; 
+      --bg-surface:      #1E293B;
+      --bg-card:         #334155;
+      --bg-card-alt:     #1E293B;
+      --bg-hover:        #475569;
+
+      --text-primary:    #F8FAFC;
+      --text-secondary:  #CBD5E1;
+      --text-muted:      #64748B;
+
+      --border-subtle:   rgba(255,255,255,0.06);
+      --border-mid:      rgba(255,255,255,0.10);
+      --border-accent:   rgba(125, 211, 252, 0.25);
+
+      --radius-sm:  8px;
+      --radius-md:  14px;
+      --radius-lg:  20px;
+      --radius-xl:  28px;
+
+      /* Font Swaps */
+      --font-display: 'Montserrat', sans-serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background Texture with CleanMitra Tones */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 70% -10%, rgba(125,211,252,0.1) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at -10% 80%, rgba(240,249,255,0.08) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15,23,42,0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dim));
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: #0F172A;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      font-weight: 700;
+    }
+
+    .nav-logo-text span { color: var(--primary); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+
+    .nav-cta {
+      background: var(--primary-glow) !important;
+      color: var(--primary) !important;
+      border: 1px solid var(--border-accent) !important;
+    }
+
+    /* Hamburger & Mobile Nav */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 8px; }
+    .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text-secondary); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-nav {
+      display: none; position: fixed; top: 64px; left: 0; right: 0;
+      background: rgba(15,23,42,0.98); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle); z-index: 99; padding: 16px 24px 24px;
+      transform: translateY(-8px); opacity: 0; transition: all 0.25s ease;
+    }
+    .mobile-nav.open { display: block; transform: translateY(0); opacity: 1; }
+    .mobile-nav a { display: block; color: var(--text-secondary); text-decoration: none; font-size: 15px; padding: 12px 4px; border-bottom: 1px solid var(--border-subtle); }
+
+    /* HERO & BENTO */
+    .hero { padding: 64px 0 80px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-glow); border: 1px solid var(--border-accent); border-radius: 100px; padding: 6px 16px 6px 8px; margin-bottom: 32px; }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); animation: pulse-dot 2s ease-in-out infinite; }
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.7); } }
+    .eyebrow-text { font-size: 11px; font-weight: 600; color: var(--primary); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .hero-headline { font-family: var(--font-display); font-size: clamp(44px, 7vw, 82px); line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 24px; max-width: 15ch; font-weight: 800; }
+    .hero-headline em { font-style: normal; color: var(--primary); font-weight: 800; }
+    .hero-sub { font-size: clamp(16px, 2vw, 19px); color: var(--text-secondary); max-width: 52ch; margin-bottom: 52px; font-weight: 300; line-height: 1.7; }
+
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+    .bento-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 28px; position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
+    .bento-card:hover { border-color: var(--border-mid); transform: translateY(-2px); }
+
+    .bento-status { grid-column: span 8; background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%); border-color: var(--border-accent); }
+    .bento-stat-a { grid-column: span 4; background: var(--bg-card-alt); display: flex; flex-direction: column; justify-content: space-between; }
+    .bento-feature { grid-column: span 4; grid-row: span 2; background: var(--bg-card-alt); }
+    .bento-notify { grid-column: span 8; grid-row: span 2; background: linear-gradient(140deg, #334155 0%, #0F172A 100%); border-color: var(--border-accent); }
+    .bento-quote { grid-column: span 6; background: var(--bg-card-alt); }
+    .bento-cat { grid-column: span 6; background: var(--bg-card-alt); display: flex; align-items: flex-end; justify-content: space-between; }
+
+    .status-phrase { font-family: var(--font-display); font-size: clamp(24px, 3.5vw, 36px); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 12px; font-weight: 700; }
+    .status-phrase em { color: var(--primary); font-style: normal; }
+    .status-desc { font-size: 14px; color: var(--text-secondary); max-width: 44ch; line-height: 1.7; }
+    
+    .progress-wrap { margin-top: 24px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; font-weight: 600; }
+    .progress-track { height: 3px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 35%; background: linear-gradient(90deg, var(--primary-dim), var(--primary)); animation: progress-anim 1.8s ease-out forwards; }
+    @keyframes progress-anim { from { width: 0; } to { width: 35%; } }
+
+    .stat-icon { width: 44px; height: 44px; background: var(--primary-glow); border: 1px solid var(--border-accent); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .stat-num { font-family: var(--font-display); font-size: 42px; letter-spacing: -0.02em; color: var(--primary); line-height: 1; margin-bottom: 4px; font-weight: 800; }
+    .stat-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+    .notify-form { display: flex; gap: 10px; max-width: 480px; margin-top: 20px; }
+    .notify-input { flex: 1; background: rgba(255,255,255,0.03); border: 1px solid var(--border-mid); border-radius: var(--radius-md); padding: 13px 18px; color: var(--text-primary); outline: none; font-size: 14px; }
+    .notify-btn { background: var(--primary); color: #0F172A; border: none; border-radius: var(--radius-md); padding: 13px 24px; font-weight: 600; cursor: pointer; font-size: 14px; }
+    .notify-success { display: none; align-items: center; gap: 12px; background: var(--primary-glow); border: 1px solid var(--border-accent); border-radius: var(--radius-md); padding: 14px 20px; margin-top: 20px; }
+    .notify-success.show { display: flex; }
+
+    .footer { margin-top: 80px; padding: 40px 0; border-top: 1px solid var(--border-subtle); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 10px 18px; transition: all 0.2s; font-size: 13px; font-weight: 500; }
+    .back-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+    @media (max-width: 900px) { .bento-status, .bento-stat-a, .bento-feature, .bento-notify, .bento-quote, .bento-cat { grid-column: span 12; } }
+    @media (max-width: 640px) { .nav-links { display: none; } .hamburger { display: flex; } .notify-form { flex-direction: column; } .hero-headline { font-size: 40px; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-mark">C</div>
+        <span class="nav-logo-text">Clean<span>Mitra</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="https://www.patreon.com" target="_blank">Become A Patreon</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="https://www.mitraverse.live" target="_blank" class="nav-cta">Mitraverse ↗</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#home">Home</a>
+    <a href="#services">Our Services</a>
+    <a href="https://www.patreon.com" target="_blank">Become A Patreon</a>
+    <a href="#about">About Us</a>
+    <a href="https://www.mitraverse.live" target="_blank">Return to Mitraverse Ecosystem ↗</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero page-wrap" id="home">
+    <div class="eyebrow">
+      <div class="eyebrow-dot"></div>
+      <span class="eyebrow-text">Home Services · Hygiene</span>
+    </div>
+
+    <h1 class="hero-headline">
+      The <em>purity</em> of your<br>living space.
+    </h1>
+
+    <p class="hero-sub">
+      CleanMitra is bringing high-definition hygiene to Mumbai. From deep-tissue home cleaning to premium textile care, we define what it means to be truly clean.
+    </p>
+
+    <!-- BENTO GRID -->
+    <div class="bento">
+      <article class="bento-card bento-status" id="services">
+        <p class="card-label">Current Status</p>
+        <h2 class="status-phrase">Preparing for<br><em>impact.</em></h2>
+        <p class="status-desc">We are curating industrial-grade cleaning technology and training our hygiene professionals. Your home's reset button is being built.</p>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Operational Setup</span><span>35%</span></div>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+        </div>
+      </article>
+
+      <article class="bento-card bento-stat-a">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="stat-num">100%</div>
+        <p class="stat-label">Eco-Friendly Solvents</p>
+      </article>
+
+      <article class="bento-card bento-feature" id="about">
+        <p class="card-label">The Clean Standard</p>
+        <h3 class="card-title">Pure HQ.</h3>
+        <ul class="feature-list" style="list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 20px;">
+          <li class="feature-item" style="display: flex; align-items: flex-start; gap: 12px;"><div class="feature-dot" style="width: 6px; height: 6px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 7px;"></div><div class="feature-text" style="font-size: 13.5px; color: var(--text-secondary);"><strong style="color: var(--text-primary); font-weight: 600; display: block;">Deep Sanitization</strong> Hospital-grade hygiene protocols for your private residence.</div></li>
+          <li class="feature-item" style="display: flex; align-items: flex-start; gap: 12px;"><div class="feature-dot" style="width: 6px; height: 6px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 7px;"></div><div class="feature-text" style="font-size: 13.5px; color: var(--text-secondary);"><strong style="color: var(--text-primary); font-weight: 600; display: block;">Fabric Intelligence</strong> Specialized laundry care for every thread and texture.</div></li>
+          <li class="feature-item" style="display: flex; align-items: flex-start; gap: 12px;"><div class="feature-dot" style="width: 6px; height: 6px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 7px;"></div><div class="feature-text" style="font-size: 13.5px; color: var(--text-secondary);"><strong style="color: var(--text-primary); font-weight: 600; display: block;">Scheduled Freshness</strong> Automate your cleaning with flexible weekly or monthly plans.</div></li>
+        </ul>
+      </article>
+
+      <article class="bento-card bento-notify">
+        <p class="card-label">Priority Beta</p>
+        <h2 class="notify-headline">Claim a founding spot for freshness.</h2>
+        <p class="notify-sub">Early sign-ups receive foundational membership benefits, including 50% off your first deep-clean session.</p>
+        <form class="notify-form" id="notify-form">
+          <input type="email" id="notify-email" class="notify-input" placeholder="your@email.com" required />
+          <button type="submit" class="notify-btn">Notify Me</button>
+        </form>
+        <div class="notify-success" id="notify-success">
+          <p>You're on the list! We'll alert you the moment CleanMitra starts its engines.</p>
+        </div>
+      </article>
+
+      <article class="bento-card bento-quote">
+        <p class="quote-text">"Cleanliness is not a luxury, it is the <strong>foundation</strong> of a clear and focused life."</p>
+        <p class="quote-author">— CleanMitra Manifesto · Home Services</p>
+      </article>
+
+      <article class="bento-cat bento-card">
+        <div class="cat-left">
+          <h3 class="cat-title">Part of Mitraverse</h3>
+          <p class="cat-desc">A core vertical dedicated to elevating the quality of your personal environment.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p><strong>CleanMitra</strong> — a Mitraverse Innovations brand</p>
+      <a href="https://www.mitraverse.live" target="_blank" class="back-btn">Return to Ecosystem</a>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+    });
+
+    const form = document.getElementById('notify-form');
+    const success = document.getElementById('notify-success');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.style.display = 'none';
+      success.classList.add('show');
+    });
+  </script>
+</body>
+</html>

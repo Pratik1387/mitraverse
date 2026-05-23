@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#111827" />
+<meta name="description" content="LoanMitra — Smart Financial Products & Guidance" />
+<title>LoanMitra — Smart Financial Guidance</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+
+    --primary:#16A34A;
+    --primary-dark:#15803D;
+    --bg:#0B1120;
+    --surface:#111827;
+    --surface-2:#172033;
+    --text:#F9FAFB;
+    --muted:#94A3B8;
+    --border:rgba(255, 125, 4, 0.918);
+
+    --radius:24px;
+
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:linear-gradient(145deg,#09111f,#111827,#151f33);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+body::before{
+
+    content:'';
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at top right,rgba(22,163,74,0.12),transparent 35%),
+    radial-gradient(circle at bottom left,rgba(59,130,246,0.10),transparent 30%);
+
+    pointer-events:none;
+}
+
+.container{
+
+    width:min(1400px,94%);
+    margin:auto;
+}
+
+.navbar{
+
+    height:82px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    border-bottom:1px solid var(--border);
+}
+
+.logo{
+
+    font-family:'Bebas Neue',sans-serif;
+    font-size:38px;
+    letter-spacing:1px;
+}
+
+.logo span{
+
+    color:var(--primary);
+}
+
+.nav-links{
+
+    display:flex;
+    gap:28px;
+    align-items:center;
+}
+
+.nav-links a{
+
+    text-decoration:none;
+    color:var(--text);
+    font-size:14px;
+    font-weight:600;
+}
+
+.whatsapp-btn{
+
+    background:var(--primary);
+    color:#fff;
+
+    padding:12px 18px;
+    border-radius:14px;
+
+    text-decoration:none;
+    font-weight:700;
+}
+
+.hero{
+
+    padding:60px 0 30px;
+}
+
+.hero-grid{
+
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:18px;
+}
+
+.hero-main{
+
+    background:
+    linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.65)),
+    url('assets/image1.png') center/cover;
+
+    border-radius:32px;
+
+    min-height:420px;
+
+    padding:42px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+
+    border:1px solid var(--border);
+}
+
+.hero-main h1{
+
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(58px,8vw,110px);
+    line-height:0.92;
+    letter-spacing:1px;
+
+    margin-bottom:18px;
+}
+
+.hero-main h1 span{
+
+    color:var(--primary);
+}
+
+.hero-main p{
+
+    max-width:650px;
+    line-height:1.7;
+    color:#E5E7EB;
+}
+
+.hero-actions{
+
+    display:flex;
+    gap:14px;
+    margin-top:24px;
+    flex-wrap:wrap;
+}
+
+.hero-actions a{
+
+    text-decoration:none;
+    padding:14px 20px;
+    border-radius:16px;
+    font-weight:700;
+}
+
+.primary-btn{
+
+    background:var(--primary);
+    color:#fff;
+}
+
+.secondary-btn{
+
+    border:1px solid rgba(255, 125, 4, 0.918);
+    color:#fff;
+    background:rgba(255, 125, 4, 0.918);
+}
+
+.side-stack{
+
+    display:grid;
+    gap:18px;
+}
+
+.side-card{
+
+    background:var(--surface);
+    border:1px solid var(--border);
+
+    border-radius:28px;
+
+    padding:28px;
+
+    min-height:120px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.side-card h3{
+
+    font-size:24px;
+}
+
+.side-card p{
+
+    color:var(--muted);
+    margin-top:10px;
+}
+
+.layout{
+
+    display:grid;
+    grid-template-columns:1fr 280px;
+    gap:22px;
+
+    margin-top:28px;
+}
+
+.main-content{
+
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+.ad-sidebar{
+
+    position:sticky;
+    top:20px;
+
+    height:max-content;
+
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.ad-box{
+
+    background:#0F172A;
+    border:1px dashed rgba(255, 125, 4, 0.918);
+
+    border-radius:24px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:#64748B;
+
+    text-transform:uppercase;
+    letter-spacing:1px;
+    text-align:center;
+}
+
+.ad-horizontal{
+
+    width:728px;
+    height:90px;
+
+}
+
+.ad-vertical{
+
+    width:160px;
+    height:600px;
+}
+
+.section-title{
+
+    font-family:'Bebas Neue',sans-serif;
+    font-size:48px;
+    letter-spacing:1px;
+
+    margin-bottom:10px;
+}
+
+.bento{
+
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    gap:18px;
+}
+
+.card{
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:28px;
+
+    padding:28px;
+
+    transition:0.3s ease;
+}
+
+.card:hover{
+
+    transform:translateY(-4px);
+    border-color:rgba(255, 125, 4, 0.918);
+}
+
+.span-4{grid-column:span 4;}
+.span-6{grid-column:span 6;}
+.span-8{grid-column:span 8;}
+.span-12{grid-column:span 12;}
+
+.card h3{
+
+    font-size:28px;
+    margin-bottom:12px;
+}
+
+.card p{
+
+    color:var(--muted);
+    line-height:1.7;
+}
+
+.input-group{
+
+    margin-top:18px;
+
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.input-group input,
+.input-group select{
+
+    background:#0F172A;
+    border:1px solid rgba(255, 125, 4, 0.918);
+
+    color:#fff;
+
+    padding:14px;
+
+    border-radius:14px;
+}
+
+.calc-btn{
+
+    margin-top:14px;
+
+    width:100%;
+
+    border:none;
+
+    background:var(--primary);
+    color:#fff;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+.result{
+
+    margin-top:16px;
+
+    font-size:15px;
+    color:#E5E7EB;
+}
+
+.product-grid{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+
+    margin-top:18px;
+}
+
+.product-card{
+
+    background:var(--surface-2);
+    border:1px solid var(--border);
+
+    border-radius:24px;
+
+    padding:22px;
+}
+
+.product-card h4{
+
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.product-card p{
+
+    color:var(--muted);
+    line-height:1.6;
+}
+
+.product-actions{
+
+    display:flex;
+    gap:10px;
+
+    margin-top:15px;
+}
+
+.product-actions a{
+
+    text-decoration:none;
+
+    padding:10px 14px;
+
+    border-radius:12px;
+
+    font-size:10.5px;
+    font-weight:700;
+}
+
+.small-btn{
+
+    background:var(--primary);
+    color:#fff;
+}
+
+.outline-btn{
+
+    border:1px solid rgba(255, 125, 4, 0.918);
+    color:#fff;
+}
+
+.footer{
+
+    margin-top:60px;
+
+    padding:40px 0;
+
+    border-top:1px solid var(--border);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    flex-wrap:wrap;
+    gap:16px;
+}
+
+.footer a{
+
+    color:var(--muted);
+    text-decoration:none;
+}
+
+@media(max-width:1100px){
+
+    .layout{
+
+        grid-template-columns:1fr;
+    }
+
+    .ad-sidebar{
+
+        position:relative;
+    }
+}
+
+@media(max-width:900px){
+
+    .hero-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .span-4,
+    .span-6,
+    .span-8{
+
+        grid-column:span 12;
+    }
+
+    .nav-links{
+
+        display:none;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Loan<span>Mitra</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#calculators">Calculators</a>
+            <a href="#banks">Compare Banks</a>
+            <a href="#products">Products</a>
+            <a href="https://mitraverse.live" target="_blank">Mitraverse</a>
+
+            <a href="https://wa.me/8433698792" class="whatsapp-btn" target="_blank">
+                WhatsApp Advisor
+            </a>
+        </div>
+
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-grid">
+
+            <div class="hero-main">
+
+                <h1>
+                    Smart <span>Financial</span><br>
+                    Guidance.
+                </h1>
+
+                <p>
+                    Compare loans, calculate EMIs, discover investments,
+                    explore insurance products and connect directly with a financial advisor.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="https://wa.me/8433698792" class="primary-btn" target="_blank">
+                        Talk on WhatsApp
+                    </a>
+
+                    <a href="https://www.instagram.com/loan.mitraindia/" class="secondary-btn" target="_blank">
+                        Instagram
+                    </a>
+
+                    <a href="https://www.facebook.com/profile.php?id=61577519768378" class="secondary-btn" target="_blank">
+                        Facebook
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="side-stack">
+
+                <div class="side-card">
+                    <div>
+                        <h3>EMI Calculator</h3>
+                        <p>Estimate monthly repayments instantly.</p>
+                    </div>
+                </div>
+
+                
+                <div class="side-card">
+                    <div>
+                        <h3>Bank Comparison</h3>
+                        <p>Compare rates across major banks.</p>
+                    </div>
+                </div>
+
+                <div class="side-card">
+                    <div>
+                        <h3>Investment Planning</h3>
+                        <p>SIP, FD and mutual fund guidance.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="layout">
+
+        <div class="main-content">
+
+            <div class="ad-box ad-horizontal">
+                AdSense Placeholder #1
+            </div>
+
+            <section id="calculators">
+
+                <div class="section-title">
+                    Calculators
+                </div>
+
+                <div class="bento">
+
+                    <div class="card span-4">
+
+                        <h3>EMI Calculator</h3>
+
+                        <p>Quickly calculate monthly EMI for loans.</p>
+
+                        <div class="input-group">
+
+                            <input type="number" id="loanAmount" placeholder="Loan Amount">
+
+                            <input type="number" id="interestRate" placeholder="Interest Rate %">
+
+                            <input type="number" id="loanTenure" placeholder="Tenure (Years)">
+
+                        </div>
+
+                        <button class="calc-btn" onclick="calculateEMI()">
+                            Calculate EMI
+                        </button>
+
+                        <div class="result" id="emiResult"></div>
+
+                    </div>
+
+                    <div class="card span-4">
+
+                        <h3>SIP Calculator</h3>
+
+                        <p>Estimate future wealth through SIP investments.</p>
+
+                        <div class="input-group">
+
+                            <input type="number" placeholder="Monthly Investment">
+                            <input type="number" placeholder="Expected Return %">
+                            <input type="number" placeholder="Years">
+
+                        </div>
+
+                        <button class="calc-btn">
+                            Calculate SIP
+                        </button>
+
+                    </div>
+
+                    <div class="card span-4">
+
+                        <h3>FD Calculator</h3>
+
+                        <p>Calculate fixed deposit maturity value.</p>
+
+                        <div class="input-group">
+
+                            <input type="number" placeholder="Deposit Amount">
+                            <input type="number" placeholder="Interest %">
+                            <input type="number" placeholder="Years">
+
+                        </div>
+
+                        <button class="calc-btn">
+                            Calculate FD
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="ad-box ad-horizontal">
+                AdSense Placeholder #2
+            </div>
+
+            <section id="banks">
+
+    <div class="section-title">
+        Compare Banks
+    </div>
+
+    <div class="bento">
+
+        <div class="card span-12">
+
+            <h3>Interest Rate Comparison</h3>
+
+            <p>
+                Compare loan interest rates across major banks.
+            </p>
+
+            <div class="input-group"
+            style="max-width:420px; margin-top:24px;">
+
+                <select id="bankSelect">
+                    <option value="SBI">SBI</option>
+                    <option value="HDFC">HDFC</option>
+                    <option value="ICICI">ICICI</option>
+                    <option value="PNB">PNB</option>
+                    <option value="BOI">BOI</option>
+                </select>
+
+                <select id="loanType">
+                    <option value="home">Home Loan</option>
+                    <option value="business">Business Loan</option>
+                    <option value="personal">Personal Loan</option>
+                    <option value="gold">Gold Loan</option>
+                </select>
+
+            </div>
+
+            <button class="calc-btn"
+            style="max-width:220px;"
+            onclick="showInterestRate()">
+
+                Compare Rate
+
+            </button>
+
+            <div class="result"
+            id="rateResult"
+            style="
+            margin-top:24px;
+            background:#0F172A;
+            padding:22px;
+            border-radius:18px;
+            border:1px solid rgba(255, 125, 4, 0.918);
+            ">
+
+                Select a bank and loan type.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+            <section id="products">
+
+                <div class="section-title">
+                    Financial Products
+                </div>
+
+                <div class="product-grid">
+
+                    <div class="product-card">
+                        <h4>Home Loan</h4>
+                        <p>Compare leading home loan offers and rates.</p>
+
+                        <div class="product-actions">
+                            <a href="https://wa.me/8433698792" class="small-btn">WhatsApp</a>
+                            <a href="#" class="outline-btn">Learn More</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <h4>Business Loan</h4>
+                        <p>Funding solutions for MSMEs and startups.</p>
+
+                        <div class="product-actions">
+                            <a href="https://wa.me/8433698792" class="small-btn">WhatsApp</a>
+                            <a href="#" class="outline-btn">Learn More</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <h4>Gold Loan</h4>
+                        <p>Instant liquidity against gold assets.</p>
+
+                        <div class="product-actions">
+                            <a href="https://wa.me/8433698792" class="small-btn">WhatsApp</a>
+                            <a href="#" class="outline-btn">Learn More</a>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <h4>Insurance</h4>
+                        <p>Explore term, health & life insurance plans.</p>
+
+                        <div class="product-actions">
+                            <a href="https://wa.me/8433698792" class="small-btn">WhatsApp</a>
+                            <a href="#" class="outline-btn">Learn More</a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="ad-box ad-horizontal">
+                AdSense Placeholder #3
+            </div>
+
+            
+
+            <footer class="footer">
+
+                <div>
+                    © 2026 LoanMitra · A Mitraverse Brand
+                </div>
+
+                <div style="display:flex; gap:20px;">
+                    <a href="https://mitraverse.live">Mitraverse</a>
+                    <a href="https://www.instagram.com/loan.mitraindia/">Instagram</a>
+                    <a href="https://www.facebook.com/profile.php?id=61577519768378">Facebook</a>
+                </div>
+
+            </footer>
+
+        </div>
+
+        <aside class="ad-sidebar">
+            
+            <div class="ad-box ad-vertical">
+                AdSense Placeholder #4
+            </div>
+
+            <div class="ad-box ad-vertical">
+                AdSense Placeholder #5
+            </div>
+            <div class="ad-box ad-vertical">
+                AdSense Placeholder #6
+            </div>
+                </aside>
+
+    </div>
+
+</div>
+
+<script>
+
+function calculateEMI(){
+
+    const amount = parseFloat(document.getElementById('loanAmount').value);
+    const annualRate = parseFloat(document.getElementById('interestRate').value);
+    const years = parseFloat(document.getElementById('loanTenure').value);
+
+    const monthlyRate = annualRate / 12 / 100;
+    const months = years * 12;
+
+    const emi =
+    (amount * monthlyRate * Math.pow(1 + monthlyRate, months)) /
+    (Math.pow(1 + monthlyRate, months) - 1);
+
+    document.getElementById('emiResult').innerHTML =
+    'Estimated EMI: ₹' + emi.toFixed(0) + ' / month';
+}
+const bankRates = {
+
+    SBI:{
+        home:"8.35%",
+        business:"11.20%",
+        personal:"10.90%",
+        gold:"8.75%"
+    },
+
+    HDFC:{
+        home:"8.50%",
+        business:"12.10%",
+        personal:"11.50%",
+        gold:"9.10%"
+    },
+
+    ICICI:{
+        home:"8.70%",
+        business:"12.40%",
+        personal:"11.90%",
+        gold:"9.25%"
+    },
+
+    PNB:{
+        home:"8.45%",
+        business:"11.60%",
+        personal:"11.20%",
+        gold:"8.95%"
+    },
+
+    BOI:{
+        home:"8.40%",
+        business:"11.75%",
+        personal:"11.10%",
+        gold:"8.90%"
+    }
+
+};
+
+function showInterestRate(){
+
+    const bank =
+    document.getElementById('bankSelect').value;
+
+    const loan =
+    document.getElementById('loanType').value;
+
+    const rate =
+    bankRates[bank][loan];
+
+    document.getElementById('rateResult').innerHTML = `
+
+        <h3 style="margin-bottom:10px;">
+            ${bank} ${loan.charAt(0).toUpperCase() + loan.slice(1)} Loan
+        </h3>
+
+        <p style="font-size:18px; color:#22C55E;">
+            Interest Rate: ${rate}
+        </p>
+
+        <p style="margin-top:12px; color:#94A3B8;">
+            Rates are indicative and may vary depending
+            on applicant profile and bank policies.
+        </p>
+
+    `;
+}
+</script>
+
+</body>
+</html>

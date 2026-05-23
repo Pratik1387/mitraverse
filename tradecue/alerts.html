@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeCue — My Alerts</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1D3557">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: #F1FAEE; color: #1D3557; min-height: 100vh; padding-bottom: 80px; }
+
+        .top-bar { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.2rem 0.6rem; background: #F1FAEE; position: sticky; top: 0; z-index: 50; }
+        .top-bar h1 { font-size: 1.6rem; font-weight: 800; color: #1D3557; }
+        .refresh-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #1D3557; padding: 0.3rem; transition: transform 0.4s; }
+        .refresh-btn.spinning { animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .last-updated { font-size: 0.75rem; color: #94a3b8; padding: 0 1.2rem 0.8rem; }
+
+        .cards-list { padding: 0 1rem; }
+
+        .holding-card { background: #fff; border-radius: 16px; padding: 1.2rem; margin-bottom: 1rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+
+        .card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.8rem; padding-bottom: 0.8rem; border-bottom: 1px solid #f1f5f9; }
+        .card-name { font-size: 1rem; font-weight: 700; color: #1D3557; }
+        .card-type { font-size: 0.72rem; color: #94a3b8; font-weight: 500; }
+        .delete-btn { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: #E63946; padding: 0.2rem; }
+
+        .card-row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 0.22rem 0; }
+        .card-row .label { color: #94a3b8; }
+        .card-row .value { font-weight: 600; color: #1D3557; }
+        .green { color: #16a34a !important; }
+        .red   { color: #E63946 !important; }
+
+        .rules-row { display: flex; align-items: center; justify-content: space-between; margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid #f1f5f9; }
+        .rules-text { font-size: 0.8rem; color: #457B9D; font-weight: 600; }
+
+        .triggered-badge { display: inline-block; background: #fee2e2; color: #E63946; font-size: 0.68rem; font-weight: 700; padding: 0.12rem 0.45rem; border-radius: 20px; margin-left: 0.4rem; text-transform: uppercase; }
+
+        .progress-bar-wrap { margin-top: 0.6rem; }
+        .progress-label { font-size: 0.72rem; color: #94a3b8; margin-bottom: 0.3rem; }
+        .progress-bar { height: 5px; background: #e2e8f0; border-radius: 3px; overflow: hidden; }
+        .progress-fill { height: 100%; border-radius: 3px; transition: width 0.4s; }
+
+        .empty-state { text-align: center; padding: 4rem 2rem; color: #94a3b8; }
+        .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .empty-state h3 { font-size: 1.1rem; font-weight: 700; color: #64748b; margin-bottom: 0.5rem; }
+        .empty-state p { font-size: 0.88rem; line-height: 1.6; }
+
+        .fab { position: fixed; bottom: 90px; right: 1.2rem; width: 56px; height: 56px; border-radius: 50%; background: #1D3557; color: #fff; border: none; font-size: 1.6rem; cursor: pointer; box-shadow: 0 4px 16px rgba(29,53,87,0.35); display: flex; align-items: center; justify-content: center; transition: background 0.2s, transform 0.15s; z-index: 60; }
+        .fab:active { transform: scale(0.93); }
+
+        .tab-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 64px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-around; z-index: 100; box-shadow: 0 -2px 12px rgba(0,0,0,0.06); }
+        .tab-item { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; text-decoration: none; color: #94a3b8; font-size: 0.7rem; font-weight: 500; padding: 0.4rem 1.5rem; }
+        .tab-icon { font-size: 1.3rem; }
+        .tab-item.active { color: #1D3557; font-weight: 700; }
+
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; align-items: flex-end; justify-content: center; }
+        .modal-overlay.active { display: flex; }
+        .modal-sheet { background: #fff; border-radius: 20px 20px 0 0; padding: 1.2rem 1.2rem 2rem; width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; animation: slideUp 0.25s ease; position: relative; }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        .sheet-handle { width: 40px; height: 4px; background: #e2e8f0; border-radius: 2px; margin: 0 auto 1.2rem; }
+        .modal-sheet h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.2rem; color: #1D3557; }
+        .close-sheet-btn { position: absolute; top: 1.1rem; right: 1.1rem; background: #f1f5f9; border: none; border-radius: 50%; width: 30px; height: 30px; font-size: 0.9rem; cursor: pointer; color: #64748b; display: flex; align-items: center; justify-content: center; }
+
+        .form-group { margin-bottom: 0.9rem; position: relative; }
+        .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: #1D3557; margin-bottom: 0.3rem; }
+        .form-group input, .form-group select { width: 100%; padding: 0.7rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem; font-family: 'Inter', sans-serif; color: #1D3557; outline: none; background: #fff; }
+        .form-group input:focus, .form-group select:focus { border-color: #1D3557; }
+
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+        #searchResults { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; z-index: 300; max-height: 180px; overflow-y: auto; box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+        .search-result-item { padding: 0.65rem 1rem; cursor: pointer; font-size: 0.85rem; border-bottom: 1px solid #f1f5f9; }
+        .search-result-item:hover { background: #f1faee; }
+        .search-result-item:last-child { border-bottom: none; }
+        .search-result-item strong { color: #1D3557; }
+        .search-result-item small { color: #94a3b8; }
+
+        .rule-section-label { font-size: 0.78rem; font-weight: 700; color: #457B9D; text-transform: uppercase; letter-spacing: 0.05em; margin: 0.8rem 0 0.5rem; }
+
+        .save-btn { width: 100%; background: #1D3557; color: #fff; border: none; padding: 0.85rem; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 0.75rem; font-family: 'Inter', sans-serif; transition: background 0.2s; }
+        .save-btn:hover { background: #457B9D; }
+        .save-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <h1>My Alerts</h1>
+        <button class="refresh-btn" id="refreshBtn" title="Refresh prices">↻</button>
+    </div>
+    <div class="last-updated" id="lastUpdated">Tap ↻ to fetch latest prices</div>
+
+    <div class="cards-list" id="cardsList"></div>
+
+    <button class="fab" id="openAddModal">+</button>
+
+    <nav class="tab-bar">
+        <a href="dashboard.html" class="tab-item">
+            <span class="tab-icon">🏠</span>Home
+        </a>
+        <a href="alerts.html" class="tab-item active">
+            <span class="tab-icon">🔔</span>Alerts
+        </a>
+        <a href="discover.html" class="tab-item">
+            <span class="tab-icon">🧭</span>Discover
+        </a>
+    </nav>
+
+    <!-- ADD HOLDING SHEET -->
+    <div class="modal-overlay" id="addModal">
+        <div class="modal-sheet">
+            <button class="close-sheet-btn" id="closeAddModal">✕</button>
+            <div class="sheet-handle"></div>
+            <h2>Add Holding & Set Rules</h2>
+
+            <div class="form-group">
+                <label>Search Stock or Mutual Fund</label>
+                <input type="text" id="stockSearch" placeholder="e.g. Reliance, TCS, HDFC..." autocomplete="off">
+                <div id="searchResults"></div>
+            </div>
+
+            <div class="two-col">
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="holdingQty" placeholder="e.g. 10" min="1">
+                </div>
+                <div class="form-group">
+                    <label>Buy Price (₹)</label>
+                    <input type="number" id="buyPrice" placeholder="e.g. 2450" min="0" step="0.01">
+                </div>
+            </div>
+
+            <div class="rule-section-label">📈 Rise Alert</div>
+            <div class="two-col">
+                <div class="form-group">
+                    <label>Value</label>
+                    <input type="number" id="riseValue" placeholder="e.g. 10" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Type</label>
+                    <select id="riseType">
+                        <option value="risePercent">% profit</option>
+                        <option value="riseRupee">₹ profit</option>
+                        <option value="abovePrice">above ₹ price</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="rule-section-label">📉 Fall Alert</div>
+            <div class="two-col">
+                <div class="form-group">
+                    <label>Value</label>
+                    <input type="number" id="fallValue" placeholder="e.g. 3" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Type</label>
+                    <select id="fallType">
+                        <option value="fallPercent">% loss</option>
+                        <option value="fallRupee">₹ loss</option>
+                        <option value="belowPrice">below ₹ price</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="save-btn" id="saveHoldingBtn">Save Holding</button>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/lock.js"></script>
+    <script src="js/sw-register.js"></script>
+    <script src="js/alerts.js"></script>
+</body>
+</html>

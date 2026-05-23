@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeCue — Smart Investment Alerts</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1D3557">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/features.css">
+    <link rel="stylesheet" href="css/pricing.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="assets/logo.png" alt="TradeCue Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <button class="nav-btn" onclick="handleGetStarted()">Get Started</button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-left">
+            <h1>Smart Monitoring.<span>Smarter Investments.</span></h1>
+            <p>TradeCue is your personal investment alarm. Set rules, get notified when your stocks hit your targets — rise or fall. No noise. Just your rules.</p>
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="handleGetStarted()">Get Started Free</button>
+                <button class="secondary-btn" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">See How It Works</button>
+            </div>
+        </div>
+        <div class="hero-right">
+            <img src="assets/hero-banner.png" alt="TradeCue App">
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <div class="section-title">
+            <h2>An Alarm App for Your Investments</h2>
+            <p>Like setting an alarm clock — but for stocks and mutual funds.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>Set Your Rules</h3>
+                <p>Define rise and fall thresholds in % or ₹. The app notifies only when your rule is matched.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Track Your Holdings</h3>
+                <p>Add stocks and mutual funds with your buy price and quantity. See live P/L instantly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Auto Fetch at Close</h3>
+                <p>App automatically fetches closing prices at 3:35 PM IST. No manual checking needed.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Privacy First</h3>
+                <p>Your data never leaves your phone. Everything stored locally. No accounts, no servers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Market Insights</h3>
+                <p>Discover top gainers, losers and market mood — without investment advice.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h3>PIN + Biometric Lock</h3>
+                <p>Secure your portfolio data with a PIN or fingerprint. Only you can access it.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing">
+        <div class="section-title">
+            <h2>Simple & Transparent Pricing</h2>
+            <p>Start free. Upgrade when you need more.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="plan-badge">FREE</div>
+                <h3>Starter</h3>
+                <div class="price">₹0<span>/ forever</span></div>
+                <ul class="pricing-features">
+                    <li>✔ Up to 5 Holdings</li>
+                    <li>✔ Rise &amp; Fall Alerts</li>
+                    <li>✔ Auto Fetch at Market Close</li>
+                    <li>✔ Market Insights</li>
+                    <li>✔ PIN + Biometric Lock</li>
+                </ul>
+                <button class="pricing-btn" onclick="handleGetStarted()">Get Started</button>
+            </div>
+            <div class="pricing-card featured-plan">
+                <div class="popular-tag">MOST POPULAR</div>
+                <div class="plan-badge pro-badge">PRO</div>
+                <h3>TradeCue Pro</h3>
+                <div class="price">₹49<span>/ month</span></div>
+                <p class="yearly-price">₹499 yearly + GST</p>
+                <ul class="pricing-features">
+                    <li>✔ Unlimited Holdings</li>
+                    <li>✔ Advanced Alert Rules</li>
+                    <li>✔ Manual Refresh Anytime</li>
+                    <li>✔ Priority Notifications</li>
+                    <li>✔ Premium Insights</li>
+                    <li>✔ Faster Data Refresh</li>
+                </ul>
+                <button class="pricing-btn pro-btn">Upgrade To Pro</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="padding:4rem 2rem;max-width:680px;margin:0 auto;text-align:center">
+        <h2 style="font-size:1.7rem;font-weight:700;color:#1D3557;margin-bottom:1rem">Built for Investors. Not Brokers.</h2>
+        <p style="color:#64748b;font-size:0.95rem;line-height:1.8">TradeCue is not a brokerage. It does not give investment advice. It is simply a smart alarm system for your investments — like a weather app for your portfolio. Your data stays on your device. Always.</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="assets/logo.png" alt="TradeCue Logo">
+                <p>Smart investment monitoring and alert system for investors who value their time and privacy.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>App</h4>
+                    <a href="dashboard.html">Home</a>
+                    <a href="alerts.html">My Alerts</a>
+                    <a href="discover.html">Discover</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#about">About</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Support</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 TradeCue. All rights reserved.</p>
+            <p>Not a broker. No investment advice provided.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        function handleGetStarted() {
+            /* If PIN already set, go straight to alerts */
+            if (localStorage.getItem("tradecue_setup_done") === "true") {
+                window.location.href = "alerts.html";
+            } else {
+                window.location.href = "signup.html";
+            }
+        }
+    </script>
+</body>
+</html>

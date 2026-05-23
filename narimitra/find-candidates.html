@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover | Candidates</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cards.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-left">
+        <button class="hamburger" onclick="toggleMenu()">☰</button>
+        <a href="index.html">
+            <img src="assets/images/logo.png" class="logo" alt="NariMitra Logo">
+        </a>
+    </div>
+    <div class="nav-center">
+        <a href="index.html">Home</a>
+        <a href="find-jobs.html">Find Jobs</a>
+        <a href="find-candidates.html" class="active-link" style="color:#DE638A !important; border-bottom:2px solid #DE638A;">Find Candidates</a>
+        <a href="resources.html">Growth Hub</a>
+        <a href="about.html">About Us</a>
+    </div>
+    <div class="nav-right">
+        <span style="cursor:pointer" onclick="changeLang('en')">ENGLISH</span> |
+        <span style="cursor:pointer" onclick="changeLang('hi')">हिंदी</span> |
+        <span style="cursor:pointer" onclick="changeLang('mr')">मराठी</span>
+    </div>
+</nav>
+
+<!-- Hero: background-image set inline so cards.css stays page-agnostic -->
+<section class="hero-jobs"
+    style="background-image:url('assets/images/hero-banner-2.png');">
+</section>
+
+<div class="discover-container">
+    <div id="grid-container" class="grid-container"></div>
+</div>
+
+<!-- Overlay + Tinder Card -->
+<div id="swipe-overlay" class="swipe-overlay">
+    <div id="tinder-stack" class="tinder-stack"></div>
+</div>
+
+<script>
+
+/* ── Helpers ───────────────────────────────────────────── */
+
+function getDriveImage(url) {
+    if (!url) return 'assets/images/logo.png';
+    const match = url.match(/[-\w]{25,}/);
+    if (match && match[0]) {
+        return `https://drive.google.com/thumbnail?id=${match[0]}&sz=w1000`;
+    }
+    return 'assets/images/logo.png';
+}
+
+function formatSalary(amount) {
+    if (!amount) return 'Not Mentioned';
+    const num = parseInt(amount);
+    if (num >= 100000) {
+        return '₹' + (num / 100000).toFixed(1).replace('.0', '') + 'L';
+    }
+    return '₹' + num.toLocaleString('en-IN');
+}
+
+/* ── Fetch & Render Grid ───────────────────────────────── */
+
+async function fetchCandidates() {
+    const URL = "https://opensheet.elk.sh/1ycF8c5fS9awm1hcMVVkxj6vp5R0ElaafOdJIgCNwbjY/Seekers";
+    try {
+        const res  = await fetch(URL);
+        const data = await res.json();
+        const grid = document.getElementById('grid-container');
+        grid.innerHTML = '';
+
+        data.reverse().forEach(person => {
+            const photo    = getDriveImage(person['Attach Photo (IMG)']);
+            const miniCard = document.createElement('div');
+            miniCard.className = 'mini-card';
+            miniCard.innerHTML = `
+                <div class="mini-photo">
+                    <img src="${photo}" alt="${person['Name'] || 'Candidate'}">
+                </div>
+                <div class="mini-content">
+                    <div class="mini-name-age">
+                        <h3>${person['Name'] || 'Candidate'}</h3>
+                        <span>${person['Age (in numbers)'] || '0'}Y</span>
+                    </div>
+                    <div class="mini-role">${person['Current Role'] || 'Professional'}</div>
+                    <div class="mini-meta">
+                        <div class="meta-item">
+                            <img src="assets/images/briefcase.png" alt="">
+                            <span>${person['Total Experience'] || '0'}Y</span>
+                        </div>
+                        <div class="meta-item">
+                            <img src="assets/images/location.png" alt="">
+                            <span>${person['Location'] || 'India'}</span>
+                        </div>
+                    </div>
+                    <div class="mini-salary">
+                        <img src="assets/images/salary-voucher.png" alt="">
+                        <span>${formatSalary(person['Salary Expectation (in numbers)'])}</span>
+                    </div>
+                </div>
+            `;
+            miniCard.onclick = () => showCandidateDetail(person);
+            grid.appendChild(miniCard);
+        });
+
+    } catch (e) {
+        document.getElementById('grid-container').innerHTML =
+            '<p style="color:#c00;padding:20px;">Failed to load candidates. Please try again.</p>';
+        console.error("Error loading candidates:", e);
+    }
+}
+
+/* ── Show Detail Card ──────────────────────────────────── */
+
+function showCandidateDetail(candidate) {
+    const overlay = document.getElementById('swipe-overlay');
+    const stack   = document.getElementById('tinder-stack');
+    const phone   = (candidate['WhatsApp Number'] || '').replace(/\D/g, '');
+    const photo   = getDriveImage(candidate['Attach Photo (IMG)']);
+
+    stack.innerHTML = `
+        <div class="card-inner" id="candidateDetailCard">
+
+            <!-- FRONT -->
+            <div class="card-front">
+                <div class="swipe-photo"
+                    style="background-image:url('${photo}');">
+                </div>
+                <div class="swipe-info">
+                    <h2>${candidate['Name'] || 'Candidate'}</h2>
+                    <p class="detail-role">${candidate['Current Role'] || 'Professional'}</p>
+                    <div class="detail-tags">
+                        <div class="detail-tag">
+                            <img src="assets/images/age.png" alt="">
+                            <span>${candidate['Age (in numbers)'] || '-'} Years</span>
+                        </div>
+                        <div class="detail-tag">
+                            <img src="assets/images/location.png" alt="">
+                            <span>${candidate['Location'] || '-'}</span>
+                        </div>
+                        <div class="detail-tag">
+                            <img src="assets/images/experience.png" alt="">
+                            <span>${candidate['Total Experience'] || '0'} Years Exp</span>
+                        </div>
+                        <div class="detail-tag">
+                            <img src="assets/images/salary.png" alt="">
+                            <span>${formatSalary(candidate['Salary Expectation (in numbers)'])}</span>
+                        </div>
+                    </div>
+                    <p class="flip-text">Tap card to view resume →</p>
+                </div>
+                <div class="swipe-actions">
+                    <button class="action-btn"
+                        onclick="event.stopPropagation(); closeOverlay()">
+                        <img src="assets/images/skip.png" alt="Skip">
+                        <span>Skip</span>
+                    </button>
+                    <a href="https://wa.me/${phone}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="action-btn"
+                       onclick="event.stopPropagation()">
+                        <img src="assets/images/whatsapp.png" alt="WhatsApp">
+                        <span>Connect</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- BACK -->
+            <div class="card-back">
+                <div class="resume-header">
+                    <h3>Professional Summary</h3>
+                    <p>Tap card to flip back ←</p>
+                </div>
+                <div class="jd-scroll">
+                    ${candidate['Resume (Copy & Paste)'] || 'No resume added by this candidate yet.'}
+                </div>
+            </div>
+
+        </div>
+    `;
+
+    /* Flip on card click */
+    document.getElementById('candidateDetailCard')
+        .addEventListener('click', function () {
+            this.classList.toggle('flip');
+        });
+
+    /* Close on backdrop click (outside the card) */
+    overlay.onclick = function (e) {
+        if (e.target === overlay) closeOverlay();
+    };
+
+    overlay.style.display = 'block';
+}
+
+function closeOverlay() {
+    document.getElementById('swipe-overlay').style.display = 'none';
+}
+
+/* ── Close on Escape key ───────────────────────────────── */
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeOverlay();
+});
+
+window.onload = fetchCandidates;
+
+</script>
+</body>
+</html>

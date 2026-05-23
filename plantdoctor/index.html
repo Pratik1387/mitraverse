@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#141D17" />
+  <meta name="description" content="PlantDoctor — Professional indoor plant maintenance and healthcare. Grow your green thumb." />
+  <title>PlantDoctor — Rooting Soon</title>
+  <link rel="manifest" href="#" />
+
+  <!-- Unique Fonts for PlantDoctor -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       BRAND TOKENS — PlantDoctor (Home Services)
+       Category: Gardening / Plant Healthcare
+    ============================================= */
+    :root {
+      /* Palette from row 2 and 4 of image_476216.jpg */
+      --primary:         #2D6A4F;   /* Deep Emerald — life and vitality */
+      --primary-dim:     #1B4332;
+      --primary-glow:    rgba(45, 106, 79, 0.15);
+      --secondary:       #D8F3DC;   /* Mint Cream — fresh growth */
+      --secondary-dim:   #95D5B2;
+      --secondary-glow:  rgba(216, 243, 220, 0.10);
+
+      /* New Background: Jungle Moss instead of Slate or Black */
+      --bg-base:         #141D17; 
+      --bg-surface:      #1C2921;
+      --bg-card:         #23342A;
+      --bg-card-alt:     #1F2E25;
+      --bg-hover:        #2D4336;
+
+      --text-primary:    #F1F5F2;
+      --text-secondary:  #A7C4B5;
+      --text-muted:      #5E7D6D;
+
+      --border-subtle:   rgba(255,255,255,0.06);
+      --border-mid:      rgba(255,255,255,0.10);
+      --border-accent:   rgba(45, 106, 79, 0.25);
+
+      --radius-sm:  8px;
+      --radius-md:  14px;
+      --radius-lg:  20px;
+      --radius-xl:  28px;
+
+      /* Font Swaps */
+      --font-display: 'Fraunces', serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background Texture with Organic Tones */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 70% -10%, rgba(45,106,79,0.1) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at -10% 80%, rgba(149,213,178,0.08) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(20,29,23,0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-mark {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dim));
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: #F1F5F2;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo-text span { color: var(--primary); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+
+    .nav-cta {
+      background: var(--primary-glow) !important;
+      color: var(--primary) !important;
+      border: 1px solid var(--border-accent) !important;
+    }
+
+    /* Hamburger & Mobile Nav */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 8px; }
+    .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text-secondary); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-nav {
+      display: none; position: fixed; top: 64px; left: 0; right: 0;
+      background: rgba(20,29,23,0.98); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle); z-index: 99; padding: 16px 24px 24px;
+      transform: translateY(-8px); opacity: 0; transition: all 0.25s ease;
+    }
+    .mobile-nav.open { display: block; transform: translateY(0); opacity: 1; }
+    .mobile-nav a { display: block; color: var(--text-secondary); text-decoration: none; font-size: 15px; padding: 12px 4px; border-bottom: 1px solid var(--border-subtle); }
+
+    /* HERO & BENTO */
+    .hero { padding: 64px 0 80px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-glow); border: 1px solid var(--border-accent); border-radius: 100px; padding: 6px 16px 6px 8px; margin-bottom: 32px; }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); animation: pulse-dot 2s ease-in-out infinite; }
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.7); } }
+    .eyebrow-text { font-size: 12px; font-weight: 500; color: var(--primary); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .hero-headline { font-family: var(--font-display); font-size: clamp(48px, 7vw, 88px); line-height: 1.0; letter-spacing: -0.02em; margin-bottom: 24px; max-width: 15ch; }
+    .hero-headline em { font-style: italic; color: var(--primary); font-weight: 400; }
+    .hero-sub { font-size: clamp(16px, 2vw, 19px); color: var(--text-secondary); max-width: 52ch; margin-bottom: 52px; font-weight: 300; line-height: 1.7; }
+
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+    .bento-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 28px; position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
+    .bento-card:hover { border-color: var(--border-mid); transform: translateY(-2px); }
+
+    .bento-status { grid-column: span 8; background: linear-gradient(135deg, #1C2921 0%, #141D17 100%); border-color: var(--border-accent); }
+    .bento-stat-a { grid-column: span 4; background: var(--bg-card-alt); display: flex; flex-direction: column; justify-content: space-between; }
+    .bento-feature { grid-column: span 4; grid-row: span 2; background: var(--bg-card-alt); }
+    .bento-notify { grid-column: span 8; grid-row: span 2; background: linear-gradient(140deg, #23342A 0%, #141D17 100%); border-color: var(--border-accent); }
+    .bento-quote { grid-column: span 6; background: var(--bg-card-alt); }
+    .bento-cat { grid-column: span 6; background: var(--bg-card-alt); display: flex; align-items: flex-end; justify-content: space-between; }
+
+    .status-phrase { font-family: var(--font-display); font-size: clamp(26px, 3.5vw, 38px); letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 12px; }
+    .status-phrase em { color: var(--primary); font-style: italic; font-weight: 400; }
+    .status-desc { font-size: 14px; color: var(--text-secondary); max-width: 44ch; line-height: 1.7; }
+    
+    .progress-wrap { margin-top: 24px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; }
+    .progress-track { height: 3px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 48%; background: linear-gradient(90deg, var(--primary-dim), var(--primary)); animation: progress-anim 1.8s ease-out forwards; }
+    @keyframes progress-anim { from { width: 0; } to { width: 48%; } }
+
+    .stat-icon { width: 44px; height: 44px; background: var(--primary-glow); border: 1px solid var(--border-accent); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .stat-num { font-family: var(--font-display); font-size: 42px; letter-spacing: -0.02em; color: var(--primary); line-height: 1; margin-bottom: 4px; }
+    .stat-label { font-size: 13px; color: var(--text-muted); }
+
+    .notify-form { display: flex; gap: 10px; max-width: 480px; margin-top: 20px; }
+    .notify-input { flex: 1; background: rgba(255,255,255,0.03); border: 1px solid var(--border-mid); border-radius: var(--radius-md); padding: 13px 18px; color: var(--text-primary); outline: none; }
+    .notify-btn { background: var(--primary); color: #F1F5F2; border: none; border-radius: var(--radius-md); padding: 13px 24px; font-weight: 500; cursor: pointer; }
+    .notify-success { display: none; align-items: center; gap: 12px; background: var(--primary-glow); border: 1px solid var(--border-accent); border-radius: var(--radius-md); padding: 14px 20px; margin-top: 20px; }
+    .notify-success.show { display: flex; }
+
+    .footer { margin-top: 80px; padding: 40px 0; border-top: 1px solid var(--border-subtle); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .back-btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 10px 18px; transition: all 0.2s; }
+    .back-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+    @media (max-width: 900px) { .bento-status, .bento-stat-a, .bento-feature, .bento-notify, .bento-quote, .bento-cat { grid-column: span 12; } }
+    @media (max-width: 640px) { .nav-links { display: none; } .hamburger { display: flex; } .notify-form { flex-direction: column; } .hero-headline { font-size: 48px; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-mark">P</div>
+        <span class="nav-logo-text">Plant<span>Doctor</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="https://www.patreon.com" target="_blank">Become A Patreon</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="https://www.mitraverse.live" target="_blank" class="nav-cta">Mitraverse ↗</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#home">Home</a>
+    <a href="#services">Our Services</a>
+    <a href="https://www.patreon.com" target="_blank">Become A Patreon</a>
+    <a href="#about">About Us</a>
+    <a href="https://www.mitraverse.live" target="_blank">Return to Mitraverse Ecosystem ↗</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero page-wrap" id="home">
+    <div class="eyebrow">
+      <div class="eyebrow-dot"></div>
+      <span class="eyebrow-text">Home Services · Plant Care</span>
+    </div>
+
+    <h1 class="hero-headline">
+      Healing your <em>greens</em><br>one leaf at a time.
+    </h1>
+
+    <p class="hero-sub">
+      PlantDoctor is your urban sanctuary. We provide expert maintenance and professional healthcare for your indoor garden, ensuring your sanctuary stays thriving.
+    </p>
+
+    <!-- BENTO GRID -->
+    <div class="bento">
+      <article class="bento-card bento-status" id="services">
+        <p class="card-label">Current Status</p>
+        <h2 class="status-phrase">Cultivating the<br><em>extraordinary.</em></h2>
+        <p class="status-desc">We are training our "Plant Doctors" and designing our specialized healthcare modules. Professional indoor garden maintenance is growing.</p>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Growth Progress</span><span>48%</span></div>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+        </div>
+      </article>
+
+      <article class="bento-card bento-stat-a">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="stat-num">100+</div>
+        <p class="stat-label">Botanical Species Supported</p>
+      </article>
+
+      <article class="bento-card bento-feature" id="about">
+        <p class="card-label">The Greenhouse</p>
+        <h3 class="card-title">Botanical HQ.</h3>
+        <ul class="feature-list" style="list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 20px;">
+          <li class="feature-item" style="display: flex; align-items: flex-start; gap: 12px;"><div class="feature-dot" style="width: 6px; height: 6px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 7px;"></div><div class="feature-text" style="font-size: 13.5px; color: var(--text-secondary);"><strong style="color: var(--text-primary); font-weight: 500; display: block;">Expert Checkups</strong> Detailed diagnostics for soil health, lighting, and nutrient levels.</div></li>
+          <li class="feature-item" style="display: flex; align-items: flex-start; gap: 12px;"><div class="feature-dot" style="width: 6px; height: 6px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 7px;"></div><div class="feature-text" style="font-size: 13.5px; color: var(--text-secondary);"><strong style="color: var(--text-primary); font-weight: 500; display: block;">Precision Maintenance</strong> Scheduled pruning, organic pest control, and watering optimization.</div></li>
+          <li class="feature-item" style="display: flex; align-items: flex-start; gap: 12px;"><div class="feature-dot" style="width: 6px; height: 6px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 7px;"></div><div class="feature-text" style="font-size: 13.5px; color: var(--text-secondary);"><strong style="color: var(--text-primary); font-weight: 500; display: block;">Plant Boarding</strong> Specialized care for your greenery while you are away from home.</div></li>
+        </ul>
+      </article>
+
+      <article class="bento-card bento-notify">
+        <p class="card-label">Early Sprouting</p>
+        <h2 class="notify-headline">Become a founding gardener.</h2>
+        <p class="notify-sub">Join our waitlist for priority service bookings and exclusive founding-member healthcare packages.</p>
+        <form class="notify-form" id="notify-form">
+          <input type="email" id="notify-email" class="notify-input" placeholder="your@email.com" required />
+          <button type="submit" class="notify-btn">Notify Me</button>
+        </form>
+        <div class="notify-success" id="notify-success">
+          <p>You're rooted! We'll alert you the moment PlantDoctor begins healthcare sessions.</p>
+        </div>
+      </article>
+
+      <article class="bento-card bento-quote">
+        <p class="quote-text">"To plant a <strong>garden</strong> is to believe in tomorrow."</p>
+        <p class="quote-author">— PlantDoctor Philosophy · Home Services</p>
+      </article>
+
+      <article class="bento-cat bento-card">
+        <div class="cat-left">
+          <h3 class="cat-title">Part of Mitraverse</h3>
+          <p class="cat-desc">Cultivating wellness and urban greenery alongside 18 other specialized Mitraverse services.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p><strong>PlantDoctor</strong> — a Mitraverse Innovations brand</p>
+      <a href="https://www.mitraverse.live" target="_blank" class="back-btn">Return to Ecosystem</a>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+    });
+
+    const form = document.getElementById('notify-form');
+    const success = document.getElementById('notify-success');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.style.display = 'none';
+      success.classList.add('show');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeCue — Home</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1D3557">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: #F1FAEE; color: #1D3557; min-height: 100vh; padding-bottom: 80px; }
+
+        .top-bar { padding: 1.2rem 1.2rem 0.6rem; }
+        .top-bar h1 { font-size: 1.6rem; font-weight: 800; color: #1D3557; }
+        .top-bar p  { font-size: 0.85rem; color: #64748b; margin-top: 0.15rem; }
+
+        .page-content { padding: 0 1rem; }
+
+        /* USER CARD */
+        .user-card { background: #fff; border-radius: 16px; padding: 1.2rem; margin-bottom: 1rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 1rem; }
+        .user-avatar { width: 48px; height: 48px; border-radius: 50%; background: #e0f2fe; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+        .user-name { font-size: 1rem; font-weight: 700; }
+        .user-plan { font-size: 0.75rem; color: #94a3b8; margin-top: 0.15rem; }
+
+        /* STAT CARDS */
+        .stat-card { background: #fff; border-radius: 16px; padding: 1rem 1.2rem; margin-bottom: 0.75rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 1rem; }
+        .stat-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+        .stat-icon.blue   { background: #dbeafe; }
+        .stat-icon.green  { background: #dcfce7; }
+        .stat-icon.orange { background: #fef9c3; }
+        .stat-icon.purple { background: #ede9fe; }
+        .stat-label { font-size: 0.78rem; color: #94a3b8; font-weight: 500; }
+        .stat-value { font-size: 1.1rem; font-weight: 700; color: #1D3557; margin-top: 0.15rem; }
+        .green-text { color: #16a34a !important; }
+        .red-text   { color: #E63946 !important; }
+
+        /* GO TO ALERTS BUTTON */
+        .cta-btn { display: block; background: #1D3557; color: #fff; text-decoration: none; text-align: center; padding: 0.85rem; border-radius: 12px; font-weight: 700; font-size: 0.95rem; margin: 1.2rem 0; transition: background 0.2s; }
+        .cta-btn:hover { background: #457B9D; }
+
+        /* ALERTS USED */
+        .alerts-bar-wrap { background: #fff; border-radius: 16px; padding: 1rem 1.2rem; margin-bottom: 0.75rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+        .alerts-bar-label { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.5rem; }
+        .alerts-bar-label span:first-child { color: #64748b; font-weight: 500; }
+        .alerts-bar-label span:last-child  { color: #1D3557; font-weight: 700; }
+        .alerts-bar { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+        .alerts-bar-fill { height: 100%; background: #1D3557; border-radius: 4px; transition: width 0.4s; }
+
+        /* TAB BAR */
+        .tab-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 64px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-around; z-index: 100; box-shadow: 0 -2px 12px rgba(0,0,0,0.06); }
+        .tab-item { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; text-decoration: none; color: #94a3b8; font-size: 0.7rem; font-weight: 500; padding: 0.4rem 1.5rem; }
+        .tab-icon { font-size: 1.3rem; }
+        .tab-item.active { color: #1D3557; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <h1>TradeCue</h1>
+        <p>Smart Insights for Your Investments</p>
+    </div>
+
+    <div class="page-content">
+
+        <!-- USER CARD -->
+        <div class="user-card">
+            <div class="user-avatar">👤</div>
+            <div>
+                <div class="user-name">Welcome User</div>
+                <div class="user-plan" id="planLabel">Free Plan</div>
+            </div>
+        </div>
+
+        <!-- STAT: TOTAL INVESTED -->
+        <div class="stat-card">
+            <div class="stat-icon blue">💼</div>
+            <div>
+                <div class="stat-label">Total Invested</div>
+                <div class="stat-value" id="home-invested">₹0.00</div>
+            </div>
+        </div>
+
+        <!-- STAT: CURRENT VALUE -->
+        <div class="stat-card">
+            <div class="stat-icon green">📈</div>
+            <div>
+                <div class="stat-label">Current Value</div>
+                <div class="stat-value" id="home-current">₹0.00</div>
+            </div>
+        </div>
+
+        <!-- STAT: GAIN/LOSS -->
+        <div class="stat-card">
+            <div class="stat-icon orange">⚖️</div>
+            <div>
+                <div class="stat-label">Total Gain/Loss</div>
+                <div class="stat-value" id="home-pl">₹0.00</div>
+            </div>
+        </div>
+
+        <!-- ALERTS USED BAR -->
+        <div class="alerts-bar-wrap">
+            <div class="alerts-bar-label">
+                <span>Alerts Used</span>
+                <span id="home-alerts-label">0 / 5 Free</span>
+            </div>
+            <div class="alerts-bar">
+                <div class="alerts-bar-fill" id="home-alerts-bar" style="width:0%"></div>
+            </div>
+        </div>
+
+        <!-- GO TO ALERTS -->
+        <a href="alerts.html" class="cta-btn">Go to My Alerts →</a>
+
+    </div>
+
+    <nav class="tab-bar">
+        <a href="dashboard.html" class="tab-item active">
+            <span class="tab-icon">🏠</span>Home
+        </a>
+        <a href="alerts.html" class="tab-item">
+            <span class="tab-icon">🔔</span>Alerts
+        </a>
+        <a href="discover.html" class="tab-item">
+            <span class="tab-icon">🧭</span>Discover
+        </a>
+    </nav>
+
+    <script src="js/config.js"></script>
+    <script src="js/lock.js"></script>
+    <script src="js/sw-register.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

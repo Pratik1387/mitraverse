@@ -1,0 +1,539 @@
+/* ============================================================
+   NARIMITRA — cards.css
+   Shared styles for find-jobs.html and find-candidates.html
+   Replaces: discover.css + jobs.css
+   ============================================================ */
+
+/* ============================================================
+   CSS VARIABLES
+   ============================================================ */
+
+:root {
+    --plum:          #5B2C6F;
+    --plum-dark:     #4A235A;
+    --rose:          #D95D84;
+    --coral:         #E8928B;
+    --soft:          #FFF4F7;
+    --bg:            #F7F1FA;
+    --white:         #ffffff;
+    --card-w:        300px;
+    --card-h:        480px;
+}
+
+/* ============================================================
+   HERO SECTION
+   NOTE: background-image is set inline on each page so one
+   CSS file can serve both pages with different banners.
+   ============================================================ */
+
+.hero-jobs {
+    width: 100%;
+    aspect-ratio: 1920 / 600;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ============================================================
+   MAIN CONTAINER
+   ============================================================ */
+
+.discover-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 18px;
+}
+
+/* ============================================================
+   GRID SYSTEM
+   — Mobile:  3 compact columns
+   — Tablet:  4 columns  (≥ 600px)
+   — Desktop: 6 columns  (≥ 1024px)
+   Using minmax so cards never stretch absurdly wide.
+   ============================================================ */
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 160px));
+    justify-content: center;
+    gap: 12px;
+}
+
+@media (min-width: 600px) {
+    .grid-container {
+        grid-template-columns: repeat(4, minmax(0, 160px));
+        gap: 16px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid-container {
+        grid-template-columns: repeat(6, minmax(0, 160px));
+        gap: 18px;
+    }
+}
+
+/* ============================================================
+   MINI CARD
+   ============================================================ */
+
+.mini-card {
+    background: var(--coral);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    border: 2px solid transparent;
+    box-shadow: 0 6px 16px rgba(74, 35, 90, 0.10);
+}
+
+.mini-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--rose);
+    box-shadow: 0 14px 28px rgba(74, 35, 90, 0.18);
+}
+
+/* ============================================================
+   MINI PHOTO
+   ============================================================ */
+
+.mini-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--plum);
+    overflow: hidden;
+}
+
+.mini-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ============================================================
+   MINI CONTENT
+   ============================================================ */
+
+.mini-content {
+    padding: 10px 10px 12px;
+    text-align: center;
+}
+
+/* ============================================================
+   NAME + AGE ROW
+   ============================================================ */
+
+.mini-name-age {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.mini-name-age h3 {
+    margin: 0;
+    font-size: 11px;
+    color: #111;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: left;
+    /* Prevent very long names from blowing the layout */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mini-name-age span {
+    background: rgba(255, 255, 255, 0.22);
+    color: #111;
+    border-radius: 10px;
+    padding: 3px 7px;
+    font-size: 8px;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   ROLE / JOB TITLE
+   ============================================================ */
+
+.mini-role {
+    font-size: 13px;
+    color: #111;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.4;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   META ITEMS  (experience + location)
+   ============================================================ */
+
+.mini-meta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 5px 8px;
+}
+
+.meta-item img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+}
+
+.meta-item span {
+    font-size: 10px;
+    color: #111;
+    font-weight: 800;
+}
+
+/* ============================================================
+   SALARY BAR
+   ============================================================ */
+
+.mini-salary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.20);
+    border-radius: 12px;
+    padding: 6px 10px;
+}
+
+.mini-salary img {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+}
+
+.mini-salary span {
+    color: #111;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* ============================================================
+   OVERLAY  (blurred backdrop when card is open)
+   ============================================================ */
+
+.swipe-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 10, 50, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    z-index: 9999;
+    /* Centre the card vertically; allow scroll if viewport is short */
+    overflow-y: auto;
+    padding: 20px;
+}
+
+/* ============================================================
+   TINDER STACK  — fixed dimensions, centred
+   This is the "mobile card on a desktop screen" feel.
+   ============================================================ */
+
+.tinder-stack {
+    width: var(--card-w);           /* 320px */
+    height: var(--card-h);          /* 540px */
+    margin: 24px auto;
+    perspective: 1200px;
+    /* Prevent it ever growing wider than the viewport */
+    max-width: calc(100vw - 40px);
+}
+
+@media (max-width: 600px) {
+    .tinder-stack {
+        width: min(92vw, 340px);
+        height: var(--card-h);
+    }
+}
+
+/* ============================================================
+   FLIP SYSTEM
+   ============================================================ */
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+/* Trigger class toggled by JS */
+.card-inner.flip {
+    transform: rotateY(180deg);
+}
+
+/* ============================================================
+   CARD FRONT + BACK  (shared base)
+   ============================================================ */
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;                       /* same as width/height 100% */
+    border-radius: 32px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #ffffff 0%, #fdf8ff 100%);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 28px 56px rgba(0, 0, 0, 0.26);
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   CARD FRONT
+   ============================================================ */
+
+.card-front {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================================
+   BIG PHOTO  (top 38% of card)
+   ============================================================ */
+
+.swipe-photo {
+    width: 100%;
+    height: 48%;
+    flex-shrink: 0;
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-color: var(--plum);
+}
+
+/* ============================================================
+   INFO SECTION
+   flex-grow:1 so it fills remaining space between photo & actions
+   ============================================================ */
+
+.swipe-info {
+    flex: 1;
+    min-height: 0;          /* allows flex child to shrink */
+    padding: 14px 16px 6px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.swipe-info h2 {
+    margin: 0;
+    font-size: 22px;
+    color: var(--plum);
+    font-weight: 800;
+    line-height: 1.2;
+    /* Long names won't overflow */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.detail-role {
+    color: var(--rose);
+    font-weight: 800;
+    margin: 6px 0 4px;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   DETAIL TAGS
+   ============================================================ */
+
+.detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.detail-tag {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--soft);
+    border-radius: 999px;
+    padding: 6px 10px;
+    min-width: 0;
+}
+
+.detail-tag img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.detail-tag span {
+    font-size: 11px;
+    color: #444;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   FLIP HINT TEXT
+   ============================================================ */
+
+.flip-text {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 10px;
+}
+
+/* ============================================================
+   ACTION BUTTONS
+   ============================================================ */
+
+.swipe-actions {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 12px 8px 18px;
+    flex-shrink: 0;             /* never squish the buttons */
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.action-btn:hover {
+    transform: scale(1.10);
+}
+
+/* FIXED 50px icon size — consistent across all buttons */
+.action-btn img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    display: block;
+}
+
+.action-btn span {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--plum);
+}
+
+/* ============================================================
+   CARD BACK
+   ============================================================ */
+
+.card-back {
+    transform: rotateY(180deg);
+    padding: 24px 20px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================================
+   BACK HEADER
+   ============================================================ */
+
+.resume-header {
+    flex-shrink: 0;
+    margin-bottom: 10px;
+}
+
+.resume-header h3 {
+    margin: 0;
+    color: var(--plum);
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.resume-header p {
+    margin: 6px 0 0;
+    color: var(--rose);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ============================================================
+   SCROLLABLE JD / RESUME
+   flex:1 + min-height:0 is the key to making scroll work
+   inside a fixed-height flex parent without overflow.
+   ============================================================ */
+
+.jd-scroll {
+    flex: 1;
+    min-height: 0;          /* critical — lets flex child scroll */
+    overflow-y: auto;
+    padding-right: 6px;
+    font-size: 13px;
+    line-height: 1.85;
+    color: #444;
+}
+
+.jd-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.jd-scroll::-webkit-scrollbar-thumb {
+    background: var(--rose);
+    border-radius: 20px;
+}
+
+/* ============================================================
+   MOBILE OVERRIDES  (≤ 600px)
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    .mini-name-age h3 {
+        font-size: 11px;
+    }
+
+    .mini-role {
+        font-size: 10px;
+    }
+
+    .swipe-info h2 {
+        font-size: 20px;
+    }
+
+    .action-btn img {
+        width: 44px;
+        height: 44px;
+    }
+}

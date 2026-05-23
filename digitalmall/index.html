@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Digital Mall — Shop The World</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9278539645955946" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ===== RESET ===== */
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+/* ===== THEME VARIABLES ===== */
+[data-theme="dark"]{
+  --bg:#1a1a2e;
+  --bg2:#16213e;
+  --bg3:#0f3460;
+  --text:#ffffff;
+  --text-soft:rgba(255,255,255,0.6);
+  --text-faint:rgba(255,255,255,0.25);
+  --border:rgba(255,255,255,0.1);
+  --card-bg:#1e2a3a;
+  --corridor-top:#2a2a3e;
+  --corridor-bot:#1a1a2e;
+  --gold:#f5c842;
+  --gold-dark:#d4a93a;
+  --section-text:rgba(200,190,180,0.7);
+  --section-line:rgba(200,190,180,0.2);
+  --ad-bg:rgba(255,255,255,0.04);
+  --ad-border:rgba(255,255,255,0.1);
+  --ad-text:rgba(255,255,255,0.2);
+  --slot-bg:rgba(255,255,255,0.04);
+  --slot-border:rgba(255,255,255,0.12);
+  --slot-text:rgba(255,255,255,0.3);
+  --sponsored-bg:rgba(245,200,66,0.06);
+  --sponsored-border:rgba(245,200,66,0.3);
+}
+[data-theme="light"]{
+  --bg:#f0ece4;
+  --bg2:#e8e0d5;
+  --bg3:#d4c9b8;
+  --text:#1a1208;
+  --text-soft:rgba(26,18,8,0.65);
+  --text-faint:rgba(26,18,8,0.3);
+  --border:rgba(0,0,0,0.1);
+  --card-bg:#ffffff;
+  --corridor-top:#e8e0d5;
+  --corridor-bot:#d4c9b8;
+  --gold:#c49a28;
+  --gold-dark:#a87e18;
+  --section-text:#8a7a6a;
+  --section-line:rgba(138,122,106,0.3);
+  --ad-bg:rgba(255,255,255,0.5);
+  --ad-border:rgba(100,90,80,0.2);
+  --ad-text:rgba(80,70,60,0.35);
+  --slot-bg:rgba(255,255,255,0.6);
+  --slot-border:rgba(100,90,80,0.3);
+  --slot-text:rgba(80,70,60,0.5);
+  --sponsored-bg:rgba(196,154,40,0.08);
+  --sponsored-border:rgba(196,154,40,0.4);
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  transition:background 0.35s, color 0.35s;
+}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  background:var(--bg2);
+  padding:10px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  position:sticky;top:0;z-index:200;
+  border-bottom:1px solid rgba(245,200,66,0.15);
+  box-shadow:0 2px 16px rgba(0,0,0,0.3);
+  transition:background 0.35s;
+}
+.mall-logo{
+  font-family:'Playfair Display',serif;
+  font-size:20px;color:var(--gold);
+  white-space:nowrap;text-decoration:none;letter-spacing:0.5px;
+  transition:color 0.35s;
+}
+.mall-logo span{color:var(--text-soft);}
+.search-wrap{flex:1;max-width:340px;position:relative;}
+.search-wrap input{
+  width:100%;
+  background:rgba(255,255,255,0.09);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:7px 14px 7px 34px;
+  color:var(--text);
+  font-size:13px;outline:none;
+  font-family:'DM Sans',sans-serif;
+  transition:border 0.2s, background 0.35s;
+}
+.search-wrap input::placeholder{color:var(--text-faint);}
+.search-wrap input:focus{border-color:var(--gold);}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--text-faint);}
+
+.nav-links{display:flex;gap:10px;align-items:center;}
+.nav-links a{color:var(--text-soft);font-size:13px;text-decoration:none;cursor:pointer;transition:color 0.2s;white-space:nowrap;}
+.nav-links a:hover{color:var(--gold);}
+.list-btn{background:var(--gold);color:#1a1208!important;padding:5px 12px;border-radius:20px;font-weight:600;font-size:12px!important;transition:background 0.35s;}
+
+/* Theme + Shuffle buttons */
+.icon-btn{
+  background:rgba(255,255,255,0.08);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:5px 9px;
+  cursor:pointer;
+  font-size:15px;
+  color:var(--text-soft);
+  transition:all 0.2s;
+  line-height:1;
+}
+.icon-btn:hover{background:rgba(255,255,255,0.15);color:var(--gold);transform:scale(1.08);}
+
+/* ===== CATEGORY TABS ===== */
+.floor-tabs{
+  background:var(--bg);
+  padding:8px 16px;
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  border-bottom:1px solid var(--border);
+  transition:background 0.35s;
+}
+.floor-tabs::-webkit-scrollbar{display:none;}
+.tab-btn{
+  padding:5px 14px;border-radius:20px;font-size:12px;
+  font-family:'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;
+  border:1px solid var(--border);color:var(--text-soft);
+  background:transparent;transition:all 0.2s;
+}
+.tab-btn:hover{border-color:var(--gold);color:var(--gold);}
+.tab-btn.active{background:var(--gold);color:#1a1208;border-color:var(--gold);font-weight:600;}
+
+/* ===== COUNTRY + RESULTS BAR ===== */
+.country-bar{
+  background:var(--bg2);padding:7px 16px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  border-bottom:1px solid var(--border);
+  transition:background 0.35s;
+}
+.country-bar label{font-size:12px;color:var(--text-faint);white-space:nowrap;}
+.country-select{
+  background:rgba(255,255,255,0.07);border:1px solid var(--border);
+  border-radius:8px;color:var(--text);font-size:12px;padding:5px 10px;
+  font-family:'DM Sans',sans-serif;outline:none;cursor:pointer;
+  transition:background 0.35s;
+}
+.country-select option{background:var(--bg2);}
+.results-count{font-size:12px;color:var(--text-faint);margin-left:auto;}
+
+/* ===== MAIN LAYOUT ===== */
+.mall-layout{display:flex;max-width:1240px;margin:0 auto;}
+
+/* ===== SIDEBARS ===== */
+.sidebar{width:160px;min-width:160px;padding:16px 8px;display:none;}
+.ad-sidebar{
+  width:160px;height:600px;
+  background:var(--ad-bg);
+  border:1px dashed var(--ad-border);
+  border-radius:12px;overflow:hidden;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:6px;
+  position:sticky;top:110px;
+  transition:background 0.35s;
+}
+.ad-sidebar-label{font-size:10px;color:var(--ad-text);text-transform:uppercase;letter-spacing:1px;text-align:center;}
+.ad-sidebar-sub{font-size:9px;color:var(--ad-text);line-height:1.6;text-align:center;}
+
+/* ===== CORRIDOR ===== */
+.corridor{
+  flex:1;
+  background:linear-gradient(180deg,var(--corridor-top) 0%,var(--corridor-bot) 100%);
+  padding:16px;min-height:80vh;
+  transition:background 0.35s;
+}
+.section-label{
+  font-size:10px;color:var(--section-text);text-transform:uppercase;
+  letter-spacing:2.5px;margin-bottom:14px;margin-top:8px;
+  display:flex;align-items:center;gap:8px;
+  animation:fadeSlideIn 0.4s ease both;
+}
+.section-label::after{content:'';flex:1;height:1px;background:var(--section-line);}
+
+/* ===== BENTO GRID ===== */
+.bento-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;margin-bottom:12px;
+}
+
+/* ===== STORE CARD ===== */
+.store-card{
+  border-radius:12px;overflow:hidden;cursor:pointer;
+  display:flex;flex-direction:column;
+  box-shadow:0 4px 20px rgba(0,0,0,0.3);
+  transition:transform 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
+  position:relative;min-height:200px;text-decoration:none;
+  animation:cardPop 0.45s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes cardPop{
+  from{opacity:0;transform:scale(0.88) translateY(16px);}
+  to{opacity:1;transform:scale(1) translateY(0);}
+}
+.store-card:nth-child(1){animation-delay:0.03s;}
+.store-card:nth-child(2){animation-delay:0.07s;}
+.store-card:nth-child(3){animation-delay:0.11s;}
+.store-card:nth-child(4){animation-delay:0.15s;}
+.store-card:nth-child(5){animation-delay:0.19s;}
+.store-card:nth-child(6){animation-delay:0.23s;}
+.store-card:active{transform:scale(0.97);}
+.store-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,0.4);}
+.store-card.featured{grid-column:span 2;min-height:250px;}
+
+/* Splash */
+.card-splash{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  transition:transform 0.5s ease;
+}
+.store-card:hover .card-splash{transform:scale(1.06);}
+
+/* Overlay */
+.card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(0,0,0,0.6) 0%,rgba(0,0,0,0.15) 45%,rgba(0,0,0,0.15) 60%,rgba(0,0,0,0.82) 100%);
+}
+
+/* Sponsored shimmer overlay */
+.store-card.sponsored .card-overlay{
+  background:linear-gradient(to bottom,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.1) 45%,rgba(0,0,0,0.1) 60%,rgba(0,0,0,0.78) 100%);
+}
+.store-card.sponsored::after{
+  content:'★ SPONSORED';
+  position:absolute;top:36px;left:10px;z-index:4;
+  font-size:8px;font-weight:700;letter-spacing:1.5px;
+  background:var(--gold);color:#1a1208;
+  padding:2px 8px;border-radius:10px;
+}
+
+.card-content{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;min-height:inherit;}
+
+/* Awning */
+.card-awning{
+  height:32px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;flex-shrink:0;
+}
+.awning-brand{font-size:12px;font-weight:700;color:#fff;letter-spacing:0.8px;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,0.5);}
+.awning-right{display:flex;align-items:center;gap:5px;}
+.awning-flag{font-size:16px;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.5));}
+.awning-year{font-size:9px;color:rgba(255,255,255,0.6);font-weight:500;}
+
+/* Badge */
+.card-badge{
+  position:absolute;top:38px;right:10px;z-index:3;
+  font-size:9px;padding:2px 8px;border-radius:10px;
+  font-weight:700;letter-spacing:0.5px;text-transform:uppercase;
+  backdrop-filter:blur(4px);
+}
+
+/* Window */
+.card-window{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:10px 14px;gap:5px;text-align:center;
+}
+.card-brand-name{
+  font-family:'Playfair Display',serif;
+  font-size:24px;font-weight:700;color:#fff;
+  text-shadow:0 2px 10px rgba(0,0,0,0.7);
+  letter-spacing:0.5px;line-height:1.1;
+}
+.store-card.featured .card-brand-name{font-size:30px;}
+.card-tagline{
+  font-size:11px;color:rgba(255,255,255,0.82);
+  text-shadow:0 1px 4px rgba(0,0,0,0.5);
+  font-style:italic;margin-top:2px;
+}
+.card-country-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(255,255,255,0.15);backdrop-filter:blur(4px);
+  border-radius:12px;padding:2px 8px;font-size:10px;color:rgba(255,255,255,0.9);
+  margin-top:4px;
+}
+
+/* Door */
+.card-door{
+  height:36px;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:12px;font-weight:600;letter-spacing:0.5px;color:#fff;flex-shrink:0;
+  border-top:1px solid rgba(255,255,255,0.15);
+  backdrop-filter:blur(6px);background:rgba(0,0,0,0.38);
+  transition:background 0.2s,gap 0.2s;text-transform:uppercase;
+}
+.store-card:hover .card-door{background:rgba(0,0,0,0.6);gap:10px;}
+.door-icon{font-size:15px;transition:transform 0.25s;}
+.store-card:hover .door-icon{transform:translateX(3px);}
+
+.card-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:52px;opacity:0.12;}
+
+/* ===== SPONSORED PLACEHOLDER CARD ===== */
+.sponsored-slot{
+  border-radius:12px;overflow:hidden;min-height:200px;
+  display:flex;flex-direction:column;
+  background:var(--sponsored-bg);
+  border:1.5px dashed var(--sponsored-border);
+  align-items:center;justify-content:center;
+  gap:8px;padding:20px;text-align:center;
+  transition:all 0.25s;cursor:pointer;
+  animation:cardPop 0.45s ease both;
+}
+.sponsored-slot:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(245,200,66,0.12);}
+.sponsored-slot.featured{grid-column:span 2;min-height:180px;}
+.sp-star{font-size:26px;opacity:0.5;}
+.sp-title{font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;}
+.sp-sub{font-size:11px;color:var(--text-faint);line-height:1.6;}
+.sp-cta{
+  margin-top:4px;background:var(--gold);color:#1a1208;
+  border:none;border-radius:20px;padding:6px 16px;
+  font-size:11px;font-weight:700;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  transition:opacity 0.2s;text-decoration:none;display:inline-block;
+}
+.sp-cta:hover{opacity:0.85;}
+
+/* ===== AD SLOT (every 3) ===== */
+.ad-slot-card{
+  border-radius:12px;min-height:200px;
+  display:flex;flex-direction:column;
+  background:var(--slot-bg);
+  border:1.5px dashed var(--slot-border);
+  align-items:center;justify-content:center;
+  gap:8px;padding:16px;text-align:center;
+  animation:cardPop 0.45s ease both;
+}
+.ad-slot-title{font-size:11px;color:var(--slot-text);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;}
+.ad-slot-sub{font-size:10px;color:var(--slot-text);line-height:1.6;opacity:0.7;}
+.ad-slot-email{font-size:11px;color:var(--gold);text-decoration:none;font-weight:600;}
+.ad-slot-email:hover{text-decoration:underline;}
+
+/* Mobile banner */
+.mobile-ad-banner{
+  background:var(--slot-bg);border:1px dashed var(--slot-border);
+  border-radius:8px;min-height:70px;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;margin:4px 0;flex-direction:column;gap:4px;
+  grid-column:1/-1;
+}
+.mobile-ad-banner span{font-size:10px;color:var(--slot-text);text-transform:uppercase;letter-spacing:1px;}
+
+/* ===== SKELETON ===== */
+.skeleton{
+  background:linear-gradient(90deg,rgba(128,128,128,0.08) 25%,rgba(128,128,128,0.15) 50%,rgba(128,128,128,0.08) 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.4s infinite;
+  border-radius:12px;min-height:200px;
+}
+@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+/* ===== DOOR ANIMATION ===== */
+.door-overlay{
+  position:fixed;inset:0;z-index:999;
+  pointer-events:none;display:flex;
+  align-items:center;justify-content:center;
+  opacity:0;transition:opacity 0.2s;
+}
+.door-overlay.active{opacity:1;pointer-events:all;}
+
+.door-left,.door-right{
+  position:absolute;top:0;bottom:0;width:50%;
+  /* Slower: 1.1s with smoother easing */
+  transition:transform 1.1s cubic-bezier(0.68,-0.05,0.27,1.05);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.door-left{left:0;transform-origin:left center;border-right:3px solid rgba(255,255,255,0.15);}
+.door-right{right:0;transform-origin:right center;border-left:3px solid rgba(255,255,255,0.15);}
+
+/* Door handle details */
+.door-left::after{
+  content:'';position:absolute;right:12px;top:50%;
+  width:6px;height:30px;background:rgba(255,255,255,0.4);
+  border-radius:3px;transform:translateY(-50%);
+  box-shadow:0 0 8px rgba(255,255,255,0.2);
+}
+.door-right::before{
+  content:'';position:absolute;left:12px;top:50%;
+  width:6px;height:30px;background:rgba(255,255,255,0.4);
+  border-radius:3px;transform:translateY(-50%);
+  box-shadow:0 0 8px rgba(255,255,255,0.2);
+}
+
+.door-overlay.open .door-left{transform:perspective(1400px) rotateY(-105deg);}
+.door-overlay.open .door-right{transform:perspective(1400px) rotateY(105deg);}
+
+/* Welcome label inside door */
+.door-brand-label{
+  position:absolute;z-index:10;
+  font-family:'Playfair Display',serif;
+  font-size:28px;color:#fff;
+  text-shadow:0 2px 16px rgba(0,0,0,0.7);
+  text-align:center;pointer-events:none;padding:0 24px;
+  transition:opacity 0.35s, transform 0.35s;
+  transform:translateY(0);
+}
+.door-overlay.open .door-brand-label{opacity:0;transform:translateY(-10px);}
+
+/* Light beam when door opens */
+.door-beam{
+  position:absolute;left:50%;top:0;bottom:0;
+  width:0;background:linear-gradient(90deg,transparent,rgba(255,240,200,0.18),transparent);
+  transform:translateX(-50%);
+  transition:width 0.8s ease 0.3s;
+  pointer-events:none;z-index:8;
+}
+.door-overlay.open .door-beam{width:200px;}
+
+/* ===== ENTRANCE ANIMATION ===== */
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.6;}}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--bg2);padding:24px 16px 16px;
+  border-top:1px solid var(--border);
+  transition:background 0.35s;
+}
+.footer-inner{max-width:900px;margin:0 auto;text-align:center;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);margin-bottom:6px;}
+.footer-logo span{color:var(--text-soft);}
+.footer-tagline{font-size:12px;color:var(--text-faint);margin-bottom:14px;}
+.footer-links{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:14px;}
+.footer-links a{color:var(--text-soft);font-size:12px;text-decoration:none;cursor:pointer;transition:color 0.2s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-disclaimer{font-size:10px;color:var(--text-faint);line-height:1.7;max-width:600px;margin:0 auto 10px;}
+.footer-copy{font-size:10px;color:var(--text-faint);}
+
+/* ===== MODALS ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:500;display:none;align-items:center;justify-content:center;padding:16px;}
+.modal-overlay.open{display:flex;animation:fadeSlideIn 0.25s ease;}
+.modal-box{
+  background:var(--bg2);border-radius:12px;padding:24px;
+  width:100%;max-width:480px;max-height:90vh;overflow-y:auto;
+  position:relative;border:1px solid var(--border);
+  transition:background 0.35s;
+}
+.modal-close{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--text-soft);font-size:24px;cursor:pointer;line-height:1;transition:color 0.2s;}
+.modal-close:hover{color:var(--gold);}
+.modal-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold);margin-bottom:16px;}
+.form-group{margin-bottom:14px;}
+.form-group label{display:block;font-size:12px;color:var(--text-faint);margin-bottom:5px;}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;background:rgba(255,255,255,0.07);border:1px solid var(--border);
+  border-radius:8px;padding:9px 12px;color:var(--text);font-size:13px;
+  font-family:'DM Sans',sans-serif;outline:none;transition:border 0.2s;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);}
+.form-group select option{background:var(--bg2);}
+.form-group textarea{resize:vertical;min-height:80px;}
+.submit-btn{
+  width:100%;background:var(--gold);color:#1a1208;border:none;border-radius:8px;
+  padding:11px;font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;
+  cursor:pointer;transition:opacity 0.2s;
+}
+.submit-btn:hover{opacity:0.88;}
+.form-success{text-align:center;padding:20px 0;color:var(--gold);font-size:14px;display:none;}
+.disclaimer-content{font-size:13px;color:var(--text-soft);line-height:1.8;}
+.disclaimer-content h3{color:var(--gold);font-size:14px;margin:16px 0 6px;text-transform:uppercase;letter-spacing:0.5px;}
+.disclaimer-content p{margin-bottom:10px;}
+
+/* ===== EMPTY STATE ===== */
+.empty-state{text-align:center;padding:48px 20px;color:var(--text-faint);grid-column:1/-1;}
+.empty-state .emoji{font-size:40px;margin-bottom:10px;}
+.empty-state p{font-size:13px;}
+
+/* ===== TOAST NOTIFICATION ===== */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--gold);color:#1a1208;
+  padding:10px 22px;border-radius:20px;font-size:13px;font-weight:600;
+  z-index:9999;transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  pointer-events:none;white-space:nowrap;
+  box-shadow:0 4px 16px rgba(0,0,0,0.3);
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ===== RESPONSIVE ===== */
+@media(min-width:768px){
+  .sidebar{display:block;}
+  .bento-grid{grid-template-columns:repeat(3,1fr);}
+  .store-card.featured{grid-column:span 2;}
+  .sponsored-slot.featured{grid-column:span 2;}
+  .corridor{padding:20px;}
+}
+@media(max-width:480px){
+  .bento-grid{grid-template-columns:1fr;}
+  .store-card.featured,.sponsored-slot.featured{grid-column:span 1;}
+  .hide-mobile{display:none!important;}
+  .card-brand-name{font-size:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== TOP NAV ===== -->
+<nav class="topbar">
+  <a class="mall-logo" href="index.html">Digital <span>Mall</span></a>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search brands, countries..."/>
+  </div>
+  <div class="nav-links">
+    <!-- Shuffle button -->
+    <button class="icon-btn hide-mobile" id="shuffleBtn" title="Shuffle brands" onclick="shuffleBrands()">🔀</button>
+    <!-- Dark/Light theme toggle -->
+    <button class="icon-btn" id="themeBtn" title="Toggle theme" onclick="toggleTheme()">🌙</button>
+    <a class="hide-mobile" onclick="openModal('disclaimerModal')" style="cursor:pointer;">Info</a>
+    <a class="list-btn" onclick="openModal('listModal')" style="cursor:pointer;">+ List Brand</a>
+  </div>
+</nav>
+
+<!-- ===== CATEGORY TABS ===== -->
+<div class="floor-tabs">
+  <button class="tab-btn active" onclick="filterCategory('All',this)">🏬 All</button>
+  <button class="tab-btn" onclick="filterCategory('Fashion',this)">👗 Fashion</button>
+  <button class="tab-btn" onclick="filterCategory('Tech',this)">💻 Tech</button>
+  <button class="tab-btn" onclick="filterCategory('Luxury',this)">💎 Luxury</button>
+  <button class="tab-btn" onclick="filterCategory('Sports',this)">👟 Sports</button>
+  <button class="tab-btn" onclick="filterCategory('Food',this)">🍔 Food</button>
+  <button class="tab-btn" onclick="filterCategory('Home',this)">🏠 Home</button>
+  <button class="tab-btn" onclick="filterCategory('Beauty',this)">💄 Beauty</button>
+  <button class="tab-btn" onclick="filterCategory('Automotive',this)">🚗 Auto</button>
+</div>
+
+<!-- ===== COUNTRY + RESULTS BAR ===== -->
+<div class="country-bar">
+  <label>🌍</label>
+  <select class="country-select" id="countrySelect" onchange="filterCountry(this.value)">
+    <option value="All">All Countries</option>
+  </select>
+  <span class="results-count" id="resultsCount"></span>
+  <!-- Mobile shuffle -->
+  <button class="icon-btn" style="margin-left:auto;" title="Shuffle" onclick="shuffleBrands()">🔀</button>
+</div>
+
+<!-- ===== MAIN LAYOUT ===== -->
+<div class="mall-layout">
+
+  <!-- Left Sidebar -->
+  <div class="sidebar">
+    <div class="ad-sidebar">
+      <script>
+        atOptions = {'key':'bda1b73882d1279465aa414997c543ad','format':'iframe','height':600,'width':160,'params':{}};
+      </script>
+      <script src="//www.highperformanceformat.com/bda1b73882d1279465aa414997c543ad/invoke.js"></script>
+      <div class="ad-sidebar-label">Advertise<br/>Here</div>
+      <div class="ad-sidebar-sub">160×600<br/>Reach thousands<br/>of shoppers</div>
+    </div>
+  </div>
+
+  <!-- Mall Corridor -->
+  <main class="corridor" id="mallCorridor">
+    <div class="section-label" id="sectionLabel">🏬 Ground Floor — All Brands</div>
+    <div class="bento-grid" id="brandGrid">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+    </div>
+  </main>
+
+  <!-- Right Sidebar -->
+  <div class="sidebar">
+    <div class="ad-sidebar">
+      <script>
+        atOptions = {'key':'bda1b73882d1279465aa414997c543ad','format':'iframe','height':600,'width':160,'params':{}};
+      </script>
+      <script src="//www.highperformanceformat.com/bda1b73882d1279465aa414997c543ad/invoke.js"></script>
+      <div class="ad-sidebar-label">Advertise<br/>Here</div>
+      <div class="ad-sidebar-sub">160×600<br/>Reach thousands<br/>of shoppers</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Digital <span>Mall</span></div>
+    <div class="footer-tagline">Browse the world's brands in one place</div>
+    <div class="footer-links">
+      <a onclick="openModal('disclaimerModal')">Disclaimer</a>
+      <a onclick="openModal('disclaimerModal')">Privacy Policy</a>
+      <a onclick="openModal('disclaimerModal')">Terms of Use</a>
+      <a onclick="openModal('listModal')">List Your Brand</a>
+      <a href="https://wa.me/918433689879" target="_blank">Advertise</a>
+    </div>
+    <div class="footer-disclaimer">
+      Digital Mall is a brand discovery and affiliate platform. We do not sell products directly.
+      All purchases happen on the brand's official website. We are not responsible for product quality,
+      pricing, delivery, fraud, returns or refunds. We may earn an affiliate commission on qualifying purchases at no extra cost to you.
+    </div>
+    <div class="footer-copy">© 2024 Digital Mall — A Mitraverse Product. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- ===== DOOR ANIMATION OVERLAY ===== -->
+<div class="door-overlay" id="doorOverlay">
+  <div class="door-left" id="doorLeft"></div>
+  <div class="door-right" id="doorRight"></div>
+  <div class="door-beam" id="doorBeam"></div>
+  <div class="door-brand-label" id="doorLabel"></div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== LIST YOUR BRAND MODAL ===== -->
+<div class="modal-overlay" id="listModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('listModal')">×</button>
+    <div class="modal-title">🏪 List Your Brand</div>
+    <div id="listFormWrap">
+      <div class="form-group"><label>Brand Name *</label><input type="text" id="f_name" placeholder="e.g. Nike, Zara, Sony"/></div>
+      <div class="form-group"><label>Website URL *</label><input type="url" id="f_website" placeholder="https://yourbrand.com"/></div>
+      <div class="form-group">
+        <label>Category *</label>
+        <select id="f_category">
+          <option value="">Select category</option>
+          <option>Fashion</option><option>Tech</option><option>Luxury</option>
+          <option>Sports</option><option>Food</option><option>Home</option>
+          <option>Beauty</option><option>Automotive</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Country of Origin *</label><input type="text" id="f_country" placeholder="e.g. USA, France, India"/></div>
+      <div class="form-group"><label>Contact Email *</label><input type="email" id="f_email" placeholder="contact@yourbrand.com"/></div>
+      <div class="form-group"><label>Message (optional)</label><textarea id="f_message" placeholder="Tell us about your brand..."></textarea></div>
+      <button class="submit-btn" onclick="submitListing()">Submit Listing Enquiry</button>
+    </div>
+    <div class="form-success" id="listSuccess">✅ Thank you! Your enquiry has been received.<br/>We will get back to you within 48 hours.</div>
+  </div>
+</div>
+
+<!-- ===== DISCLAIMER MODAL ===== -->
+<div class="modal-overlay" id="disclaimerModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('disclaimerModal')">×</button>
+    <div class="modal-title">📋 Legal & Info</div>
+    <div class="disclaimer-content">
+      <h3>Disclaimer</h3>
+      <p>Digital Mall is a brand discovery and affiliate link platform. We do not sell, stock or ship any products. All purchases are completed on the respective brand's official website. We have no control over product quality, pricing, availability, delivery or after-sales service.</p>
+      <h3>No Liability</h3>
+      <p>Digital Mall is not responsible for any fraud, dispute, defective product, non-delivery or any other issue arising from a transaction made through a linked brand's website. Users interact with third-party websites entirely at their own risk.</p>
+      <h3>Affiliate Disclosure</h3>
+      <p>Some links on Digital Mall are affiliate links. We may earn a small commission when you make a purchase through our link, at no extra cost to you.</p>
+      <h3>Privacy Policy</h3>
+      <p>We do not collect personal data from users without consent. We track anonymous click counts per brand for internal analytics only. No personally identifiable information is stored or sold.</p>
+      <h3>Terms of Use</h3>
+      <p>By using Digital Mall, you agree this platform is a discovery tool only. All brand names, logos and trademarks belong to their respective owners. Digital Mall makes no claim of ownership over any brand listed here.</p>
+      <h3>Contact</h3>
+      <p>For enquiries: <a href="https://wa.me/918433698792" target="_blank" style="color:var(--gold);">Chat on WhatsApp</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+// ============================================================
+// CONFIGURATION — PASTE YOUR GAS WEB APP URL HERE
+// ============================================================
+var GAS_URL = 'https://script.google.com/macros/s/AKfycbzLnXBoMl_5BDHSIoYS-cWrBHMGR_SP52Xg5lHE0jJV3k9_xOH53Dh2W_kZZahh4RT8VQ/exec';
+// Example: 'https://script.google.com/macros/s/XXXXXXXXXX/exec'
+
+// ============================================================
+// STATE
+// ============================================================
+var allBrands      = [];
+var currentCategory = 'All';
+var currentCountry  = 'All';
+var currentSearch   = '';
+var isShuffled      = false;
+
+// ============================================================
+// THEME
+// ============================================================
+function toggleTheme() {
+  var html = document.documentElement;
+  var isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+  localStorage.setItem('dm_theme', isDark ? 'light' : 'dark');
+  showToast(isDark ? '☀️ Light mode' : '🌙 Dark mode');
+}
+
+// Restore saved theme
+(function(){
+  var saved = localStorage.getItem('dm_theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  // Set button icon after DOM ready
+  window.addEventListener('DOMContentLoaded', function(){
+    document.getElementById('themeBtn').textContent = saved === 'dark' ? '☀️' : '🌙';
+  });
+})();
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2000);
+}
+
+// ============================================================
+// SHUFFLE
+// ============================================================
+function shuffleBrands() {
+  if (allBrands.length === 0) return;
+  allBrands = allBrands.slice().sort(function(){ return Math.random() - 0.5; });
+  isShuffled = true;
+  renderBrands();
+  showToast('🔀 Brands shuffled!');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.onload = function() {
+  loadBrands();
+  loadCountries();
+  document.getElementById('searchInput').addEventListener('input', function() {
+    currentSearch = this.value;
+    renderBrands();
+  });
+};
+
+// ============================================================
+// LOAD BRANDS — fetch() from GAS JSON API
+// ============================================================
+function loadBrands() {
+  showSkeletons();
+  fetch(GAS_URL + '?action=getBrands')
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (data.success) {
+        allBrands = data.brands;
+        renderBrands();
+      } else {
+        showError(data.error || 'Could not load brands.');
+      }
+    })
+    .catch(function(){ showError('Connection error. Please refresh.'); });
+}
+
+// ============================================================
+// LOAD COUNTRIES
+// ============================================================
+function loadCountries() {
+  fetch(GAS_URL + '?action=getCategories')
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (!data.success) return;
+      var sel = document.getElementById('countrySelect');
+      var countries = data.countries;
+      Object.keys(countries).sort().forEach(function(c) {
+        var o = document.createElement('option');
+        o.value = c;
+        o.textContent = (countries[c] ? countries[c] + ' ' : '') + c;
+        sel.appendChild(o);
+      });
+    });
+}
+
+// ============================================================
+// RENDER GRID
+// ============================================================
+function renderBrands() {
+  var grid = document.getElementById('brandGrid');
+  grid.innerHTML = '';
+
+  var filtered = allBrands.filter(function(b) {
+    var catOk     = currentCategory === 'All' || b.category === currentCategory;
+    var countryOk = currentCountry  === 'All' || b.country  === currentCountry;
+    var q = currentSearch.toLowerCase();
+    var searchOk  = !q ||
+      (b.name||'').toLowerCase().includes(q) ||
+      (b.category||'').toLowerCase().includes(q) ||
+      (b.country||'').toLowerCase().includes(q);
+    return catOk && countryOk && searchOk;
+  });
+
+  document.getElementById('resultsCount').textContent = filtered.length + ' brands';
+
+  var label = currentCategory === 'All' ? 'All Brands' : currentCategory + ' Brands';
+  if (currentCountry !== 'All') label += ' — ' + currentCountry;
+  document.getElementById('sectionLabel').textContent = '🏬 ' + label;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="empty-state"><div class="emoji">🏪</div><p>No brands found. Try a different filter.</p></div>';
+    return;
+  }
+
+  var sponsoredInserted = false;
+
+  filtered.forEach(function(brand, i) {
+    // Sponsored slot after 5th card (once)
+    if (i === 5 && !sponsoredInserted) {
+      grid.appendChild(makeSponsoredSlot());
+      sponsoredInserted = true;
+    }
+    // Regular ad slot every 3 cards
+    if (i > 0 && i % 3 === 0 && i !== 5) {
+      grid.appendChild(makeAdSlot());
+    }
+    // Mobile banner every 8 cards
+    if (i > 0 && i % 8 === 0) {
+      grid.appendChild(makeMobileBanner());
+    }
+    grid.appendChild(makeCard(brand, i));
+  });
+}
+
+// ============================================================
+// MAKE BRAND CARD
+// ============================================================
+function makeCard(brand, idx) {
+  var isSponsored = brand.is_sponsored === 'TRUE';
+  var isFeatured  = brand.is_featured  === 'TRUE';
+
+  var card = document.createElement('div');
+  var cls  = 'store-card';
+  if (isFeatured)  cls += ' featured';
+  if (isSponsored) cls += ' sponsored';
+  card.className = cls;
+  card.style.animationDelay = (idx * 0.04) + 's';
+
+  var awningColor = brand.awning_color || '#111';
+  var textColor   = brand.text_color   || '#ffffff';
+  var brandColor  = brand.brand_color  || '#1a1a2e';
+  var splashUrl   = brand.logo_url     || '';
+
+  // Splash layer
+  var splash = document.createElement('div');
+  splash.className = 'card-splash';
+  splash.style.backgroundColor = brandColor;
+  if (splashUrl) splash.style.backgroundImage = 'url(' + splashUrl + ')';
+
+  // Overlay
+  var ov = document.createElement('div');
+  ov.className = 'card-overlay';
+
+  // Fallback emoji
+  var fb = document.createElement('div');
+  fb.className = 'card-fallback';
+  fb.textContent = getCategoryEmoji(brand.category);
+
+  // Content
+  var content = document.createElement('div');
+  content.className = 'card-content';
+
+  // Awning
+  var awning = document.createElement('div');
+  awning.className = 'card-awning';
+  awning.style.background = awningColor + 'dd';
+  awning.innerHTML =
+    '<span class="awning-brand">' + esc(brand.name) + '</span>' +
+    '<span class="awning-right">' +
+      (brand.founded_year ? '<span class="awning-year">Est. ' + esc(brand.founded_year) + '</span>' : '') +
+      '<span class="awning-flag">' + (brand.flag_emoji || '🌐') + '</span>' +
+    '</span>';
+
+  // Badge
+  var badge = document.createElement('div');
+  badge.className = 'card-badge';
+  badge.textContent = brand.category || '';
+  badge.style.background = awningColor + 'cc';
+  badge.style.color = textColor;
+
+  // Window
+  var win = document.createElement('div');
+  win.className = 'card-window';
+  win.innerHTML =
+    '<div class="card-brand-name">' + esc(brand.name) + '</div>' +
+    '<div class="card-tagline">' + esc(brand.tagline || '') + '</div>' +
+    '<div class="card-country-pill">' + (brand.flag_emoji||'🌐') + ' ' + esc(brand.country||'') + '</div>';
+
+  // Door
+  var door = document.createElement('div');
+  door.className = 'card-door';
+  door.innerHTML = '<span class="door-icon">🚪</span> Enter Store';
+
+  content.appendChild(awning);
+  content.appendChild(badge);
+  content.appendChild(win);
+  content.appendChild(door);
+
+  card.appendChild(splash);
+  card.appendChild(ov);
+  card.appendChild(fb);
+  card.appendChild(content);
+
+  card.addEventListener('click', function(){ openStore(brand); });
+  return card;
+}
+
+// ============================================================
+// SPONSORED SLOT
+// ============================================================
+function makeSponsoredSlot() {
+  var s = document.createElement('div');
+  s.className = 'sponsored-slot featured';
+  s.innerHTML =
+    '<div class="sp-star">⭐</div>' +
+    '<div class="sp-title">Sponsored Placement</div>' +
+    '<div class="sp-sub">Feature your brand in this prime spot.<br/>Reach thousands of global shoppers daily.</div>' +
+    '<a class="sp-cta" href="https://wa.me/918433689879" target="_blank">Get Featured →</a>';
+  return s;
+}
+
+// ============================================================
+// AD SLOT
+// ============================================================
+function makeAdSlot() {
+  var s = document.createElement('div');
+  s.className = 'ad-slot-card';
+  s.innerHTML =
+    '<div style="font-size:26px;opacity:0.35;">📢</div>' +
+    '<div class="ad-slot-title">Your Brand Here</div>' +
+    '<div class="ad-slot-sub">Reach thousands of global shoppers</div>' +
+    '<a class="ad-slot-email" href="https://wa.me/918433689879" target="_blank">Advertise with us</a>';
+  return s;
+}
+
+// ============================================================
+// MOBILE BANNER
+// ============================================================
+function makeMobileBanner() {
+  var b = document.createElement('div');
+  b.className = 'mobile-ad-banner';
+  b.innerHTML =
+    '<span>Advertisement</span>' +
+    '<span style="font-size:9px;opacity:0.5;">300×90 banner slot</span>';
+  return b;
+}
+
+// ============================================================
+// OPEN STORE — Door animation then affiliate link
+// ============================================================
+function openStore(brand) {
+  // Log click via fetch (fire and forget)
+  fetch(GAS_URL + '?action=logClick&brand_id=' + encodeURIComponent(brand.brand_id)).catch(function(){});
+
+  var overlay   = document.getElementById('doorOverlay');
+  var doorLeft  = document.getElementById('doorLeft');
+  var doorRight = document.getElementById('doorRight');
+  var label     = document.getElementById('doorLabel');
+  var splashUrl = brand.logo_url    || '';
+  var awning    = brand.awning_color || '#1a1a2e';
+
+  var doorBg = splashUrl
+    ? 'linear-gradient(rgba(0,0,0,0.52),rgba(0,0,0,0.52)), url(' + splashUrl + ') center/cover no-repeat'
+    : awning;
+  doorLeft.style.background  = doorBg;
+  doorRight.style.background = doorBg;
+  label.textContent = 'Welcome to ' + brand.name;
+
+  // Show overlay
+  overlay.classList.add('active');
+
+  // Trigger door open — slight delay so CSS transition fires
+  setTimeout(function(){ overlay.classList.add('open'); }, 80);
+
+  // Open link after doors finish (1.1s animation + 0.4s buffer)
+  setTimeout(function(){
+    var url = (brand.affiliate_url && brand.affiliate_url.trim() !== '')
+      ? brand.affiliate_url : brand.website_url;
+    if (url) window.open(url, '_blank');
+
+    // Close overlay
+    setTimeout(function(){
+      overlay.classList.remove('open');
+      setTimeout(function(){ overlay.classList.remove('active'); }, 600);
+    }, 300);
+
+  }, 1600);
+}
+
+// ============================================================
+// FILTERS
+// ============================================================
+function filterCategory(cat, btn) {
+  currentCategory = cat;
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  renderBrands();
+}
+function filterCountry(val) {
+  currentCountry = val;
+  renderBrands();
+}
+
+// ============================================================
+// MODALS
+// ============================================================
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.addEventListener('click', function(e){
+  if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('open');
+});
+
+// ============================================================
+// SUBMIT LISTING — fetch() based
+// ============================================================
+function submitListing() {
+  var name    = document.getElementById('f_name').value.trim();
+  var website = document.getElementById('f_website').value.trim();
+  var cat     = document.getElementById('f_category').value;
+  var country = document.getElementById('f_country').value.trim();
+  var email   = document.getElementById('f_email').value.trim();
+  var msg     = document.getElementById('f_message').value.trim();
+
+  if (!name || !website || !cat || !country || !email) {
+    alert('Please fill in all required fields.'); return;
+  }
+
+  var btn = document.querySelector('#listModal .submit-btn');
+  btn.textContent = 'Submitting...'; btn.disabled = true;
+
+  var params = new URLSearchParams({
+    action:'submitListing', brand_name:name, website:website,
+    category:cat, country:country, email:email, message:msg
+  });
+
+  fetch(GAS_URL + '?' + params.toString())
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (data.success) {
+        document.getElementById('listFormWrap').style.display = 'none';
+        document.getElementById('listSuccess').style.display  = 'block';
+      } else {
+        alert('Error: ' + (data.error||'Unknown error'));
+        btn.textContent = 'Submit Listing Enquiry'; btn.disabled = false;
+      }
+    })
+    .catch(function(){
+      alert('Something went wrong. Please try again.');
+      btn.textContent = 'Submit Listing Enquiry'; btn.disabled = false;
+    });
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function showSkeletons() {
+  var g = document.getElementById('brandGrid');
+  g.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+}
+function showError(msg) {
+  document.getElementById('brandGrid').innerHTML =
+    '<div class="empty-state"><div class="emoji">⚠️</div><p>' + msg + '</p></div>';
+}
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function getCategoryEmoji(cat) {
+  var m = {Fashion:'👗',Tech:'💻',Luxury:'💎',Sports:'👟',Food:'🍔',Home:'🏠',Beauty:'💄',Automotive:'🚗'};
+  return m[cat] || '🏪';
+}
+</script>
+</body>
+</html>

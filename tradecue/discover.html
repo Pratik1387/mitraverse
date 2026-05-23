@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeCue — Discover</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1D3557">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: #F1FAEE; color: #1D3557; min-height: 100vh; padding-bottom: 80px; }
+
+        .top-bar { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.2rem 0.6rem; }
+        .top-bar h1 { font-size: 1.6rem; font-weight: 800; }
+        .top-bar p  { font-size: 0.82rem; color: #64748b; margin-top: 0.1rem; }
+
+        .page-content { padding: 0 1rem; }
+
+        /* SECTION */
+        .section-title { font-size: 1rem; font-weight: 700; color: #1D3557; margin: 1rem 0 0.6rem; }
+
+        /* MOOD CARD */
+        .mood-card { background: #1D3557; border-radius: 16px; padding: 1.2rem 1.4rem; color: #fff; display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+        .mood-left h2 { font-size: 1.6rem; font-weight: 800; }
+        .mood-left p  { font-size: 0.82rem; color: rgba(255,255,255,0.7); margin-top: 0.2rem; }
+        .mood-icon { font-size: 2.5rem; }
+
+        /* TREND ITEMS */
+        .trend-item { background: #fff; border-radius: 12px; padding: 0.9rem 1rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.75rem; box-shadow: 0 1px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .trend-icon { font-size: 1.1rem; }
+        .trend-text { font-size: 0.88rem; color: #334155; font-weight: 500; }
+
+        /* MARKET WATCH */
+        .market-item { background: #fff; border-radius: 12px; padding: 0.9rem 1rem; margin-bottom: 0.6rem; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .market-name { font-size: 0.9rem; font-weight: 600; color: #1D3557; }
+        .market-sub  { font-size: 0.72rem; color: #94a3b8; margin-top: 0.1rem; }
+        .market-price { text-align: right; }
+        .market-price .price { font-size: 0.9rem; font-weight: 700; color: #1D3557; }
+        .market-price .change { font-size: 0.78rem; font-weight: 600; margin-top: 0.1rem; }
+        .green { color: #16a34a !important; }
+        .red   { color: #E63946 !important; }
+
+        /* LOADING */
+        .loading-state { text-align: center; padding: 2rem; color: #94a3b8; font-size: 0.88rem; }
+
+        /* ERROR */
+        .error-state { text-align: center; padding: 2rem; color: #E63946; font-size: 0.88rem; }
+
+        /* TAB BAR */
+        .tab-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 64px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-around; z-index: 100; box-shadow: 0 -2px 12px rgba(0,0,0,0.06); }
+        .tab-item { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; text-decoration: none; color: #94a3b8; font-size: 0.7rem; font-weight: 500; padding: 0.4rem 1.5rem; }
+        .tab-icon { font-size: 1.3rem; }
+        .tab-item.active { color: #1D3557; font-weight: 700; }
+
+        .last-updated { font-size: 0.72rem; color: #94a3b8; padding: 0 1rem 0.5rem; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div>
+            <h1>Discover</h1>
+            <p>Market Trends &amp; Insights</p>
+        </div>
+    </div>
+    <div class="last-updated" id="discoverLastUpdated"></div>
+
+    <div class="page-content">
+
+        <!-- MARKET MOOD -->
+        <div class="section-title">Market Mood</div>
+        <div id="moodSection">
+            <div class="loading-state">Loading market data...</div>
+        </div>
+
+        <!-- TOP GAINERS -->
+        <div class="section-title">📈 Top Gainers</div>
+        <div id="gainersSection">
+            <div class="loading-state">Loading...</div>
+        </div>
+
+        <!-- TOP LOSERS -->
+        <div class="section-title">📉 Top Losers</div>
+        <div id="losersSection">
+            <div class="loading-state">Loading...</div>
+        </div>
+
+        <!-- MOST ACTIVE -->
+        <div class="section-title">⚡ Most Active</div>
+        <div id="activeSection">
+            <div class="loading-state">Loading...</div>
+        </div>
+
+    </div>
+
+    <nav class="tab-bar">
+        <a href="dashboard.html" class="tab-item">
+            <span class="tab-icon">🏠</span>Home
+        </a>
+        <a href="alerts.html" class="tab-item">
+            <span class="tab-icon">🔔</span>Alerts
+        </a>
+        <a href="discover.html" class="tab-item active">
+            <span class="tab-icon">🧭</span>Discover
+        </a>
+    </nav>
+
+    <script src="js/config.js"></script>
+    <script src="js/lock.js"></script>
+    <script src="js/sw-register.js"></script>
+    <script src="js/discover.js"></script>
+</body>
+</html>

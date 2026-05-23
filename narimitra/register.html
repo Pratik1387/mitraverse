@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | NariMitra</title>
+    <link rel="stylesheet" href="css/forms.css">
+    <style>
+        /* Ensuring a premium look as we discussed */
+        .form-card { border-top: 5px solid #6a1b9a; }
+        .input-box label { font-weight: 600; color: #444; }
+        .btn-submit { background-color: #6a1b9a; cursor: pointer; transition: 0.3s; }
+        .btn-submit:disabled { background-color: #ccc; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+    <div class="nav-left">
+        <button class="hamburger" onclick="toggleMenu()">☰</button>
+        <a href="index.html">
+            <img src="assets/images/logo.png" class="logo" alt="NariMitra Logo">
+        </a>
+    </div>
+
+    <div class="nav-center">
+        <a href="index.html">Home</a>
+        <a href="find-jobs.html">Find Jobs</a>
+        <a href="find-candidates.html">Find Candidates</a>
+        <a href="resources.html">Growth Hub</a>
+        <a href="about.html">About Us</a>
+    </div>
+
+    <div class="nav-right">
+        ENGLISH | हिंदी | मराठी
+    </div>
+</nav>
+
+    <div class="form-container">
+        <div class="form-card">
+            <h2 id="formTitle">Registration</h2>
+            <p id="formSubtitle">Fill in all fields to create your profile.</p>
+
+            <form id="nariForm">
+                <div class="grid-layout" id="dynamicFields">
+                    </div>
+                <button type="submit" class="btn-submit" id="submitBtn">Submit Registration</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/sheets_bridge.js"></script>
+    
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const role = params.get('role') || 'seeker';
+        const container = document.getElementById('dynamicFields');
+        const title = document.getElementById('formTitle');
+        const subtitle = document.getElementById('formSubtitle');
+
+        window.onload = function() {
+            if (role === 'recruiter') {
+                title.innerText = "Post Job Requirement";
+                subtitle.innerText = "Enter company and job details below.";
+                container.innerHTML = `
+                    <input type="hidden" name="sheet" value="Recruiters">
+                    <div class="input-box"><label>Company Name</label><input type="text" name="Organization Name" required></div>
+                    <div class="input-box"><label>Location</label><input type="text" name="Location" required></div>
+                    <div class="input-box"><label>Job Position</label><input type="text" name="Job Position" required></div>
+                    <div class="input-box"><label>Experience Required</label><input type="text" name="Experience Required" required></div>
+                    <div class="input-box"><label>Salary Offered (in numbers)</label><input type="number" name="Salary Offered" required></div>
+                    <div class="input-box"><label>Company Website (URL) - Optional</label><input type="url" name="Company Website"></div>
+                    <div class="input-box"><label>WhatsApp Number</label><input type="tel" name="WhatsApp Number" required></div>
+                `;
+            } else {    
+                title.innerText = "Job Seeker Profile";
+                subtitle.innerText = "Create your professional profile to get noticed.";
+                container.innerHTML = `
+                    <input type="hidden" name="sheet" value="Seekers">
+                    <div class="input-box"><label>Name</label><input type="text" name="Name" required></div>
+                    <div class="input-box"><label>WhatsApp Number</label><input type="tel" name="WhatsApp Number" required></div>
+                    <div class="input-box"><label>Age (in numbers)</label><input type="number" name="Age" required></div>
+                    <div class="input-box"><label>Location</label><input type="text" name="Location" required></div>
+                    <div class="input-box"><label>Current Role</label><input type="text" name="Current Role" required></div>
+                    <div class="input-box"><label>Salary Expectation (in numbers)</label><input type="number" name="Salary Expectation" required></div>
+                    <div class="input-box"><label>Photo Link (Optional)</label><input type="url" name="Attach Photo" placeholder="Paste Google Drive link"></div>
+                    <div class="input-box"><label>Resume Link (Optional)</label><input type="url" name="Attach Resume" placeholder="Paste Google Drive link"></div>
+                `;
+            }
+        };
+
+        // Note: File uploads through custom HTML forms require a backend that supports multipart/form-data.
+        // If your sheets_bridge.js only handles text, use URL/Link inputs for Photo and Resume.
+        
+        document.getElementById('nariForm').onsubmit = function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.innerText = "Processing...";
+            btn.disabled = true;
+            
+            // Calling your existing logic from sheets_bridge.js
+            if (typeof submitToSheet === "function") {
+                submitToSheet(this);
+            } else {
+                console.error("submitToSheet function not found in sheets_bridge.js");
+                btn.innerText = "Error!";
+            }
+        };
+    </script>
+</body>
+</html>

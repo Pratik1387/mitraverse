@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0B1E" />
+  <meta name="description" content="InfoFunMitra — Where knowledge meets entertainment. Your daily dose of discovery." />
+  <title>InfoFunMitra — Loading the Fun</title>
+
+  <!-- High-Energy Playful Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Inter:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       BRAND TOKENS — InfoFunMitra (Lifestyle)
+       Category: Entertainment / Information
+    ============================================= */
+    :root {
+      /* Neon Palette inspired by row 3 right of image_476216.jpg */
+      --primary:         #00F2FF;   /* Cyber Cyan — digital and fresh */
+      --primary-dim:     #00A3AD;
+      --primary-glow:    rgba(0, 242, 255, 0.2);
+      --secondary:       #FF00E5;   /* Neon Magenta — fun and energy */
+      --secondary-dim:   #B800A5;
+      --secondary-glow:  rgba(255, 0, 229, 0.15);
+
+      /* DEEP ELECTRIC THEME */
+      --bg-base:         #0B0B1E; 
+      --bg-surface:      #161632;
+      --bg-card:         #1C1C3D;
+      --bg-card-alt:     #12122B;
+      --bg-hover:        #25254E;
+
+      --text-primary:    #FFFFFF;
+      --text-secondary:  #A5A5D9;
+      --text-muted:      #6E6E9B;
+
+      --border-subtle:   rgba(0, 242, 255, 0.1);
+      --border-mid:      rgba(0, 242, 255, 0.2);
+      --border-accent:   rgba(255, 0, 229, 0.4);
+
+      --radius-sm:  6px;
+      --radius-md:  12px;
+      --radius-lg:  20px;
+
+      --font-display: 'Righteous', cursive;
+      --font-body:    'Inter', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Cyber-grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 80% 20%, var(--secondary-glow) 0%, transparent 50%),
+        linear-gradient(var(--border-subtle) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+      background-size: 100% 100%, 30px 30px, 30px 30px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAVBAR - Neon Glow */
+    .navbar {
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--primary);
+      background: rgba(11, 11, 30, 0.9);
+      box-shadow: 0 0 15px var(--primary-glow);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--text-primary);
+    }
+
+    .logo span { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+    .nav-links { display: flex; gap: 20px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 13px; font-weight: 700; text-transform: uppercase; transition: 0.3s; }
+    .nav-links a:hover { color: var(--secondary); }
+
+    /* HERO */
+    header { padding: 80px 0; text-align: center; }
+    .fun-tag { 
+      display: inline-block; padding: 5px 15px; background: var(--secondary); 
+      font-family: var(--font-display); font-size: 12px; color: #FFFFFF; 
+      border-radius: 4px; margin-bottom: 25px; transform: rotate(-2deg);
+    }
+    h1 { font-family: var(--font-display); font-size: clamp(40px, 9vw, 95px); line-height: 1.0; margin-bottom: 20px; }
+    h1 span { color: var(--secondary); text-shadow: 0 0 15px var(--secondary-glow); }
+
+    /* BENTO GRID */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 200px;
+      gap: 12px;
+      margin-bottom: 80px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 30px;
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .card:hover { border-color: var(--secondary); box-shadow: 0 0 20px var(--secondary-glow); transform: translateY(-2px); }
+
+    .card-wide { grid-column: span 8; grid-row: span 2; justify-content: flex-start; }
+    .card-square { grid-column: span 4; background: var(--bg-card-alt); }
+
+    .card h3 { font-family: var(--font-display); font-size: 32px; margin-bottom: 10px; color: var(--primary); }
+    .card p { color: var(--text-secondary); font-size: 14px; }
+
+    /* NOTIFY FORM */
+    .notify { margin-top: 30px; display: flex; gap: 8px; }
+    input { 
+      flex: 1; background: #000000; border: 1px solid var(--primary); 
+      padding: 15px; color: white; outline: none; border-radius: 4px;
+    }
+    button { 
+      background: var(--secondary); color: #FFFFFF; border: none; 
+      padding: 0 25px; font-family: var(--font-display); font-size: 18px; cursor: pointer; transition: 0.3s; border-radius: 4px;
+    }
+    button:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--secondary); }
+
+    /* FOOTER */
+    footer { padding: 60px 0; border-top: 1px solid var(--border-subtle); text-align: center; }
+    .back-btn { text-decoration: none; color: var(--primary); font-family: var(--font-display); font-size: 20px; transition: 0.3s; }
+    .back-btn:hover { color: var(--secondary); text-shadow: 0 0 10px var(--secondary); }
+
+    @media (max-width: 800px) {
+      .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+      .card-wide, .card-square { grid-column: span 1; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrap">
+    <nav class="navbar">
+      <a href="#" class="logo">InfoFun<span>Mitra</span></a>
+      <ul class="nav-links">
+        <li><a href="#">Explore</a></li>
+        <li><a href="#">Discover</a></li>
+        <li><a href="https://mitraverse.live" target="_blank">Ecosystem</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <div class="fun-tag">Something Fun is Coming</div>
+      <h1><span>Discovery</span><br>reimagined.</h1>
+      <p style="color: var(--text-secondary); max-width: 500px; margin: 20px auto;">InfoFunMitra is the infotainment vertical of the Mitraverse ecosystem. We are building a space where curiosity meets play, delivering your daily dose of world discovery.</p>
+    </header>
+
+    <div class="bento">
+      <div class="card card-wide">
+        <h3>Fun HQ.</h3>
+        <p>Our interactive content modules and discovery algorithms are in final assembly. We're creating a platform that makes learning about the world as addictive as your favorite game.</p>
+        <div class="notify">
+          <input type="email" placeholder="Email for early discovery access">
+          <button>PLAY</button>
+        </div>
+      </div>
+
+      <div class="card card-square" style="border-color: var(--secondary);">
+        <h3 style="color: var(--secondary); font-size: 50px;">!</h3>
+        <p>Curated infotainment experiences planned for every interest.</p>
+      </div>
+
+      <div class="card card-square" style="background: var(--primary); border: none;">
+        <h3 style="color: #0B0B1E;">Mitraverse Original</h3>
+        <p style="color: rgba(11, 11, 30, 0.8);">One platform, endless discovery. Integrated into your daily Mitraverse lifestyle.</p>
+      </div>
+    </div>
+
+    <footer>
+      <p style="font-family: var(--font-display); font-size: 18px; color: var(--text-muted); margin-bottom: 20px;">© 2026 InfoFunMitra · A Mitraverse Innovations Brand</p>
+      <a href="https://mitraverse.live" target="_blank" class="back-btn">Return to Ecosystem ↗</a>
+    </footer>
+  </div>
+
+</body>
+</html>
